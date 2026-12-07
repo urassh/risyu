@@ -8,4 +8,8 @@ export default defineConfig({
   resolve: {
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
+  server: {
+    // /api は `pnpm dev:functions`（wrangler pages dev, :8788）に転送する
+    proxy: { "/api": "http://localhost:8788" },
+  },
 });

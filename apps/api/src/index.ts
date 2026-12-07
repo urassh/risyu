@@ -1,9 +1,10 @@
 import { Hono } from "hono";
+import type { AppEnv } from "./env";
 
-// Pages Functions への組み込みと R2 / D1 のバインディングは Cloudflare のセットアップで追加する（ADR 0002）
-export const app = new Hono().basePath("/api");
+export const app = new Hono<AppEnv>().basePath("/api");
 
 app.get("/health", (c) => c.json({ ok: true }));
 
 export type App = typeof app;
+export type { AppEnv, Bindings } from "./env";
 export default app;

@@ -1,0 +1,31 @@
+// Cloudflare Pages の設定（ADR 0002）。バインディングはダッシュボードではなくこのファイルで管理する
+// - トップレベル: ローカル開発（wrangler pages dev）と Preview 環境（PR・staging ブランチ）
+// - env.production: Production 環境（main → risyu.urassh.dev）
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "risyu",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-01",
+  "r2_buckets": [{ "binding": "DATA", "bucket_name": "risyu-data-staging" }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "risyu-staging",
+      "database_id": "2cd90183-cf61-4dd4-86e3-12c6536f31ac",
+      "migrations_dir": "../api/migrations"
+    }
+  ],
+  "env": {
+    "production": {
+      "r2_buckets": [{ "binding": "DATA", "bucket_name": "risyu-data-production" }],
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "risyu-production",
+          "database_id": "4f9d3d97-c945-4347-bcad-30ffe334c103",
+          "migrations_dir": "../api/migrations"
+        }
+      ]
+    }
+  }
+}

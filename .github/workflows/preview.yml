@@ -1,0 +1,55 @@
+name: Preview
+
+# PR ごとに Pages（Functions 含む）のプレビューをデプロイし、URL を PR にコメントする（ADR 0005）
+# バインディングは staging 用の R2 / D1（wrangler.jsonc のトップレベル）
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # フォークからの PR ではシークレットが使えないためスキップ
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @risyu/web build
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        working-directory: apps/web
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          BRANCH: ${{ github.head_ref }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          out=$(pnpm exec wrangler pages deploy --branch "$BRANCH" --commit-hash "$COMMIT_SHA" 2>&1 | tee /dev/stderr)
+          urls=$(grep -oE 'https://[a-zA-Z0-9.-]+\.pages\.dev' <<<"$out" | sort -u | sed 's/^/- /')
+          {
+            echo "urls<<EOF"
+            echo "$urls"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+      - name: Comment preview URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          URLS: ${{ steps.deploy.outputs.urls }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          body=$(printf '### Preview\n\n%s\n\nコミット: %s' "$URLS" "$SHA")
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$body" --edit-last --create-if-none

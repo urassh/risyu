@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @risyu/web dev",
+    "dev:functions": "pnpm --filter @risyu/web dev:functions",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run",
