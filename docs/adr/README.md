@@ -1,0 +1,29 @@
+# Architecture Decision Records
+
+実装に必要な決定事項だけを書く（選定理由・比較は書かない）。1ファイル = 1テーマ。
+
+| No | タイトル | ステータス |
+|---|---|---|
+| [0001](0001-tech-stack.md) | 技術スタック | 採用 |
+| [0002](0002-infrastructure.md) | インフラ構成 | 採用 |
+| [0003](0003-data-storage.md) | データ保存 | 採用 |
+| [0004](0004-authentication.md) | 認証 | 採用 |
+| [0005](0005-ci-cd.md) | CI/CD | 採用 |
+| [0006](0006-graduation-requirements-login-only.md) | 卒業要件（ログイン限定）と学籍番号からの学部割り当て | 採用 |
+| [0007](0007-course-data-import.md) | 授業データのインポート | 採用 |
+| [0008](0008-end-to-end-encryption.md) | ユーザーデータのエンドツーエンド暗号化 | 採用 |
+
+ステータス: 提案中 / 採用 / 置き換え（置き換えた ADR の番号を書く）
+
+関連: [機能分解](../design/feature-breakdown.md)、[リリース計画](../design/release-plan.md)
+
+## テンプレート
+
+```markdown
+# NNNN. タイトル
+
+- ステータス: 提案中
+
+## 決定事項
+## 未確定
+```
