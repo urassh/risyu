@@ -5,3 +5,7 @@ dist/
 .env.*
 .wrangler/
 .dev.vars
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
