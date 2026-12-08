@@ -34,7 +34,6 @@ CREATE TABLE courses (
   name TEXT NOT NULL, -- 「再・」を外した科目名
   is_retake INTEGER NOT NULL CHECK (is_retake IN (0, 1)),
   class_label TEXT,
-  eligibility_note TEXT, -- 受講対象/再履修者科目名（原文）
   note TEXT, -- 備考
   removed_at TEXT,
   UNIQUE (term_id, code)
@@ -60,10 +59,12 @@ CREATE TABLE course_instructors (
 );
 
 -- 授業 × 学科 × 学年（時間割表の「学科」「年」の組み合わせ）
+-- 共通授業でも受講対象は学科ごとに違う（例: 環創 対象[25-15]、環経 対象[25-16]）
 CREATE TABLE course_targets (
   course_id INTEGER NOT NULL REFERENCES courses (id) ON DELETE CASCADE,
   department_code TEXT NOT NULL REFERENCES departments (code),
   year INTEGER NOT NULL CHECK (year BETWEEN 1 AND 6),
+  eligibility_note TEXT, -- 受講対象/再履修者科目名（原文）
   PRIMARY KEY (course_id, department_code, year)
 );
 
