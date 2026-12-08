@@ -37,6 +37,7 @@ export const courseImportFileSchema = z.object({
 
 export type Quarter = z.infer<typeof quarterSchema>;
 export type Term = z.infer<typeof termSchema>;
+export type Day = z.infer<typeof daySchema>;
 export type Slot = z.infer<typeof slotSchema>;
 export type Course = z.infer<typeof courseSchema>;
 export type CourseImportFile = z.infer<typeof courseImportFileSchema>;
