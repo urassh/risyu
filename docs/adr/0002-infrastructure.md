@@ -1,6 +1,6 @@
 # 0002. インフラ構成
 
-- ステータス: 採用
+- ステータス: 採用（授業データの保存先・配信は 0009 で置き換え）
 
 ```
 risyu.urassh.dev ──CNAME (Vercel DNS)──▶ Cloudflare Pages

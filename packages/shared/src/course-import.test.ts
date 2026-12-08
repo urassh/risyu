@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { courseImportFileSchema } from "./course-import";
 
-function makeFile(period = 2) {
+function makeFile(period = 2, department = "env-creation") {
   return {
     schemaVersion: 1,
     term: "2027-spring",
@@ -17,7 +17,7 @@ function makeFile(period = 2) {
         slots: [{ day: "mon", period }],
         room: null,
         category: "専門",
-        targetDepartments: ["IE"],
+        targetDepartments: [department],
       },
     ],
   };
@@ -30,5 +30,9 @@ describe("courseImportFileSchema", () => {
 
   it("rejects a period out of range", () => {
     expect(courseImportFileSchema.safeParse(makeFile(9)).success).toBe(false);
+  });
+
+  it("rejects an unknown department", () => {
+    expect(courseImportFileSchema.safeParse(makeFile(2, "環創")).success).toBe(false);
   });
 });
