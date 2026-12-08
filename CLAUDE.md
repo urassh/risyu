@@ -25,6 +25,7 @@
 - `docs/logic_tree_for_problem.png`, `docs/logic_tree_for_solution.png` — 元のロジックツリー図
 - `docs/adr/` — 設計上の意思決定（技術スタック・インフラ・データ保存・認証・CI/CD）。一覧は `docs/adr/README.md`
 - `docs/design/` — 機能分解・リリース計画
+- `docs/tasks/` — 実装エージェントに渡す実装タスク（一覧は `docs/tasks/README.md`）
 
 ## 設計の前提（詳細は ADR）
 
