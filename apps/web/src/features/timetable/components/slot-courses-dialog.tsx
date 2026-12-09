@@ -12,6 +12,10 @@ import { Chip } from "@/features/courses/components/chip";
 import { CourseCard } from "@/features/courses/components/course-card";
 import { emptyFilter, filterToParams } from "@/features/courses/filter";
 import { dayLabels, departmentLabel, quarterLabel } from "@/features/courses/format";
+import {
+  loadDepartmentPreference,
+  saveDepartmentPreference,
+} from "@/features/preferences/departments";
 import type { TermTimetables } from "../hooks";
 import { coursesAtSlot, type SlotPosition } from "../model";
 import { TimetableAction } from "./timetable-action";
@@ -51,8 +55,12 @@ function SlotCourses({
   placed,
   onSelectCourse,
 }: SlotCoursesDialogProps & { slot: SlotPosition }) {
-  // 絞り込みはこの画面の中だけで持つ（ゲストの学科は保存しない。ADR 0003）
-  const [departments, setDepartments] = useState<Department[]>([]);
+  // 学科は保存した値で始め、選び直したら保存する（ADR 0011）。再履修クラスは保存しない
+  const [departments, setDepartments] = useState<Department[]>(loadDepartmentPreference);
+  const changeDepartments = (next: Department[]) => {
+    setDepartments(next);
+    saveDepartmentPreference(next);
+  };
   const [includeRetake, setIncludeRetake] = useState(false);
   // 開いたときに時間割に入っていた授業を先頭に固定する。追加・外すで並びが動かないように、開いている間は変えない
   const [pinnedCodes] = useState(() => new Set(placed.map((c) => c.code)));
@@ -75,8 +83,10 @@ function SlotCourses({
       pinned: () => false,
     }).courses;
     const used = new Set(all.flatMap((c) => c.targets.map((t) => t.department)));
+    // 保存した学科がこのコマに無くても、外せるように出す
+    for (const department of departments) used.add(department);
     return departmentSchema.options.filter((d) => used.has(d));
-  }, [courses, slot]);
+  }, [courses, slot, departments]);
 
   const label = `${quarterLabel(slot.quarter)} ${dayLabels[slot.day]}${slot.period}`;
   const searchParams = filterToParams(
@@ -100,34 +110,34 @@ function SlotCourses({
         </DialogDescription>
       </DialogHeader>
 
-      {departmentOptions.length > 1 && (
-        <fieldset className="space-y-1.5">
-          <legend className="text-xs text-muted-foreground">学科</legend>
-          <div className="flex flex-wrap gap-1.5">
-            {departmentOptions.map((department) => (
-              <Chip
-                key={department}
-                pressed={departments.includes(department)}
-                onPressedChange={(on) =>
-                  setDepartments((list) =>
-                    on ? [...list, department] : list.filter((d) => d !== department),
-                  )
-                }
-                className="h-7 px-2.5 text-xs"
-              >
-                {departmentLabel(department)}
-              </Chip>
-            ))}
+      <fieldset className="space-y-1.5">
+        <legend className="text-xs text-muted-foreground">
+          学科（選んだ学科はこのブラウザに保存されます）
+        </legend>
+        <div className="flex flex-wrap gap-1.5">
+          {departmentOptions.map((department) => (
             <Chip
-              pressed={includeRetake}
-              onPressedChange={setIncludeRetake}
+              key={department}
+              pressed={departments.includes(department)}
+              onPressedChange={(on) =>
+                changeDepartments(
+                  on ? [...departments, department] : departments.filter((d) => d !== department),
+                )
+              }
               className="h-7 px-2.5 text-xs"
             >
-              再履修クラスも
+              {departmentLabel(department)}
             </Chip>
-          </div>
-        </fieldset>
-      )}
+          ))}
+          <Chip
+            pressed={includeRetake}
+            onPressedChange={setIncludeRetake}
+            className="h-7 px-2.5 text-xs"
+          >
+            再履修クラスも
+          </Chip>
+        </div>
+      </fieldset>
 
       {result.courses.length === 0 ? (
         <p className="rounded-lg border border-dashed py-8 text-center text-sm text-muted-foreground">

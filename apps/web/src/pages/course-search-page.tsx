@@ -19,6 +19,10 @@ import {
 import { useCatalog, useTerms } from "@/features/courses/hooks";
 import { PAGE_SIZE, pageCount, pageSlice, parsePage } from "@/features/courses/pagination";
 import { createSearchIndex } from "@/features/courses/search";
+import {
+  loadDepartmentPreference,
+  saveDepartmentPreference,
+} from "@/features/preferences/departments";
 import { TimetableAction } from "@/features/timetable/components/timetable-action";
 import { useTermTimetables } from "@/features/timetable/hooks";
 
@@ -45,8 +49,30 @@ export function CourseSearchPage() {
     ) : null;
 
   const filter = useMemo(() => filterFromParams(params), [params]);
-  const updateFilter = (next: CourseFilter) =>
+  const updateFilter = (next: CourseFilter) => {
+    // 選んだ学科は次回の既定として保存する（ADR 0011）
+    if (next.departments.join(",") !== filter.departments.join(",")) {
+      saveDepartmentPreference(next.departments);
+    }
     setParams((prev) => filterToParams(next, prev), { replace: true });
+  };
+
+  // URL に学科が無ければ、保存した学科を選んだ状態で始める（URL の学科を優先。ADR 0011）
+  const appliedPreference = useRef(false);
+  useEffect(() => {
+    if (appliedPreference.current) return;
+    appliedPreference.current = true;
+    const saved = loadDepartmentPreference();
+    if (params.has("dept") || saved.length === 0) return;
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set("dept", saved.join(","));
+        return next;
+      },
+      { replace: true },
+    );
+  }, [params, setParams]);
 
   // 検索語は入力中は手元に持ち、少し待ってから URL に書く（IME の変換中に URL を書き換えないように）
   const [queryInput, setQueryInput] = useState(filter.query);
