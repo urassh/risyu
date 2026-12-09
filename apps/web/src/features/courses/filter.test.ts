@@ -108,6 +108,11 @@ describe("URL params", () => {
     expect(filterToParams(emptyFilter, base).toString()).toBe("term=2026-fall");
   });
 
+  it("resets the page", () => {
+    const base = new URLSearchParams("term=2026-fall&page=3");
+    expect(filterToParams(filter({ years: [1] }), base).toString()).toBe("term=2026-fall&year=1");
+  });
+
   it("ignores invalid and duplicate values", () => {
     const params = new URLSearchParams(
       "dept=env-creation,環創,env-creation&year=0,1,9&day=sun,mon&period=8,7&quarter=Q5,Q4",

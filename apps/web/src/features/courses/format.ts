@@ -51,9 +51,21 @@ export function formatSchedule(slots: CatalogSlot[]): string {
     .join(" / ");
 }
 
+/** 教室の表示。元データに全角・半角の混在（例: 72A と 72Ａ）があるので NFKC で揃える */
+export function roomLabel(room: string): string {
+  return room.normalize("NFKC").trim();
+}
+
 /** 教室の一覧（重複を除く）。教室が無ければ null */
 export function formatRooms(slots: CatalogSlot[]): string | null {
-  const rooms = [...new Set(slots.map((slot) => slot.room).filter((room) => room !== null))];
+  const rooms = [
+    ...new Set(
+      slots
+        .map((slot) => slot.room)
+        .filter((room) => room !== null)
+        .map(roomLabel),
+    ),
+  ];
   return rooms.length > 0 ? rooms.join("・") : null;
 }
 

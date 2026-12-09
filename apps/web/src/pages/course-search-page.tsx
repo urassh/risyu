@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { CourseDetailDialog } from "@/features/courses/components/course-detail-dialog";
 import { CourseList } from "@/features/courses/components/course-list";
 import { FilterPanel } from "@/features/courses/components/filter-panel";
+import { PaginationNav } from "@/features/courses/components/pagination-nav";
 import {
   applyFilter,
   type CourseFilter,
@@ -15,6 +16,7 @@ import {
   filterToParams,
 } from "@/features/courses/filter";
 import { useCatalog, useTerms } from "@/features/courses/hooks";
+import { PAGE_SIZE, pageCount, pageSlice, parsePage } from "@/features/courses/pagination";
 import { createSearchIndex } from "@/features/courses/search";
 
 const EMPTY: CatalogCourse[] = [];
@@ -57,6 +59,7 @@ export function CourseSearchPage() {
           const next = new URLSearchParams(prev);
           if (queryInput) next.set("q", queryInput);
           else next.delete("q");
+          next.delete("page");
           return next;
         },
         { replace: true },
@@ -69,6 +72,36 @@ export function CourseSearchPage() {
   const index = useMemo(() => createSearchIndex(courses), [courses]);
   const candidates = useMemo(() => index.search(query), [index, query]);
   const result = useMemo(() => applyFilter(candidates, filter), [candidates, filter]);
+
+  const totalPages = pageCount(result.courses.length);
+  const page = parsePage(params.get("page"), result.courses.length);
+  const pageCourses = useMemo(() => pageSlice(result.courses, page), [result.courses, page]);
+  const listTop = useRef<HTMLParagraphElement>(null);
+  const changePage = (next: number) => {
+    // ページ送りは履歴に残す（戻るで前のページへ）
+    setParams((prev) => {
+      const params = new URLSearchParams(prev);
+      if (next > 1) params.set("page", String(next));
+      else params.delete("page");
+      return params;
+    });
+  };
+  // ページ送り（戻る・進むも含む）のときだけ一覧の先頭を表示する。
+  // 読み込み直後や、条件を変えて 1 ページ目に戻ったときはスクロールしない
+  const pageParam = params.get("page");
+  const otherParams = (() => {
+    const rest = new URLSearchParams(params);
+    rest.delete("page");
+    return rest.toString();
+  })();
+  const previousLocation = useRef({ pageParam, otherParams });
+  useEffect(() => {
+    const previous = previousLocation.current;
+    previousLocation.current = { pageParam, otherParams };
+    if (previous.pageParam !== pageParam && previous.otherParams === otherParams) {
+      listTop.current?.scrollIntoView({ block: "start" });
+    }
+  }, [pageParam, otherParams]);
 
   const [showFilters, setShowFilters] = useState(() => countActiveFilters(filter) > 0);
   const activeFilters = countActiveFilters(filter);
@@ -94,6 +127,7 @@ export function CourseSearchPage() {
         // Q は学期ごとに違う
         params.delete("quarter");
         params.delete("course");
+        params.delete("page");
         return params;
       },
       { replace: true },
@@ -169,8 +203,14 @@ export function CourseSearchPage() {
         </p>
       ) : (
         <>
-          <p className="text-sm text-muted-foreground" aria-live="polite">
+          <p
+            ref={listTop}
+            className="scroll-mt-16 text-sm text-muted-foreground"
+            aria-live="polite"
+          >
             該当 {result.courses.length} 件
+            {totalPages > 1 &&
+              `（${(page - 1) * PAGE_SIZE + 1}〜${Math.min(page * PAGE_SIZE, result.courses.length)} 件目）`}
           </p>
           {result.hiddenRetakeCount > 0 && (
             <p className="text-sm text-muted-foreground">
@@ -189,7 +229,10 @@ export function CourseSearchPage() {
               条件に合う授業がありません。検索語や絞り込みを変えてみてください
             </p>
           ) : (
-            <CourseList courses={result.courses} onSelect={(c) => setSelected(c.code)} />
+            <>
+              <CourseList courses={pageCourses} onSelect={(c) => setSelected(c.code)} />
+              <PaginationNav page={page} total={totalPages} onChange={changePage} />
+            </>
           )}
         </>
       )}

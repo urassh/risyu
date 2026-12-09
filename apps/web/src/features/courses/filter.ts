@@ -147,6 +147,8 @@ export function filterToParams(
   base = new URLSearchParams(),
 ): URLSearchParams {
   const params = new URLSearchParams(base);
+  // 条件が変わったら 1 ページ目に戻す
+  params.delete("page");
   const set = (key: string, values: readonly (string | number)[]) => {
     if (values.length > 0) params.set(key, values.join(","));
     else params.delete(key);

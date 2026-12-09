@@ -7,7 +7,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { formatSchedule, quarterLabel, slotLabel } from "../format";
+import { formatSchedule, quarterLabel, roomLabel, slotLabel } from "../format";
 
 type CourseDetailDialogProps = {
   course: CatalogCourse | undefined;
@@ -53,7 +53,7 @@ export function CourseDetailDialog({ course, onClose }: CourseDetailDialogProps)
                       <li key={`${slot.quarter}-${slot.day}-${slot.period}`}>
                         {quarterLabel(slot.quarter)} {slotLabel(slot)}
                         <span className="ml-2 text-muted-foreground">
-                          {slot.room ?? "教室未定"}
+                          {slot.room ? roomLabel(slot.room) : "教室未定"}
                         </span>
                       </li>
                     ))}

@@ -45,6 +45,12 @@ describe("formatRooms", () => {
       ]),
     ).toBe("32B・21A");
     expect(formatRooms([{ quarter: "Q3", day: "mon", period: 1, room: null }])).toBeNull();
+    expect(
+      formatRooms([
+        { quarter: "Q3", day: "fri", period: 1, room: "72A" },
+        { quarter: "Q4", day: "fri", period: 1, room: "72Ａ" },
+      ]),
+    ).toBe("72A");
   });
 });
 

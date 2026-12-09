@@ -6,6 +6,9 @@ import "./index.css";
 const root = document.getElementById("root");
 if (!root) throw new Error("#root not found");
 
+// 戻る・進むのスクロール位置はアプリで決める（一覧のページ送りで先頭を表示する）
+history.scrollRestoration = "manual";
+
 createRoot(root).render(
   <StrictMode>
     <App />
