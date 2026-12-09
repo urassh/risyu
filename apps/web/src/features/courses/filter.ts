@@ -31,7 +31,8 @@ export const emptyFilter: CourseFilter = {
 };
 
 export const YEARS = [1, 2, 3, 4] as const;
-export const PERIODS = [1, 2, 3, 4, 5, 6, 7] as const;
+/** 時限は 1〜5（6・7 限の授業は無い） */
+export const PERIODS = [1, 2, 3, 4, 5] as const;
 
 /** 学期の2つの Q */
 export function quartersOfTerm(term: string): Quarter[] {

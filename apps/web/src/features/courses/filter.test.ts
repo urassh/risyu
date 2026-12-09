@@ -115,14 +115,14 @@ describe("URL params", () => {
 
   it("ignores invalid and duplicate values", () => {
     const params = new URLSearchParams(
-      "dept=env-creation,環創,env-creation&year=0,1,9&day=sun,mon&period=8,7&quarter=Q5,Q4",
+      "dept=env-creation,環創,env-creation&year=0,1,9&day=sun,mon&period=6,7,5&quarter=Q5,Q4",
     );
     expect(filterFromParams(params)).toEqual(
       filter({
         departments: ["env-creation"],
         years: [1],
         days: ["mon"],
-        periods: [7],
+        periods: [5],
         quarters: ["Q4"],
       }),
     );
