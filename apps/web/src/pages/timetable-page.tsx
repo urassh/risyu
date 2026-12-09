@@ -1,10 +1,11 @@
-import type { CatalogCourse } from "@risyu/shared";
+import { type CatalogCourse, type Quarter, quarterSchema } from "@risyu/shared";
 import { TriangleAlertIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { CourseDetailDialog } from "@/features/courses/components/course-detail-dialog";
 import { OfflineNotice, resolveTerm, TermSelect } from "@/features/courses/components/term-select";
+import { quartersOfTerm } from "@/features/courses/filter";
 import { dayLabels, quarterLabel } from "@/features/courses/format";
 import { useCatalog, useTerms } from "@/features/courses/hooks";
 import { SlotCoursesDialog } from "@/features/timetable/components/slot-courses-dialog";
@@ -52,7 +53,17 @@ export function TimetablePage() {
     return [...map.values()];
   }, [resolved]);
 
-  // スマートフォンでは Q をタブで切り替える
+  // 学期・Q の選択で Q を1つに絞れる（URL の quarter。例: Q3）。絞っていなければ学期の両方の Q を出す
+  const quarterParam = quarterSchema.safeParse(params.get("quarter"));
+  const onlyQuarter =
+    term && quarterParam.success && quartersOfTerm(term).includes(quarterParam.data)
+      ? quarterParam.data
+      : undefined;
+  const shown = onlyQuarter
+    ? resolved.filter((r) => toCatalogQuarter(r.quarter) === onlyQuarter)
+    : resolved;
+
+  // 両方の Q を出すとき、スマートフォンでは Q をタブで切り替える
   const [activeIndex, setActiveIndex] = useState(0);
 
   const selectedCode = params.get("course");
@@ -80,11 +91,13 @@ export function TimetablePage() {
       { replace: true },
     );
 
-  const changeTerm = (next: string) =>
+  const changeTerm = (next: string, quarter: Quarter | undefined) =>
     setParams(
       (prev) => {
         const params = new URLSearchParams(prev);
         params.set("term", next);
+        if (quarter) params.set("quarter", quarter);
+        else params.delete("quarter");
         params.delete("course");
         params.delete("slot");
         return params;
@@ -99,7 +112,13 @@ export function TimetablePage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-bold">時間割</h1>
-        <TermSelect term={term} terms={terms.data} onChange={changeTerm} />
+        <TermSelect
+          term={term}
+          terms={terms.data}
+          quarter={onlyQuarter}
+          withQuarters
+          onChange={changeTerm}
+        />
       </div>
 
       {(terms.offline || catalog.offline) && <OfflineNotice />}
@@ -124,30 +143,32 @@ export function TimetablePage() {
             </p>
           )}
 
-          <div
-            role="tablist"
-            aria-label="Q"
-            className="flex gap-1 rounded-lg bg-muted p-1 md:hidden"
-          >
-            {resolved.map((r, index) => (
-              <button
-                key={r.quarter}
-                type="button"
-                role="tab"
-                aria-selected={index === activeIndex}
-                onClick={() => setActiveIndex(index)}
-                className={cn(
-                  "flex-1 rounded-md py-1.5 text-sm font-medium",
-                  index === activeIndex ? "bg-background shadow-xs" : "text-muted-foreground",
-                )}
-              >
-                {quarterLabel(toCatalogQuarter(r.quarter))}（{r.courses.length}）
-              </button>
-            ))}
-          </div>
+          {!onlyQuarter && (
+            <div
+              role="tablist"
+              aria-label="Q"
+              className="flex gap-1 rounded-lg bg-muted p-1 md:hidden"
+            >
+              {resolved.map((r, index) => (
+                <button
+                  key={r.quarter}
+                  type="button"
+                  role="tab"
+                  aria-selected={index === activeIndex}
+                  onClick={() => setActiveIndex(index)}
+                  className={cn(
+                    "flex-1 rounded-md py-1.5 text-sm font-medium",
+                    index === activeIndex ? "bg-background shadow-xs" : "text-muted-foreground",
+                  )}
+                >
+                  {quarterLabel(toCatalogQuarter(r.quarter))}（{r.courses.length}）
+                </button>
+              ))}
+            </div>
+          )}
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {resolved.map((r, index) => {
+          <div className={cn("grid gap-6", shown.length > 1 && "md:grid-cols-2")}>
+            {shown.map((r, index) => {
               const quarter = toCatalogQuarter(r.quarter);
               const conflicts = findConflicts(r.courses).filter((c) => c.quarter === quarter);
               const credits = totalCredits(r.courses);
@@ -156,7 +177,10 @@ export function TimetablePage() {
                 <section
                   key={r.quarter}
                   aria-label={quarterLabel(quarter)}
-                  className={cn("space-y-3", index !== activeIndex && "hidden md:block")}
+                  className={cn(
+                    "space-y-3",
+                    !onlyQuarter && index !== activeIndex && "hidden md:block",
+                  )}
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <h2 className="font-bold">{quarterLabel(quarter)}</h2>

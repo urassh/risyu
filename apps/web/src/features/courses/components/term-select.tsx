@@ -1,6 +1,7 @@
-import { type TermList, termSchema } from "@risyu/shared";
+import { type Quarter, quarterSchema, type TermList, termSchema } from "@risyu/shared";
 import { ChevronDownIcon, WifiOffIcon } from "lucide-react";
-import { termLabel } from "../format";
+import { quartersOfTerm } from "../filter";
+import { quarterLabel, termLabel } from "../format";
 
 /** URL の term（正しい形式のとき）か、最新の学期 */
 export function resolveTerm(
@@ -13,24 +14,46 @@ export function resolveTerm(
 type TermSelectProps = {
   term: string | undefined;
   terms: TermList | undefined;
-  onChange: (term: string) => void;
+  /** withQuarters のとき、選んでいる Q（undefined は学期の両方の Q） */
+  quarter?: Quarter;
+  /** 学期に加えて、その学期の Q（例: 3Q・4Q）も選べるようにする */
+  withQuarters?: boolean;
+  onChange: (term: string, quarter: Quarter | undefined) => void;
 };
 
-export function TermSelect({ term, terms, onChange }: TermSelectProps) {
-  const options = terms?.terms.map((t) => t.id) ?? [];
-  if (term && !options.includes(term)) options.unshift(term);
-  if (options.length === 0) return null;
+const SEPARATOR = "|";
+
+export function TermSelect({ term, terms, quarter, withQuarters, onChange }: TermSelectProps) {
+  const ids = terms?.terms.map((t) => t.id) ?? [];
+  if (term && !ids.includes(term)) ids.unshift(term);
+  if (ids.length === 0) return null;
+
+  const options = ids.flatMap((id) => [
+    { value: id, label: termLabel(id) },
+    ...(withQuarters
+      ? quartersOfTerm(id).map((q) => ({
+          value: `${id}${SEPARATOR}${q}`,
+          label: `${id.slice(0, 4)}年度 ${quarterLabel(q)}`,
+        }))
+      : []),
+  ]);
+  const value = term && withQuarters && quarter ? `${term}${SEPARATOR}${quarter}` : term;
+
   return (
     <div className="relative">
       <select
-        aria-label="学期"
-        value={term}
-        onChange={(e) => onChange(e.target.value)}
+        aria-label={withQuarters ? "学期・Q" : "学期"}
+        value={value}
+        onChange={(e) => {
+          const [id = "", q] = e.target.value.split(SEPARATOR);
+          const parsed = quarterSchema.safeParse(q);
+          onChange(id, parsed.success ? parsed.data : undefined);
+        }}
         className="h-9 appearance-none rounded-md border bg-background pr-8 pl-3 text-sm font-medium shadow-xs outline-none hover:bg-accent focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30"
       >
-        {options.map((id) => (
-          <option key={id} value={id}>
-            {termLabel(id)}
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
           </option>
         ))}
       </select>
