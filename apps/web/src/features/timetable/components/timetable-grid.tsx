@@ -79,7 +79,7 @@ export function TimetableGrid({
                   <td
                     key={day}
                     className={cn(
-                      "h-16 rounded-md border p-1 align-top",
+                      "h-16 rounded-md border p-0.5 align-top",
                       entries.length === 0 && "border-dashed bg-muted/30",
                       conflict && "border-destructive bg-destructive/10",
                     )}
