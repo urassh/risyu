@@ -47,7 +47,13 @@ export function CourseSearchPage() {
   );
   const renderAction = (course: CatalogCourse) =>
     term ? (
-      <TimetableAction course={course} term={term} timetables={timetables} placed={placed} />
+      <TimetableAction
+        course={course}
+        term={term}
+        timetables={timetables}
+        placed={placed}
+        onDone={() => setSelected(null)}
+      />
     ) : null;
 
   const filter = useMemo(() => filterFromParams(params), [params]);

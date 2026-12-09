@@ -54,6 +54,7 @@ function SlotCourses({
   timetables,
   placed,
   onSelectCourse,
+  onClose,
 }: SlotCoursesDialogProps & { slot: SlotPosition }) {
   // 学科は保存した値で始め、選び直したら保存する（ADR 0011）。再履修クラスは保存しない
   const [departments, setDepartments] = useState<Department[]>(loadDepartmentPreference);
@@ -155,6 +156,7 @@ function SlotCourses({
                     term={term}
                     timetables={timetables}
                     placed={placed}
+                    onDone={onClose}
                   />
                 }
               />

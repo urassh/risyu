@@ -110,6 +110,17 @@ export function TimetablePage() {
     );
   // コマを選んだときの「この時間の授業」（URL の slot。例: Q3-mon-1）
   const selectedSlot = parseSlotKey(params.get("slot"));
+  // 追加・外すの後は、詳細と「この時間の授業」をまとめて閉じる
+  const closeDialogs = () =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("course");
+        next.delete("slot");
+        return next;
+      },
+      { replace: true },
+    );
   const setSlot = (slot: SlotPosition | null) =>
     setParams(
       (prev) => {
@@ -321,6 +332,7 @@ export function TimetablePage() {
               term={term}
               timetables={timetables}
               placed={placed}
+              onDone={closeDialogs}
             />
           )
         }

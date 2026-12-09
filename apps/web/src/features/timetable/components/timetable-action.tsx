@@ -11,6 +11,8 @@ type TimetableActionProps = {
   timetables: TermTimetables;
   /** 時間割に入っている授業（重複の判定に使う） */
   placed: CatalogCourse[];
+  /** 追加・外すの後に呼ぶ（モーダルを閉じるなど） */
+  onDone?: () => void;
 };
 
 export function conflictText(conflict: Conflict, course: CatalogCourse): string {
@@ -19,7 +21,13 @@ export function conflictText(conflict: Conflict, course: CatalogCourse): string 
 }
 
 /** 「時間割に追加」「追加済み（外す）」と、重なるコマの警告 */
-export function TimetableAction({ course, term, timetables, placed }: TimetableActionProps) {
+export function TimetableAction({
+  course,
+  term,
+  timetables,
+  placed,
+  onDone,
+}: TimetableActionProps) {
   const added = timetables.has(course.code);
   const conflicts = conflictsOnAdd(course, placed);
 
@@ -38,7 +46,10 @@ export function TimetableAction({ course, term, timetables, placed }: TimetableA
         <Button
           variant="secondary"
           size="sm"
-          onClick={() => timetables.remove({ term, code: course.code })}
+          onClick={() => {
+            timetables.remove({ term, code: course.code });
+            onDone?.();
+          }}
           aria-label={`${course.name} を時間割から外す`}
         >
           <CheckIcon />
@@ -48,7 +59,10 @@ export function TimetableAction({ course, term, timetables, placed }: TimetableA
         <Button
           variant="outline"
           size="sm"
-          onClick={() => timetables.add(course)}
+          onClick={() => {
+            timetables.add(course);
+            onDone?.();
+          }}
           aria-label={`${course.name} を時間割に追加`}
         >
           <PlusIcon />
