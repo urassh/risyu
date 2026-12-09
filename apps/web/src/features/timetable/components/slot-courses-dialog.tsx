@@ -111,9 +111,7 @@ function SlotCourses({
       </DialogHeader>
 
       <fieldset className="space-y-1.5">
-        <legend className="text-xs text-muted-foreground">
-          学科（選んだ学科はこのブラウザに保存されます）
-        </legend>
+        <legend className="text-xs text-muted-foreground">学科</legend>
         <div className="flex flex-wrap gap-1.5">
           {departmentOptions.map((department) => (
             <Chip

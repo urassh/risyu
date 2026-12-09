@@ -56,10 +56,7 @@ export function FilterPanel({ term, courses, filter, onChange }: FilterPanelProp
   return (
     <div className="space-y-4 rounded-lg border bg-card p-4">
       <div className="space-y-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-          <p className="text-sm font-medium">学科</p>
-          <p className="text-xs text-muted-foreground">選んだ学科はこのブラウザに保存されます</p>
-        </div>
+        <p className="text-sm font-medium">学科</p>
         {departmentGroups.map((group) => (
           <div key={group.faculty} className="space-y-1.5">
             <p className="text-xs text-muted-foreground">{faculties[group.faculty].name}</p>
