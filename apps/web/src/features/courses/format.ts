@@ -17,6 +17,12 @@ export const dayLabels: Record<Day, string> = {
   sat: "土",
 };
 
+/** 2026-fall → 2026年度 後期 */
+export function termLabel(term: string): string {
+  const [year, semester] = term.split("-");
+  return `${year}年度 ${semester === "spring" ? "前期" : "後期"}`;
+}
+
 /** Q3 → 3Q */
 export function quarterLabel(quarter: Quarter): string {
   return `${quarter.slice(1)}Q`;

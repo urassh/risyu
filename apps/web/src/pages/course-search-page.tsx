@@ -1,5 +1,5 @@
-import { type CatalogCourse, termSchema } from "@risyu/shared";
-import { ChevronDownIcon, SearchIcon, SlidersHorizontalIcon, WifiOffIcon } from "lucide-react";
+import type { CatalogCourse, Quarter } from "@risyu/shared";
+import { SearchIcon, SlidersHorizontalIcon } from "lucide-react";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
@@ -8,37 +8,101 @@ import { CourseDetailDialog } from "@/features/courses/components/course-detail-
 import { CourseList } from "@/features/courses/components/course-list";
 import { FilterPanel } from "@/features/courses/components/filter-panel";
 import { PaginationNav } from "@/features/courses/components/pagination-nav";
+import { OfflineNotice, resolveTerm, TermSelect } from "@/features/courses/components/term-select";
 import {
   applyFilter,
   type CourseFilter,
   countActiveFilters,
   filterFromParams,
   filterToParams,
+  quartersOfTerm,
 } from "@/features/courses/filter";
 import { useCatalog, useTerms } from "@/features/courses/hooks";
 import { PAGE_SIZE, pageCount, pageSlice, parsePage } from "@/features/courses/pagination";
 import { createSearchIndex } from "@/features/courses/search";
+import {
+  loadDepartmentPreference,
+  saveDepartmentPreference,
+} from "@/features/preferences/departments";
+import { loadSearchQuarters, saveSearchQuarters } from "@/features/preferences/search-quarters";
+import { TimetableAction } from "@/features/timetable/components/timetable-action";
+import { useTermTimetables } from "@/features/timetable/hooks";
 
 const EMPTY: CatalogCourse[] = [];
-
-function termLabel(term: string): string {
-  const [year, semester] = term.split("-");
-  return `${year}年度 ${semester === "spring" ? "前期" : "後期"}`;
-}
 
 export function CourseSearchPage() {
   const [params, setParams] = useSearchParams();
   const terms = useTerms();
 
   const termParam = params.get("term");
-  const term =
-    termParam && termSchema.safeParse(termParam).success ? termParam : terms.data?.terms[0]?.id;
+  const term = resolveTerm(termParam, terms.data);
   const catalog = useCatalog(term);
   const courses = catalog.data?.term === term ? (catalog.data?.courses ?? EMPTY) : EMPTY;
 
+  // 時間割（学期の2つの Q）。詳細のモーダルでの追加・外す・重なるコマの警告に使う（一覧には出さない）
+  const timetables = useTermTimetables(term);
+  const placed = useMemo(
+    () => courses.filter((course) => timetables.has(course.code) && course.removedAt === null),
+    [courses, timetables],
+  );
+  const renderAction = (course: CatalogCourse) =>
+    term ? (
+      <TimetableAction
+        course={course}
+        term={term}
+        timetables={timetables}
+        placed={placed}
+        onDone={() => setSelected(null)}
+      />
+    ) : null;
+
   const filter = useMemo(() => filterFromParams(params), [params]);
-  const updateFilter = (next: CourseFilter) =>
+  const updateFilter = (next: CourseFilter) => {
+    // 選んだ学科は次回の既定として保存する（ADR 0011）
+    if (next.departments.join(",") !== filter.departments.join(",")) {
+      saveDepartmentPreference(next.departments);
+    }
+    // 選んだ Q も学期ごとに保存する（時間割の表示と同じ）
+    if (term && next.quarters.join(",") !== filter.quarters.join(",")) {
+      saveSearchQuarters(term, next.quarters);
+    }
     setParams((prev) => filterToParams(next, prev), { replace: true });
+  };
+
+  // URL に学科が無ければ、保存した学科を選んだ状態で始める（URL の学科を優先。ADR 0011）
+  const appliedPreference = useRef(false);
+  useEffect(() => {
+    if (appliedPreference.current) return;
+    appliedPreference.current = true;
+    const saved = loadDepartmentPreference();
+    if (params.has("dept") || saved.length === 0) return;
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set("dept", saved.join(","));
+        return next;
+      },
+      { replace: true },
+    );
+  }, [params, setParams]);
+
+  // URL に Q が無ければ、その学期で保存した Q を選んだ状態で始める（URL を優先）。学期を変えたときも同じ
+  const appliedQuartersFor = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!term || appliedQuartersFor.current === term) return;
+    appliedQuartersFor.current = term;
+    const saved = loadSearchQuarters(term).filter((q) => quartersOfTerm(term).includes(q));
+    if (params.has("quarter") || saved.length === 0) return;
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set("quarter", saved.join(","));
+        next.delete("page");
+        return next;
+      },
+      { replace: true },
+    );
+  }, [term, params, setParams]);
 
   // 検索語は入力中は手元に持ち、少し待ってから URL に書く（IME の変換中に URL を書き換えないように）
   const [queryInput, setQueryInput] = useState(filter.query);
@@ -119,37 +183,32 @@ export function CourseSearchPage() {
       { replace: true },
     );
 
-  const changeTerm = (next: string) =>
+  // 学期・Q の選択（時間割と同じ）。Q を選ぶと絞り込みの Q をその Q だけにし、学期を選ぶと Q の絞り込みを外す
+  const changeTerm = (next: string, quarter: Quarter | undefined) => {
+    saveSearchQuarters(next, quarter ? [quarter] : []);
     setParams(
       (prev) => {
         const params = new URLSearchParams(prev);
         params.set("term", next);
-        // Q は学期ごとに違う
-        params.delete("quarter");
-        params.delete("course");
+        if (quarter) params.set("quarter", quarter);
+        else params.delete("quarter");
+        if (next !== term) params.delete("course");
         params.delete("page");
         return params;
       },
       { replace: true },
     );
+  };
+  // 絞り込みの Q が1つだけのとき、選択にもその Q を出す
+  const selectedQuarter = filter.quarters.length === 1 ? filter.quarters[0] : undefined;
 
-  const termOptions = terms.data?.terms.map((t) => t.id) ?? (term ? [term] : []);
-  if (term && !termOptions.includes(term)) termOptions.unshift(term);
   const offline = terms.offline || catalog.offline;
 
   return (
-    <div className="space-y-4">
+    <div className="max-w-3xl space-y-4">
       <h1 className="text-xl font-bold">授業を探す</h1>
 
-      {offline && (
-        <p
-          role="status"
-          className="flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900"
-        >
-          <WifiOffIcon className="size-4 shrink-0" />
-          オフラインのため、保存済みの授業データを表示しています
-        </p>
-      )}
+      {offline && <OfflineNotice />}
 
       <div className="space-y-2">
         <div className="relative">
@@ -164,23 +223,13 @@ export function CourseSearchPage() {
           />
         </div>
         <div className="flex flex-wrap gap-2">
-          {termOptions.length > 0 && (
-            <div className="relative">
-              <select
-                aria-label="学期"
-                value={term}
-                onChange={(e) => changeTerm(e.target.value)}
-                className="h-9 appearance-none rounded-md border bg-background pr-8 pl-3 text-sm font-medium shadow-xs outline-none hover:bg-accent focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30"
-              >
-                {termOptions.map((id) => (
-                  <option key={id} value={id}>
-                    {termLabel(id)}
-                  </option>
-                ))}
-              </select>
-              <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-            </div>
-          )}
+          <TermSelect
+            term={term}
+            terms={terms.data}
+            quarter={selectedQuarter}
+            withQuarters
+            onChange={changeTerm}
+          />
           <Button
             variant="outline"
             onClick={() => setShowFilters((v) => !v)}
@@ -199,7 +248,7 @@ export function CourseSearchPage() {
       </div>
 
       {showFilters && term && (
-        <FilterPanel term={term} courses={courses} filter={filter} onChange={updateFilter} />
+        <FilterPanel courses={courses} filter={filter} onChange={updateFilter} />
       )}
 
       {terms.status === "error" && !term ? (
@@ -246,7 +295,11 @@ export function CourseSearchPage() {
         </>
       )}
 
-      <CourseDetailDialog course={selected} onClose={() => setSelected(null)} />
+      <CourseDetailDialog
+        course={selected}
+        onClose={() => setSelected(null)}
+        action={selected && renderAction(selected)}
+      />
     </div>
   );
 }

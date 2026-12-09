@@ -39,12 +39,11 @@ export function quartersOfTerm(term: string): Quarter[] {
   return term.endsWith("-spring") ? ["Q1", "Q2"] : ["Q3", "Q4"];
 }
 
-/** 検索語以外の絞り込みの数 */
+/** 絞り込みパネルで選んでいる条件の数（検索語と、学期・Q の選択で選ぶ Q は数えない） */
 export function countActiveFilters(filter: CourseFilter): number {
   return (
     filter.departments.length +
     filter.years.length +
-    filter.quarters.length +
     filter.days.length +
     filter.periods.length +
     (filter.includeRetake ? 1 : 0)

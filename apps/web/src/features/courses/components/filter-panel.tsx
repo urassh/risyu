@@ -9,12 +9,11 @@ import {
 } from "@risyu/shared";
 import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { type CourseFilter, emptyFilter, PERIODS, quartersOfTerm, YEARS } from "../filter";
-import { dayLabels, quarterLabel } from "../format";
+import { type CourseFilter, emptyFilter, PERIODS, YEARS } from "../filter";
+import { dayLabels } from "../format";
 import { Chip } from "./chip";
 
 type FilterPanelProps = {
-  term: string;
   courses: CatalogCourse[];
   filter: CourseFilter;
   onChange: (filter: CourseFilter) => void;
@@ -33,7 +32,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
-export function FilterPanel({ term, courses, filter, onChange }: FilterPanelProps) {
+export function FilterPanel({ courses, filter, onChange }: FilterPanelProps) {
   // 学期の授業に出てくる学科（と選択中の学科）を学部ごとにまとめる
   const departmentGroups = useMemo(() => {
     const used = new Set<Department>(filter.departments);
@@ -89,18 +88,6 @@ export function FilterPanel({ term, courses, filter, onChange }: FilterPanelProp
         ))}
       </Section>
 
-      <Section title="Q">
-        {quartersOfTerm(term).map((quarter) => (
-          <Chip
-            key={quarter}
-            pressed={filter.quarters.includes(quarter)}
-            onPressedChange={(on) => set({ quarters: toggle(filter.quarters, quarter, on) })}
-          >
-            {quarterLabel(quarter)}
-          </Chip>
-        ))}
-      </Section>
-
       <Section title="曜日">
         {daySchema.options.map((day) => (
           <Chip
@@ -135,7 +122,10 @@ export function FilterPanel({ term, courses, filter, onChange }: FilterPanelProp
         <Button
           variant="ghost"
           size="sm"
-          onClick={() => onChange({ ...emptyFilter, query: filter.query })}
+          // 検索語と Q（学期・Q の選択で選ぶ）は残す
+          onClick={() =>
+            onChange({ ...emptyFilter, query: filter.query, quarters: filter.quarters })
+          }
         >
           条件をクリア
         </Button>

@@ -12,6 +12,8 @@ import { formatSchedule, quarterLabel, roomLabel, slotLabel } from "../format";
 type CourseDetailDialogProps = {
   course: CatalogCourse | undefined;
   onClose: () => void;
+  /** 詳細の下に出す操作（時間割への追加・外すなど） */
+  action?: React.ReactNode;
 };
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -23,7 +25,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
-export function CourseDetailDialog({ course, onClose }: CourseDetailDialogProps) {
+export function CourseDetailDialog({ course, onClose, action }: CourseDetailDialogProps) {
   return (
     <Dialog open={course !== undefined} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-h-[90dvh] overflow-y-auto">
@@ -80,6 +82,7 @@ export function CourseDetailDialog({ course, onClose }: CourseDetailDialogProps)
               </Row>
               {course.note && <Row label="備考">{course.note}</Row>}
             </dl>
+            {action && <div className="border-t pt-4">{action}</div>}
           </>
         )}
       </DialogContent>
