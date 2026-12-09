@@ -1,0 +1,211 @@
+import { type CatalogCourse, termSchema } from "@risyu/shared";
+import { SearchIcon, SlidersHorizontalIcon, WifiOffIcon } from "lucide-react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { CourseDetailDialog } from "@/features/courses/components/course-detail-dialog";
+import { CourseList } from "@/features/courses/components/course-list";
+import { FilterPanel } from "@/features/courses/components/filter-panel";
+import {
+  applyFilter,
+  type CourseFilter,
+  countActiveFilters,
+  filterFromParams,
+  filterToParams,
+} from "@/features/courses/filter";
+import { useCatalog, useTerms } from "@/features/courses/hooks";
+import { createSearchIndex } from "@/features/courses/search";
+
+const EMPTY: CatalogCourse[] = [];
+
+function termLabel(term: string): string {
+  const [year, semester] = term.split("-");
+  return `${year}年度 ${semester === "spring" ? "前期" : "後期"}`;
+}
+
+export function CourseSearchPage() {
+  const [params, setParams] = useSearchParams();
+  const terms = useTerms();
+
+  const termParam = params.get("term");
+  const term =
+    termParam && termSchema.safeParse(termParam).success ? termParam : terms.data?.terms[0]?.id;
+  const catalog = useCatalog(term);
+  const courses = catalog.data?.term === term ? (catalog.data?.courses ?? EMPTY) : EMPTY;
+
+  const filter = useMemo(() => filterFromParams(params), [params]);
+  const updateFilter = (next: CourseFilter) =>
+    setParams((prev) => filterToParams(next, prev), { replace: true });
+
+  // 検索語は入力中は手元に持ち、少し待ってから URL に書く（IME の変換中に URL を書き換えないように）
+  const [queryInput, setQueryInput] = useState(filter.query);
+  const writtenQuery = useRef(filter.query);
+  useEffect(() => {
+    if (filter.query !== writtenQuery.current) {
+      // 戻る・進むで URL が変わった
+      writtenQuery.current = filter.query;
+      setQueryInput(filter.query);
+    }
+  }, [filter.query]);
+  useEffect(() => {
+    if (queryInput === writtenQuery.current) return;
+    const timer = setTimeout(() => {
+      writtenQuery.current = queryInput;
+      setParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          if (queryInput) next.set("q", queryInput);
+          else next.delete("q");
+          return next;
+        },
+        { replace: true },
+      );
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [queryInput, setParams]);
+
+  const query = useDeferredValue(queryInput);
+  const index = useMemo(() => createSearchIndex(courses), [courses]);
+  const candidates = useMemo(() => index.search(query), [index, query]);
+  const result = useMemo(() => applyFilter(candidates, filter), [candidates, filter]);
+
+  const [showFilters, setShowFilters] = useState(() => countActiveFilters(filter) > 0);
+  const activeFilters = countActiveFilters(filter);
+
+  const selectedCode = params.get("course");
+  const selected = selectedCode ? courses.find((c) => c.code === selectedCode) : undefined;
+  const setSelected = (code: string | null) =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (code) next.set("course", code);
+        else next.delete("course");
+        return next;
+      },
+      { replace: true },
+    );
+
+  const changeTerm = (next: string) =>
+    setParams(
+      (prev) => {
+        const params = new URLSearchParams(prev);
+        params.set("term", next);
+        // Q は学期ごとに違う
+        params.delete("quarter");
+        params.delete("course");
+        return params;
+      },
+      { replace: true },
+    );
+
+  const termOptions = terms.data?.terms.map((t) => t.id) ?? (term ? [term] : []);
+  if (term && !termOptions.includes(term)) termOptions.unshift(term);
+  const offline = terms.offline || catalog.offline;
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-xl font-bold">授業を探す</h1>
+        {termOptions.length > 0 && (
+          <select
+            aria-label="学期"
+            value={term}
+            onChange={(e) => changeTerm(e.target.value)}
+            className="h-9 rounded-md border bg-background px-2 text-sm"
+          >
+            {termOptions.map((id) => (
+              <option key={id} value={id}>
+                {termLabel(id)}
+              </option>
+            ))}
+          </select>
+        )}
+      </div>
+
+      {offline && (
+        <p
+          role="status"
+          className="flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900"
+        >
+          <WifiOffIcon className="size-4 shrink-0" />
+          オフラインのため、保存済みの授業データを表示しています
+        </p>
+      )}
+
+      <div className="flex gap-2">
+        <div className="relative flex-1">
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            type="search"
+            value={queryInput}
+            onChange={(e) => setQueryInput(e.target.value)}
+            placeholder="科目名・担当者・コード"
+            aria-label="授業を検索"
+            className="pl-8"
+          />
+        </div>
+        <Button
+          variant={showFilters ? "secondary" : "outline"}
+          onClick={() => setShowFilters((v) => !v)}
+          aria-expanded={showFilters}
+        >
+          <SlidersHorizontalIcon />
+          絞り込み{activeFilters > 0 && `（${activeFilters}）`}
+        </Button>
+      </div>
+
+      {showFilters && term && (
+        <FilterPanel term={term} courses={courses} filter={filter} onChange={updateFilter} />
+      )}
+
+      {terms.status === "error" && !term ? (
+        <ErrorMessage message={terms.error} />
+      ) : catalog.status === "error" ? (
+        <ErrorMessage message={catalog.error} />
+      ) : catalog.status === "loading" || courses === EMPTY ? (
+        <p className="py-8 text-center text-sm text-muted-foreground">
+          授業データを読み込んでいます…
+        </p>
+      ) : (
+        <>
+          <p className="text-sm text-muted-foreground" aria-live="polite">
+            該当 {result.courses.length} 件
+          </p>
+          {result.hiddenRetakeCount > 0 && (
+            <p className="text-sm text-muted-foreground">
+              ほかに再履修クラスが {result.hiddenRetakeCount} 件あります。
+              <Button
+                variant="link"
+                className="h-auto p-0"
+                onClick={() => updateFilter({ ...filter, includeRetake: true })}
+              >
+                再履修クラスも表示する
+              </Button>
+            </p>
+          )}
+          {result.courses.length === 0 ? (
+            <p className="rounded-lg border border-dashed py-10 text-center text-sm text-muted-foreground">
+              条件に合う授業がありません。検索語や絞り込みを変えてみてください
+            </p>
+          ) : (
+            <CourseList courses={result.courses} onSelect={(c) => setSelected(c.code)} />
+          )}
+        </>
+      )}
+
+      <CourseDetailDialog course={selected} onClose={() => setSelected(null)} />
+    </div>
+  );
+}
+
+function ErrorMessage({ message }: { message: string }) {
+  return (
+    <div role="alert" className="space-y-3 rounded-lg border border-destructive/40 p-4 text-sm">
+      <p>{message}</p>
+      <Button variant="outline" size="sm" onClick={() => window.location.reload()}>
+        再読み込み
+      </Button>
+    </div>
+  );
+}

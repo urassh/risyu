@@ -1,8 +1,38 @@
+import { BrowserRouter, NavLink, Route, Routes } from "react-router";
+import { cn } from "@/lib/utils";
+import { CourseSearchPage } from "@/pages/course-search-page";
+
+function NotFound() {
+  return <p className="py-8 text-center text-muted-foreground">ページが見つかりません</p>;
+}
+
 export function App() {
   return (
-    <main className="mx-auto max-w-3xl p-8">
-      <h1 className="text-2xl font-bold">risyu</h1>
-      <p className="mt-2 text-neutral-600">履修をスムーズに組むためのツール</p>
-    </main>
+    <BrowserRouter>
+      <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
+        <div className="mx-auto flex h-12 max-w-3xl items-center gap-4 px-4">
+          <span className="font-bold">risyu</span>
+          <nav className="flex gap-1 text-sm">
+            <NavLink
+              to="/"
+              className={({ isActive }) =>
+                cn(
+                  "rounded-md px-2 py-1",
+                  isActive ? "bg-secondary font-medium" : "text-muted-foreground",
+                )
+              }
+            >
+              授業を探す
+            </NavLink>
+          </nav>
+        </div>
+      </header>
+      <main className="mx-auto max-w-3xl px-4 py-4">
+        <Routes>
+          <Route path="/" element={<CourseSearchPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+    </BrowserRouter>
   );
 }
