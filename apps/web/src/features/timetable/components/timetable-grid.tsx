@@ -17,6 +17,11 @@ type TimetableGridProps = {
 
 type CellEntry = { course: CatalogCourse; room: string | null };
 
+/** 英字だけの科目名か（ハイフネーションを英語の規則で行うため lang="en" にする） */
+function isLatinOnly(name: string): boolean {
+  return /^[\x20-\x7E]+$/.test(name);
+}
+
 /** 1つの Q の時間割（月〜土 × 時限） */
 export function TimetableGrid({
   quarter,
@@ -88,11 +93,15 @@ export function TimetableGrid({
                         onClick={() => onSelect(course)}
                         className="flex min-w-0 flex-1 flex-col justify-start rounded-sm bg-primary/10 px-1 py-0.5 text-left outline-none hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-ring/50"
                       >
-                        <span className="line-clamp-3 text-[11px] leading-tight font-medium break-all">
+                        {/* 単語の途中では折り返さない。1語がコマに収まらないときだけ分ける（英語はハイフン付き） */}
+                        <span
+                          lang={isLatinOnly(course.name) ? "en" : undefined}
+                          className="line-clamp-3 text-[11px] leading-tight font-medium break-words hyphens-auto [hyphenate-limit-chars:4_2_2]"
+                        >
                           {course.name}
                         </span>
                         {room && (
-                          <span className="block truncate text-[10px] leading-tight text-muted-foreground">
+                          <span className="mt-auto block truncate pt-0.5 text-[10px] leading-tight text-muted-foreground">
                             {roomLabel(room)}
                           </span>
                         )}
