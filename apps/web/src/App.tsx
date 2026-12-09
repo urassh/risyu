@@ -1,6 +1,7 @@
 import { BrowserRouter, NavLink, Route, Routes } from "react-router";
 import { cn } from "@/lib/utils";
 import { CourseSearchPage } from "@/pages/course-search-page";
+import { TimetablePage } from "@/pages/timetable-page";
 
 function NotFound() {
   return <p className="py-8 text-center text-muted-foreground">ページが見つかりません</p>;
@@ -24,12 +25,24 @@ export function App() {
             >
               授業を探す
             </NavLink>
+            <NavLink
+              to="/timetable"
+              className={({ isActive }) =>
+                cn(
+                  "rounded-md px-2 py-1",
+                  isActive ? "bg-secondary font-medium" : "text-muted-foreground",
+                )
+              }
+            >
+              時間割
+            </NavLink>
           </nav>
         </div>
       </header>
       <main className="mx-auto max-w-3xl px-4 py-4">
         <Routes>
           <Route path="/" element={<CourseSearchPage />} />
+          <Route path="/timetable" element={<TimetablePage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

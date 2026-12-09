@@ -1,5 +1,5 @@
-import { type CatalogCourse, termSchema } from "@risyu/shared";
-import { ChevronDownIcon, SearchIcon, SlidersHorizontalIcon, WifiOffIcon } from "lucide-react";
+import type { CatalogCourse } from "@risyu/shared";
+import { SearchIcon, SlidersHorizontalIcon } from "lucide-react";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,7 @@ import { CourseDetailDialog } from "@/features/courses/components/course-detail-
 import { CourseList } from "@/features/courses/components/course-list";
 import { FilterPanel } from "@/features/courses/components/filter-panel";
 import { PaginationNav } from "@/features/courses/components/pagination-nav";
+import { OfflineNotice, resolveTerm, TermSelect } from "@/features/courses/components/term-select";
 import {
   applyFilter,
   type CourseFilter,
@@ -18,23 +19,30 @@ import {
 import { useCatalog, useTerms } from "@/features/courses/hooks";
 import { PAGE_SIZE, pageCount, pageSlice, parsePage } from "@/features/courses/pagination";
 import { createSearchIndex } from "@/features/courses/search";
+import { TimetableAction } from "@/features/timetable/components/timetable-action";
+import { useTermTimetables } from "@/features/timetable/hooks";
 
 const EMPTY: CatalogCourse[] = [];
-
-function termLabel(term: string): string {
-  const [year, semester] = term.split("-");
-  return `${year}年度 ${semester === "spring" ? "前期" : "後期"}`;
-}
 
 export function CourseSearchPage() {
   const [params, setParams] = useSearchParams();
   const terms = useTerms();
 
   const termParam = params.get("term");
-  const term =
-    termParam && termSchema.safeParse(termParam).success ? termParam : terms.data?.terms[0]?.id;
+  const term = resolveTerm(termParam, terms.data);
   const catalog = useCatalog(term);
   const courses = catalog.data?.term === term ? (catalog.data?.courses ?? EMPTY) : EMPTY;
+
+  // 時間割（学期の2つの Q）。追加・外す・重なるコマの警告に使う
+  const timetables = useTermTimetables(term);
+  const placed = useMemo(
+    () => courses.filter((course) => timetables.has(course.code) && course.removedAt === null),
+    [courses, timetables],
+  );
+  const renderAction = (course: CatalogCourse) =>
+    term ? (
+      <TimetableAction course={course} term={term} timetables={timetables} placed={placed} />
+    ) : null;
 
   const filter = useMemo(() => filterFromParams(params), [params]);
   const updateFilter = (next: CourseFilter) =>
@@ -133,23 +141,13 @@ export function CourseSearchPage() {
       { replace: true },
     );
 
-  const termOptions = terms.data?.terms.map((t) => t.id) ?? (term ? [term] : []);
-  if (term && !termOptions.includes(term)) termOptions.unshift(term);
   const offline = terms.offline || catalog.offline;
 
   return (
     <div className="space-y-4">
       <h1 className="text-xl font-bold">授業を探す</h1>
 
-      {offline && (
-        <p
-          role="status"
-          className="flex items-center gap-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900"
-        >
-          <WifiOffIcon className="size-4 shrink-0" />
-          オフラインのため、保存済みの授業データを表示しています
-        </p>
-      )}
+      {offline && <OfflineNotice />}
 
       <div className="space-y-2">
         <div className="relative">
@@ -164,23 +162,7 @@ export function CourseSearchPage() {
           />
         </div>
         <div className="flex flex-wrap gap-2">
-          {termOptions.length > 0 && (
-            <div className="relative">
-              <select
-                aria-label="学期"
-                value={term}
-                onChange={(e) => changeTerm(e.target.value)}
-                className="h-9 appearance-none rounded-md border bg-background pr-8 pl-3 text-sm font-medium shadow-xs outline-none hover:bg-accent focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30"
-              >
-                {termOptions.map((id) => (
-                  <option key={id} value={id}>
-                    {termLabel(id)}
-                  </option>
-                ))}
-              </select>
-              <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-            </div>
-          )}
+          <TermSelect term={term} terms={terms.data} onChange={changeTerm} />
           <Button
             variant="outline"
             onClick={() => setShowFilters((v) => !v)}
@@ -239,14 +221,22 @@ export function CourseSearchPage() {
             </p>
           ) : (
             <>
-              <CourseList courses={pageCourses} onSelect={(c) => setSelected(c.code)} />
+              <CourseList
+                courses={pageCourses}
+                onSelect={(c) => setSelected(c.code)}
+                renderAction={renderAction}
+              />
               <PaginationNav page={page} total={totalPages} onChange={changePage} />
             </>
           )}
         </>
       )}
 
-      <CourseDetailDialog course={selected} onClose={() => setSelected(null)} />
+      <CourseDetailDialog
+        course={selected}
+        onClose={() => setSelected(null)}
+        action={selected && renderAction(selected)}
+      />
     </div>
   );
 }

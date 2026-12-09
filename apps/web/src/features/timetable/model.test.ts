@@ -1,0 +1,206 @@
+import { emptyTimetable, type Timetable, timetableSchema } from "@risyu/shared";
+import { describe, expect, it } from "vitest";
+import { makeCourse } from "../courses/fixtures";
+import {
+  addCourse,
+  conflictsOnAdd,
+  findConflicts,
+  maxPeriod,
+  removeCourse,
+  resolveTimetable,
+  timetableQuartersOfCourse,
+  timetableQuartersOfTerm,
+  toCatalogQuarter,
+  toTimetableQuarter,
+  totalCredits,
+} from "./model";
+
+const TERM = "2026-fall";
+const empty = (): [Timetable, Timetable] => [emptyTimetable("2026-3q"), emptyTimetable("2026-4q")];
+const codesIn = (timetables: Timetable[]) =>
+  Object.fromEntries(timetables.map((t) => [t.quarter, t.courses.map((c) => c.code)]));
+
+const bothQuarters = makeCourse({
+  code: "ybz051101",
+  slots: [
+    { quarter: "Q3", day: "mon", period: 1, room: null },
+    { quarter: "Q4", day: "mon", period: 1, room: null },
+  ],
+});
+const firstHalf = makeCourse({
+  code: "yba611302",
+  slots: [
+    { quarter: "Q3", day: "mon", period: 3, room: null },
+    { quarter: "Q3", day: "mon", period: 4, room: null },
+    { quarter: "Q3", day: "thu", period: 3, room: null },
+    { quarter: "Q3", day: "thu", period: 4, room: null },
+  ],
+});
+const secondHalf = makeCourse({
+  code: "ybz000004",
+  slots: [{ quarter: "Q4", day: "mon", period: 1, room: null }],
+});
+const intensive = makeCourse({ code: "ybz000009", slots: [] });
+
+describe("quarters", () => {
+  it("maps terms and quarters", () => {
+    expect(timetableQuartersOfTerm("2026-fall")).toEqual(["2026-3q", "2026-4q"]);
+    expect(timetableQuartersOfTerm("2027-spring")).toEqual(["2027-1q", "2027-2q"]);
+    expect(toTimetableQuarter("2026-fall", "Q4")).toBe("2026-4q");
+    expect(toCatalogQuarter("2026-3q")).toBe("Q3");
+  });
+
+  it("finds the quarters of a course", () => {
+    expect(timetableQuartersOfCourse(TERM, bothQuarters)).toEqual(["2026-3q", "2026-4q"]);
+    expect(timetableQuartersOfCourse(TERM, firstHalf)).toEqual(["2026-3q"]);
+    expect(timetableQuartersOfCourse(TERM, secondHalf)).toEqual(["2026-4q"]);
+    // 曜限の無い授業は学期の両方の Q
+    expect(timetableQuartersOfCourse(TERM, intensive)).toEqual(["2026-3q", "2026-4q"]);
+  });
+});
+
+describe("addCourse / removeCourse", () => {
+  const ref = (code: string) => ({ term: TERM, code });
+
+  it("adds a one-quarter course only to that quarter", () => {
+    const next = addCourse(
+      empty(),
+      ref(firstHalf.code),
+      timetableQuartersOfCourse(TERM, firstHalf),
+    );
+    expect(codesIn(next)).toEqual({ "2026-3q": ["yba611302"], "2026-4q": [] });
+  });
+
+  it("adds a two-quarter course to both and removes it from both", () => {
+    const added = addCourse(
+      empty(),
+      ref(bothQuarters.code),
+      timetableQuartersOfCourse(TERM, bothQuarters),
+    );
+    expect(codesIn(added)).toEqual({ "2026-3q": ["ybz051101"], "2026-4q": ["ybz051101"] });
+    expect(codesIn(removeCourse(added, ref(bothQuarters.code)))).toEqual({
+      "2026-3q": [],
+      "2026-4q": [],
+    });
+  });
+
+  it("does not add the same course twice", () => {
+    const quarters = timetableQuartersOfCourse(TERM, bothQuarters);
+    const once = addCourse(empty(), ref(bothQuarters.code), quarters);
+    const twice = addCourse(once, ref(bothQuarters.code), quarters);
+    expect(codesIn(twice)).toEqual(codesIn(once));
+    // 変わらない時間割は同じオブジェクト
+    expect(twice[0]).toBe(once[0]);
+    for (const timetable of twice) expect(timetableSchema.safeParse(timetable).success).toBe(true);
+  });
+
+  it("fills in the missing quarter when the course is only in one", () => {
+    const [q3, q4] = empty();
+    const partial = [{ ...q3, courses: [ref(bothQuarters.code)] }, q4];
+    const next = addCourse(partial, ref(bothQuarters.code), ["2026-3q", "2026-4q"]);
+    expect(codesIn(next)).toEqual({ "2026-3q": ["ybz051101"], "2026-4q": ["ybz051101"] });
+    expect(next[0]).toBe(partial[0]);
+  });
+
+  it("removes a course left in only one quarter", () => {
+    const [q3, q4] = empty();
+    const partial = [q3, { ...q4, courses: [ref(bothQuarters.code), ref(secondHalf.code)] }];
+    const next = removeCourse(partial, ref(bothQuarters.code));
+    expect(codesIn(next)).toEqual({ "2026-3q": [], "2026-4q": ["ybz000004"] });
+    expect(next[0]).toBe(partial[0]);
+  });
+});
+
+describe("findConflicts", () => {
+  it("finds slots with two or more courses", () => {
+    const conflicts = findConflicts([bothQuarters, firstHalf, secondHalf]);
+    expect(conflicts).toHaveLength(1);
+    expect(conflicts[0]).toMatchObject({ quarter: "Q4", day: "mon", period: 1 });
+    expect(conflicts[0]?.courses.map((c) => c.code)).toEqual(["ybz051101", "ybz000004"]);
+  });
+
+  it("returns nothing when no slots overlap", () => {
+    expect(findConflicts([firstHalf, secondHalf, intensive])).toEqual([]);
+  });
+
+  it("does not count a course against itself", () => {
+    const duplicated = makeCourse({
+      code: "x",
+      slots: [
+        { quarter: "Q3", day: "mon", period: 1, room: "A" },
+        { quarter: "Q3", day: "mon", period: 1, room: "B" },
+      ],
+    });
+    expect(findConflicts([duplicated])).toEqual([]);
+  });
+
+  it("sorts by quarter, day and period", () => {
+    const a = makeCourse({
+      code: "a",
+      slots: [
+        { quarter: "Q4", day: "mon", period: 1, room: null },
+        { quarter: "Q3", day: "fri", period: 2, room: null },
+        { quarter: "Q3", day: "mon", period: 5, room: null },
+      ],
+    });
+    const b = makeCourse({ code: "b", slots: a.slots });
+    expect(findConflicts([a, b]).map((c) => `${c.quarter}-${c.day}-${c.period}`)).toEqual([
+      "Q3-mon-5",
+      "Q3-fri-2",
+      "Q4-mon-1",
+    ]);
+  });
+});
+
+describe("conflictsOnAdd", () => {
+  it("lists the slots the new course would share", () => {
+    const conflicts = conflictsOnAdd(secondHalf, [bothQuarters, firstHalf]);
+    expect(conflicts).toHaveLength(1);
+    expect(conflicts[0]?.courses.map((c) => c.code)).toEqual(["ybz000004", "ybz051101"]);
+  });
+
+  it("ignores conflicts that do not involve the new course", () => {
+    expect(conflictsOnAdd(firstHalf, [bothQuarters, secondHalf])).toEqual([]);
+  });
+
+  it("ignores the course itself when it is already placed", () => {
+    expect(conflictsOnAdd(bothQuarters, [bothQuarters])).toEqual([]);
+  });
+});
+
+describe("resolveTimetable", () => {
+  it("splits available and discontinued courses", () => {
+    const removed = makeCourse({ code: "gone", removedAt: "2026-12-20T00:00:00+09:00" });
+    const catalog = new Map([bothQuarters, removed].map((c) => [c.code, c]));
+    const timetable = {
+      ...emptyTimetable("2026-3q"),
+      courses: [
+        { term: TERM, code: "ybz051101" },
+        { term: TERM, code: "gone" },
+        { term: TERM, code: "missing" },
+      ],
+    };
+    const resolved = resolveTimetable(timetable, catalog);
+    expect(resolved.courses.map((c) => c.code)).toEqual(["ybz051101"]);
+    expect(resolved.discontinued.map((d) => [d.ref.code, d.course?.code])).toEqual([
+      ["gone", "gone"],
+      ["missing", undefined],
+    ]);
+  });
+});
+
+describe("maxPeriod / totalCredits", () => {
+  it("shows at least 5 periods", () => {
+    expect(maxPeriod([])).toBe(5);
+    expect(maxPeriod([firstHalf])).toBe(5);
+    expect(
+      maxPeriod([makeCourse({ slots: [{ quarter: "Q3", day: "mon", period: 7, room: null }] })]),
+    ).toBe(7);
+  });
+
+  it("sums credits only when every course has them", () => {
+    expect(totalCredits([])).toBe(0);
+    expect(totalCredits([makeCourse({ credits: 2 }), makeCourse({ credits: 1 })])).toBe(3);
+    expect(totalCredits([makeCourse({ credits: 2 }), makeCourse({ credits: null })])).toBeNull();
+  });
+});
