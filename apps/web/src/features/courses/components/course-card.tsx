@@ -13,11 +13,14 @@ type CourseCardProps = {
 export function CourseCard({ course, onSelect, action }: CourseCardProps) {
   const rooms = formatRooms(course.slots);
   return (
-    <div className="rounded-lg border bg-card">
+    // カード全体を1つのボタンとしてハイライトする。詳細を開くボタンの ::after をカード全体に広げ、
+    // 操作（時間割に追加など）はその上に重ねる
+    <div className="relative rounded-lg border bg-card transition-colors has-[[data-card-main]:focus-visible]:ring-[3px] has-[[data-card-main]:focus-visible]:ring-ring/50 has-[[data-card-main]:hover]:bg-accent">
       <button
         type="button"
+        data-card-main
         onClick={() => onSelect(course)}
-        className="w-full rounded-lg p-3 text-left transition-colors outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="w-full p-3 text-left outline-none after:absolute after:inset-0 after:rounded-lg"
       >
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="font-medium break-words">{course.name}</span>
@@ -44,7 +47,11 @@ export function CourseCard({ course, onSelect, action }: CourseCardProps) {
           )}
         </dl>
       </button>
-      {action && <div className="px-3 pb-3">{action}</div>}
+      {action && (
+        <div className="pointer-events-none relative px-3 pb-3 [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
+          {action}
+        </div>
+      )}
     </div>
   );
 }
