@@ -1,6 +1,6 @@
 import { type CatalogCourse, type Quarter, quarterSchema } from "@risyu/shared";
 import { TriangleAlertIcon } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { CourseDetailDialog } from "@/features/courses/components/course-detail-dialog";
@@ -8,6 +8,7 @@ import { OfflineNotice, resolveTerm, TermSelect } from "@/features/courses/compo
 import { quartersOfTerm } from "@/features/courses/filter";
 import { dayLabels, quarterLabel } from "@/features/courses/format";
 import { useCatalog, useTerms } from "@/features/courses/hooks";
+import { loadTimetableView, saveTimetableView } from "@/features/preferences/timetable-view";
 import { SlotCoursesDialog } from "@/features/timetable/components/slot-courses-dialog";
 import { TimetableAction } from "@/features/timetable/components/timetable-action";
 import { TimetableGrid } from "@/features/timetable/components/timetable-grid";
@@ -63,8 +64,37 @@ export function TimetablePage() {
     ? resolved.filter((r) => toCatalogQuarter(r.quarter) === onlyQuarter)
     : resolved;
 
+  // 表示（選んだ Q・開いているタブ）は学期ごとに保存し、次回はその状態で始める
+  const termQuarters = term ? quartersOfTerm(term) : [];
+  const savedView = useMemo(() => (term ? loadTimetableView(term) : undefined), [term]);
+  // URL に quarter が無ければ、保存した Q で始める（URL を優先）
+  const appliedViewFor = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!term || appliedViewFor.current === term) return;
+    appliedViewFor.current = term;
+    const saved = savedView?.quarter;
+    if (params.has("quarter") || !saved || !quartersOfTerm(term).includes(saved)) return;
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set("quarter", saved);
+        return next;
+      },
+      { replace: true },
+    );
+  }, [term, savedView, params, setParams]);
+
   // 両方の Q を出すとき、スマートフォンでは Q をタブで切り替える
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [chosenTab, setChosenTab] = useState<{ term: string; tab: Quarter }>();
+  const savedTab =
+    savedView?.tab && termQuarters.includes(savedView.tab) ? savedView.tab : undefined;
+  const activeTab =
+    (chosenTab?.term === term ? chosenTab?.tab : undefined) ?? savedTab ?? termQuarters[0];
+  const selectTab = (tab: Quarter) => {
+    if (!term) return;
+    setChosenTab({ term, tab });
+    saveTimetableView(term, { tab });
+  };
 
   const selectedCode = params.get("course");
   const selected = selectedCode ? byCode.get(selectedCode) : undefined;
@@ -91,7 +121,8 @@ export function TimetablePage() {
       { replace: true },
     );
 
-  const changeTerm = (next: string, quarter: Quarter | undefined) =>
+  const changeTerm = (next: string, quarter: Quarter | undefined) => {
+    saveTimetableView(next, { quarter: quarter ?? null });
     setParams(
       (prev) => {
         const params = new URLSearchParams(prev);
@@ -104,6 +135,7 @@ export function TimetablePage() {
       },
       { replace: true },
     );
+  };
 
   const loading = catalog.status === "loading" || (catalog.status === "ready" && courses === EMPTY);
   const searchLink = term ? `/?term=${term}` : "/";
@@ -149,26 +181,29 @@ export function TimetablePage() {
               aria-label="Q"
               className="flex gap-1 rounded-lg bg-muted p-1 md:hidden"
             >
-              {resolved.map((r, index) => (
-                <button
-                  key={r.quarter}
-                  type="button"
-                  role="tab"
-                  aria-selected={index === activeIndex}
-                  onClick={() => setActiveIndex(index)}
-                  className={cn(
-                    "flex-1 rounded-md py-1.5 text-sm font-medium",
-                    index === activeIndex ? "bg-background shadow-xs" : "text-muted-foreground",
-                  )}
-                >
-                  {quarterLabel(toCatalogQuarter(r.quarter))}（{r.courses.length}）
-                </button>
-              ))}
+              {resolved.map((r) => {
+                const quarter = toCatalogQuarter(r.quarter);
+                return (
+                  <button
+                    key={r.quarter}
+                    type="button"
+                    role="tab"
+                    aria-selected={quarter === activeTab}
+                    onClick={() => selectTab(quarter)}
+                    className={cn(
+                      "flex-1 rounded-md py-1.5 text-sm font-medium",
+                      quarter === activeTab ? "bg-background shadow-xs" : "text-muted-foreground",
+                    )}
+                  >
+                    {quarterLabel(quarter)}（{r.courses.length}）
+                  </button>
+                );
+              })}
             </div>
           )}
 
           <div className={cn("grid gap-6", shown.length > 1 && "md:grid-cols-2")}>
-            {shown.map((r, index) => {
+            {shown.map((r) => {
               const quarter = toCatalogQuarter(r.quarter);
               const conflicts = findConflicts(r.courses).filter((c) => c.quarter === quarter);
               const credits = totalCredits(r.courses);
@@ -179,7 +214,7 @@ export function TimetablePage() {
                   aria-label={quarterLabel(quarter)}
                   className={cn(
                     "space-y-3",
-                    !onlyQuarter && index !== activeIndex && "hidden md:block",
+                    !onlyQuarter && quarter !== activeTab && "hidden md:block",
                   )}
                 >
                   <div className="flex items-baseline justify-between gap-2">
