@@ -1,5 +1,5 @@
 import { type CatalogCourse, termSchema } from "@risyu/shared";
-import { SearchIcon, SlidersHorizontalIcon, WifiOffIcon } from "lucide-react";
+import { ChevronDownIcon, SearchIcon, SlidersHorizontalIcon, WifiOffIcon } from "lucide-react";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
@@ -139,23 +139,7 @@ export function CourseSearchPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-bold">授業を探す</h1>
-        {termOptions.length > 0 && (
-          <select
-            aria-label="学期"
-            value={term}
-            onChange={(e) => changeTerm(e.target.value)}
-            className="h-9 rounded-md border bg-background px-2 text-sm"
-          >
-            {termOptions.map((id) => (
-              <option key={id} value={id}>
-                {termLabel(id)}
-              </option>
-            ))}
-          </select>
-        )}
-      </div>
+      <h1 className="text-xl font-bold">授業を探す</h1>
 
       {offline && (
         <p
@@ -167,26 +151,51 @@ export function CourseSearchPage() {
         </p>
       )}
 
-      <div className="flex gap-2">
-        <div className="relative flex-1">
+      <div className="space-y-2">
+        <div className="relative">
           <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
             value={queryInput}
             onChange={(e) => setQueryInput(e.target.value)}
-            placeholder="科目名・担当者・コード"
+            placeholder="科目名・担当者・講義コード"
             aria-label="授業を検索"
             className="pl-8"
           />
         </div>
-        <Button
-          variant={showFilters ? "secondary" : "outline"}
-          onClick={() => setShowFilters((v) => !v)}
-          aria-expanded={showFilters}
-        >
-          <SlidersHorizontalIcon />
-          絞り込み{activeFilters > 0 && `（${activeFilters}）`}
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          {termOptions.length > 0 && (
+            <div className="relative">
+              <select
+                aria-label="学期"
+                value={term}
+                onChange={(e) => changeTerm(e.target.value)}
+                className="h-9 appearance-none rounded-md border bg-background pr-8 pl-3 text-sm font-medium shadow-xs outline-none hover:bg-accent focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30"
+              >
+                {termOptions.map((id) => (
+                  <option key={id} value={id}>
+                    {termLabel(id)}
+                  </option>
+                ))}
+              </select>
+              <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+            </div>
+          )}
+          <Button
+            variant="outline"
+            onClick={() => setShowFilters((v) => !v)}
+            aria-expanded={showFilters}
+            className={showFilters ? "bg-accent" : undefined}
+          >
+            <SlidersHorizontalIcon />
+            絞り込み
+            {activeFilters > 0 && (
+              <span className="rounded-full bg-primary px-1.5 text-xs leading-5 text-primary-foreground">
+                {activeFilters}
+              </span>
+            )}
+          </Button>
+        </div>
       </div>
 
       {showFilters && term && (
