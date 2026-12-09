@@ -1,6 +1,6 @@
-import { type CatalogCourse, type Quarter, quarterSchema } from "@risyu/shared";
+import type { CatalogCourse, Quarter } from "@risyu/shared";
 import { TriangleAlertIcon } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { CourseDetailDialog } from "@/features/courses/components/course-detail-dialog";
@@ -54,37 +54,11 @@ export function TimetablePage() {
     return [...map.values()];
   }, [resolved]);
 
-  // 学期・Q の選択で Q を1つに絞れる（URL の quarter。例: Q3）。絞っていなければ学期の両方の Q を出す
-  const quarterParam = quarterSchema.safeParse(params.get("quarter"));
-  const onlyQuarter =
-    term && quarterParam.success && quartersOfTerm(term).includes(quarterParam.data)
-      ? quarterParam.data
-      : undefined;
-  const shown = onlyQuarter
-    ? resolved.filter((r) => toCatalogQuarter(r.quarter) === onlyQuarter)
-    : resolved;
-
-  // 表示（選んだ Q・開いているタブ）は学期ごとに保存し、次回はその状態で始める
+  // 開いている Q のタブは学期ごとに保存し、次回はそのタブで始める
   const termQuarters = term ? quartersOfTerm(term) : [];
   const savedView = useMemo(() => (term ? loadTimetableView(term) : undefined), [term]);
-  // URL に quarter が無ければ、保存した Q で始める（URL を優先）
-  const appliedViewFor = useRef<string | undefined>(undefined);
-  useEffect(() => {
-    if (!term || appliedViewFor.current === term) return;
-    appliedViewFor.current = term;
-    const saved = savedView?.quarter;
-    if (params.has("quarter") || !saved || !quartersOfTerm(term).includes(saved)) return;
-    setParams(
-      (prev) => {
-        const next = new URLSearchParams(prev);
-        next.set("quarter", saved);
-        return next;
-      },
-      { replace: true },
-    );
-  }, [term, savedView, params, setParams]);
 
-  // 両方の Q を出すとき、スマートフォンでは Q をタブで切り替える
+  // 画面が広くなければ（1536px 未満）Q をタブで切り替える
   const [chosenTab, setChosenTab] = useState<{ term: string; tab: Quarter }>();
   const savedTab =
     savedView?.tab && termQuarters.includes(savedView.tab) ? savedView.tab : undefined;
@@ -132,14 +106,11 @@ export function TimetablePage() {
       { replace: true },
     );
 
-  const changeTerm = (next: string, quarter: Quarter | undefined) => {
-    saveTimetableView(next, { quarter: quarter ?? null });
+  const changeTerm = (next: string) => {
     setParams(
       (prev) => {
         const params = new URLSearchParams(prev);
         params.set("term", next);
-        if (quarter) params.set("quarter", quarter);
-        else params.delete("quarter");
         params.delete("course");
         params.delete("slot");
         return params;
@@ -155,13 +126,7 @@ export function TimetablePage() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-bold">時間割</h1>
-        <TermSelect
-          term={term}
-          terms={terms.data}
-          quarter={onlyQuarter}
-          withQuarters
-          onChange={changeTerm}
-        />
+        <TermSelect term={term} terms={terms.data} onChange={changeTerm} />
       </div>
 
       {(terms.offline || catalog.offline) && <OfflineNotice />}
@@ -186,7 +151,7 @@ export function TimetablePage() {
             </p>
           )}
 
-          {!onlyQuarter && (
+          {resolved.length > 1 && (
             <div
               role="tablist"
               aria-label="Q"
@@ -213,8 +178,8 @@ export function TimetablePage() {
             </div>
           )}
 
-          <div className={cn("grid gap-6", shown.length > 1 && "2xl:grid-cols-2")}>
-            {shown.map((r) => {
+          <div className={cn("grid gap-6", resolved.length > 1 && "2xl:grid-cols-2")}>
+            {resolved.map((r) => {
               const quarter = toCatalogQuarter(r.quarter);
               const conflicts = findConflicts(r.courses).filter((c) => c.quarter === quarter);
               const credits = totalCredits(r.courses);
@@ -223,10 +188,7 @@ export function TimetablePage() {
                 <section
                   key={r.quarter}
                   aria-label={quarterLabel(quarter)}
-                  className={cn(
-                    "min-w-0 space-y-3",
-                    !onlyQuarter && quarter !== activeTab && "hidden 2xl:block",
-                  )}
+                  className={cn("min-w-0 space-y-3", quarter !== activeTab && "hidden 2xl:block")}
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <h2 className="font-bold">{quarterLabel(quarter)}</h2>
