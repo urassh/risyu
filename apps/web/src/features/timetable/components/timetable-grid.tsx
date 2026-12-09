@@ -11,7 +11,7 @@ type TimetableGridProps = {
   /** 重複しているコマ */
   conflicts: Set<SlotKey>;
   onSelect: (course: CatalogCourse) => void;
-  /** コマ（空いているところ・＋）を選んだとき。その時間の授業の一覧を出す */
+  /** 空いているコマを選んだとき。その時間の授業の一覧を出す */
   onSelectSlot: (slot: SlotPosition) => void;
 };
 
@@ -98,21 +98,17 @@ export function TimetableGrid({
                         )}
                       </button>
                     ))}
-                    <button
-                      type="button"
-                      onClick={() => onSelectSlot({ quarter, day, period })}
-                      aria-label={`${quarter.slice(1)}Q ${dayLabels[day]}${period} の授業を探す`}
-                      className={cn(
-                        "group flex min-h-5 flex-1 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/50",
-                      )}
-                    >
-                      <PlusIcon
-                        className={cn(
-                          "size-3.5",
-                          entries.length === 0 && "opacity-40 group-hover:opacity-100",
-                        )}
-                      />
-                    </button>
+                    {/* 空いているコマだけ、その時間の授業を探せる。授業が入っているコマは授業を選ぶと詳細 */}
+                    {entries.length === 0 && (
+                      <button
+                        type="button"
+                        onClick={() => onSelectSlot({ quarter, day, period })}
+                        aria-label={`${quarter.slice(1)}Q ${dayLabels[day]}${period} の授業を探す`}
+                        className="group flex min-h-5 flex-1 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/50"
+                      >
+                        <PlusIcon className="size-3.5 opacity-40 group-hover:opacity-100" />
+                      </button>
+                    )}
                   </div>
                 </td>
               );
