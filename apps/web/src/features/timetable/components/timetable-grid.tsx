@@ -48,7 +48,7 @@ export function TimetableGrid({
   return (
     // スマートフォンでは曜日の列に最低幅を持たせて横にスクロールする（英語の科目名を単語の途中で折り返さないため）
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[40rem] table-fixed border-separate border-spacing-0.5 text-xs">
+      <table className="w-full min-w-[42rem] table-fixed border-separate border-spacing-0.5 text-xs">
         <caption className="sr-only">{quarter.slice(1)}Q の時間割</caption>
         <thead>
           <tr>
@@ -79,7 +79,7 @@ export function TimetableGrid({
                   <td
                     key={day}
                     className={cn(
-                      "h-16 rounded-md border p-0.5 align-top",
+                      "h-16 rounded-md border p-1 align-top",
                       entries.length === 0 && "border-dashed bg-muted/30",
                       conflict && "border-destructive bg-destructive/10",
                     )}
@@ -96,7 +96,7 @@ export function TimetableGrid({
                           key={course.code}
                           type="button"
                           onClick={() => onSelect(course)}
-                          className="flex min-w-0 flex-1 flex-col justify-start rounded-sm bg-primary/10 px-1 py-0.5 text-left outline-none hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-ring/50"
+                          className="flex min-w-0 flex-1 flex-col justify-start rounded-sm bg-primary/10 px-1.5 py-1 text-left outline-none hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-ring/50"
                         >
                           {/* 単語の途中では折り返さない。1語がコマに収まらないときだけ分ける（英語はハイフン付き） */}
                           <span
