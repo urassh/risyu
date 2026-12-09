@@ -199,6 +199,7 @@ export type SlotCourses = {
 /**
  * そのコマ（Q・曜日・時限）に授業がある、開講中の授業。
  * pinned の授業（時間割に入っている授業）は学科・再履修の絞り込みに関係なく出し、先頭に並べる。
+ * 残りは、時間割の授業と重ならない授業を先に、重なる授業を後ろに並べる。
  */
 export function coursesAtSlot(
   courses: CatalogCourse[],
@@ -207,6 +208,8 @@ export function coursesAtSlot(
     departments: Department[];
     includeRetake: boolean;
     pinned: (code: string) => boolean;
+    /** 時間割の授業と重なる授業か。重なる授業は後ろに並べる */
+    conflicts?: (course: CatalogCourse) => boolean;
   },
 ): SlotCourses {
   const atSlot = {
@@ -224,11 +227,14 @@ export function coursesAtSlot(
     includeRetake: options.includeRetake,
   });
   const others = result.courses.filter((c) => !options.pinned(c.code));
+  // 重ならない授業を先に、重なる授業を後ろに（それぞれの中の並びは変えない）
+  const conflicts = options.conflicts ?? (() => false);
+  const ordered = [...others.filter((c) => !conflicts(c)), ...others.filter((c) => conflicts(c))];
   const hiddenRetakeCount = options.includeRetake
     ? 0
     : applyFilter(courses, { ...atSlot, departments: options.departments }).hiddenRetakeCount -
       pinned.filter((c) => c.isRetake && matchesDepartments(c, options.departments)).length;
-  return { courses: [...pinned, ...others], hiddenRetakeCount };
+  return { courses: [...pinned, ...ordered], hiddenRetakeCount };
 }
 
 function matchesDepartments(course: CatalogCourse, departments: Department[]): boolean {

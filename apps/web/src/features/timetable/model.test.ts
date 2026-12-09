@@ -262,6 +262,16 @@ describe("coursesAtSlot", () => {
     ).toEqual(["b-other"]);
   });
 
+  it("puts courses that conflict with the timetable last", () => {
+    const result = coursesAtSlot(all, slot, {
+      departments: [],
+      includeRetake: true,
+      pinned: (code) => code === "b-other",
+      conflicts: (course) => course.code === "ybz051101" || course.code === "ybz000004",
+    });
+    expect(codes(result)).toEqual(["b-other", "a-retake", "ybz051101", "ybz000004"]);
+  });
+
   it("always shows pinned courses, even retake classes and other departments", () => {
     const result = coursesAtSlot(all, slot, {
       departments: ["social-media"],

@@ -17,7 +17,7 @@ import {
   saveDepartmentPreference,
 } from "@/features/preferences/departments";
 import type { TermTimetables } from "../hooks";
-import { coursesAtSlot, type SlotPosition } from "../model";
+import { conflictsOnAdd, coursesAtSlot, type SlotPosition } from "../model";
 import { TimetableAction } from "./timetable-action";
 
 type SlotCoursesDialogProps = {
@@ -72,8 +72,9 @@ function SlotCourses({
         departments,
         includeRetake,
         pinned: (code) => pinnedCodes.has(code),
+        conflicts: (course) => conflictsOnAdd(course, placed).length > 0,
       }),
-    [courses, slot, departments, includeRetake, pinnedCodes],
+    [courses, slot, departments, includeRetake, pinnedCodes, placed],
   );
 
   // このコマの授業に出てくる学科だけを選べるようにする
