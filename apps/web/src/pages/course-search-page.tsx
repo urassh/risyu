@@ -242,7 +242,7 @@ export function CourseSearchPage() {
       </div>
 
       {showFilters && term && (
-        <FilterPanel term={term} courses={courses} filter={filter} onChange={updateFilter} />
+        <FilterPanel courses={courses} filter={filter} onChange={updateFilter} />
       )}
 
       {terms.status === "error" && !term ? (

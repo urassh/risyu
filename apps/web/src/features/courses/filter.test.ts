@@ -135,8 +135,8 @@ describe("helpers", () => {
     expect(quartersOfTerm("2026-fall")).toEqual(["Q3", "Q4"]);
   });
 
-  it("countActiveFilters ignores the query", () => {
-    expect(countActiveFilters(filter({ query: "x" }))).toBe(0);
+  it("countActiveFilters ignores the query and quarters", () => {
+    expect(countActiveFilters(filter({ query: "x", quarters: ["Q3"] }))).toBe(0);
     expect(countActiveFilters(filter({ years: [1, 2], includeRetake: true }))).toBe(3);
   });
 });
