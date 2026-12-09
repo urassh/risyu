@@ -33,7 +33,7 @@ export function CourseSearchPage() {
   const catalog = useCatalog(term);
   const courses = catalog.data?.term === term ? (catalog.data?.courses ?? EMPTY) : EMPTY;
 
-  // 時間割（学期の2つの Q）。追加・外す・重なるコマの警告に使う
+  // 時間割（学期の2つの Q）。詳細のモーダルでの追加・外す・重なるコマの警告に使う（一覧には出さない）
   const timetables = useTermTimetables(term);
   const placed = useMemo(
     () => courses.filter((course) => timetables.has(course.code) && course.removedAt === null),
@@ -221,11 +221,7 @@ export function CourseSearchPage() {
             </p>
           ) : (
             <>
-              <CourseList
-                courses={pageCourses}
-                onSelect={(c) => setSelected(c.code)}
-                renderAction={renderAction}
-              />
+              <CourseList courses={pageCourses} onSelect={(c) => setSelected(c.code)} />
               <PaginationNav page={page} total={totalPages} onChange={changePage} />
             </>
           )}

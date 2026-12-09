@@ -7,13 +7,16 @@ import { CourseDetailDialog } from "@/features/courses/components/course-detail-
 import { OfflineNotice, resolveTerm, TermSelect } from "@/features/courses/components/term-select";
 import { dayLabels, quarterLabel } from "@/features/courses/format";
 import { useCatalog, useTerms } from "@/features/courses/hooks";
+import { SlotCoursesDialog } from "@/features/timetable/components/slot-courses-dialog";
 import { TimetableAction } from "@/features/timetable/components/timetable-action";
 import { TimetableGrid } from "@/features/timetable/components/timetable-grid";
 import { useTermTimetables } from "@/features/timetable/hooks";
 import {
   findConflicts,
   maxPeriod,
+  parseSlotKey,
   resolveTimetable,
+  type SlotPosition,
   slotKey,
   toCatalogQuarter,
   totalCredits,
@@ -64,12 +67,26 @@ export function TimetablePage() {
       },
       { replace: true },
     );
+  // コマを選んだときの「この時間の授業」（URL の slot。例: Q3-mon-1）
+  const selectedSlot = parseSlotKey(params.get("slot"));
+  const setSlot = (slot: SlotPosition | null) =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (slot) next.set("slot", slotKey(slot));
+        else next.delete("slot");
+        return next;
+      },
+      { replace: true },
+    );
+
   const changeTerm = (next: string) =>
     setParams(
       (prev) => {
         const params = new URLSearchParams(prev);
         params.set("term", next);
         params.delete("course");
+        params.delete("slot");
         return params;
       },
       { replace: true },
@@ -155,6 +172,7 @@ export function TimetablePage() {
                     periods={periods}
                     conflicts={new Set(conflicts.map(slotKey))}
                     onSelect={(c) => setSelected(c.code)}
+                    onSelectSlot={setSlot}
                   />
 
                   {credits === null && (
@@ -219,6 +237,18 @@ export function TimetablePage() {
             </CourseListBox>
           )}
         </>
+      )}
+
+      {term && (
+        <SlotCoursesDialog
+          slot={selectedSlot}
+          term={term}
+          courses={courses}
+          timetables={timetables}
+          placed={placed}
+          onClose={() => setSlot(null)}
+          onSelectCourse={(c) => setSelected(c.code)}
+        />
       )}
 
       <CourseDetailDialog

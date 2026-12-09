@@ -4,8 +4,10 @@ import { makeCourse } from "../courses/fixtures";
 import {
   addCourse,
   conflictsOnAdd,
+  coursesAtSlot,
   findConflicts,
   maxPeriod,
+  parseSlotKey,
   removeCourse,
   resolveTimetable,
   timetableQuartersOfCourse,
@@ -202,5 +204,71 @@ describe("maxPeriod / totalCredits", () => {
     expect(totalCredits([])).toBe(0);
     expect(totalCredits([makeCourse({ credits: 2 }), makeCourse({ credits: 1 })])).toBe(3);
     expect(totalCredits([makeCourse({ credits: 2 }), makeCourse({ credits: null })])).toBeNull();
+  });
+});
+
+describe("parseSlotKey", () => {
+  it("parses a slot key and rejects bad values", () => {
+    expect(parseSlotKey("Q3-mon-1")).toEqual({ quarter: "Q3", day: "mon", period: 1 });
+    for (const bad of [null, "", "Q5-mon-1", "Q3-sun-1", "Q3-mon-0", "Q3-mon-8", "Q3-mon-x"]) {
+      expect(parseSlotKey(bad)).toBeUndefined();
+    }
+  });
+});
+
+describe("coursesAtSlot", () => {
+  const retake = makeCourse({
+    code: "a-retake",
+    isRetake: true,
+    slots: [{ quarter: "Q4", day: "mon", period: 1, room: null }],
+  });
+  const other = makeCourse({
+    code: "b-other",
+    slots: [{ quarter: "Q4", day: "mon", period: 1, room: null }],
+    targets: [{ department: "social-media", year: 1, eligibilityNote: null }],
+  });
+  const removed = makeCourse({
+    code: "c-removed",
+    removedAt: "2026-12-20T00:00:00+09:00",
+    slots: [{ quarter: "Q4", day: "mon", period: 1, room: null }],
+  });
+  const all = [bothQuarters, firstHalf, secondHalf, retake, other, removed];
+  const slot = { quarter: "Q4" as const, day: "mon" as const, period: 1 };
+  const codes = (r: { courses: { code: string }[] }) => r.courses.map((c) => c.code);
+  const none = () => false;
+
+  it("lists open courses at the slot, pinned ones first", () => {
+    const result = coursesAtSlot(all, slot, {
+      departments: [],
+      includeRetake: false,
+      pinned: (code) => code === secondHalf.code,
+    });
+    expect(codes(result)).toEqual(["ybz000004", "ybz051101", "b-other"]);
+    expect(result.hiddenRetakeCount).toBe(1);
+  });
+
+  it("includes retake classes and filters by department", () => {
+    expect(
+      codes(coursesAtSlot(all, slot, { departments: [], includeRetake: true, pinned: none })),
+    ).toEqual(["ybz051101", "ybz000004", "a-retake", "b-other"]);
+    expect(
+      codes(
+        coursesAtSlot(all, slot, {
+          departments: ["social-media"],
+          includeRetake: false,
+          pinned: none,
+        }),
+      ),
+    ).toEqual(["b-other"]);
+  });
+
+  it("always shows pinned courses, even retake classes and other departments", () => {
+    const result = coursesAtSlot(all, slot, {
+      departments: ["social-media"],
+      includeRetake: false,
+      pinned: (code) => code === retake.code || code === bothQuarters.code,
+    });
+    expect(codes(result)).toEqual(["ybz051101", "a-retake", "b-other"]);
+    expect(result.hiddenRetakeCount).toBe(0);
   });
 });

@@ -1,13 +1,17 @@
-import type {
-  CatalogCourse,
-  CatalogSlot,
-  CourseRef,
-  Day,
-  Quarter,
-  Term,
-  Timetable,
-  TimetableQuarter,
+import {
+  type CatalogCourse,
+  type CatalogSlot,
+  type CourseRef,
+  type Day,
+  type Department,
+  daySchema,
+  type Quarter,
+  quarterSchema,
+  type Term,
+  type Timetable,
+  type TimetableQuarter,
 } from "@risyu/shared";
+import { applyFilter, emptyFilter } from "../courses/filter";
 
 // 時間割の編集と重複コマの判定（B1・B2）。localStorage にも React にも依存しない純粋な関数。
 
@@ -74,6 +78,19 @@ export function removeCourse(timetables: Timetable[], ref: CourseRef): Timetable
 // ---- 重複コマ ----
 
 export type SlotKey = `${Quarter}-${Day}-${number}`;
+
+export type SlotPosition = Pick<CatalogSlot, "quarter" | "day" | "period">;
+
+/** URL の値（例: `Q3-mon-1`）からコマを読む。不正なら undefined */
+export function parseSlotKey(value: string | null): SlotPosition | undefined {
+  if (!value) return undefined;
+  const [quarter, day, period] = value.split("-");
+  const q = quarterSchema.safeParse(quarter);
+  const d = daySchema.safeParse(day);
+  const p = Number(period);
+  if (!q.success || !d.success || !Number.isInteger(p) || p < 1 || p > 7) return undefined;
+  return { quarter: q.data, day: d.data, period: p };
+}
 
 export function slotKey(slot: Pick<CatalogSlot, "quarter" | "day" | "period">): SlotKey {
   return `${slot.quarter}-${slot.day}-${slot.period}`;
@@ -168,4 +185,52 @@ export function totalCredits(courses: CatalogCourse[]): number | null {
     total += course.credits;
   }
   return total;
+}
+
+// ---- コマから授業を探す ----
+
+export type SlotCourses = {
+  /** 固定する授業（時間割に入っている授業）を先に、残りは講義コード順 */
+  courses: CatalogCourse[];
+  /** 再履修クラスを含めれば出てくる件数（固定する授業は数えない） */
+  hiddenRetakeCount: number;
+};
+
+/**
+ * そのコマ（Q・曜日・時限）に授業がある、開講中の授業。
+ * pinned の授業（時間割に入っている授業）は学科・再履修の絞り込みに関係なく出し、先頭に並べる。
+ */
+export function coursesAtSlot(
+  courses: CatalogCourse[],
+  slot: SlotPosition,
+  options: {
+    departments: Department[];
+    includeRetake: boolean;
+    pinned: (code: string) => boolean;
+  },
+): SlotCourses {
+  const atSlot = {
+    ...emptyFilter,
+    quarters: [slot.quarter],
+    days: [slot.day],
+    periods: [slot.period],
+  };
+  const pinned = applyFilter(courses, { ...atSlot, includeRetake: true }).courses.filter((c) =>
+    options.pinned(c.code),
+  );
+  const result = applyFilter(courses, {
+    ...atSlot,
+    departments: options.departments,
+    includeRetake: options.includeRetake,
+  });
+  const others = result.courses.filter((c) => !options.pinned(c.code));
+  const hiddenRetakeCount = options.includeRetake
+    ? 0
+    : applyFilter(courses, { ...atSlot, departments: options.departments }).hiddenRetakeCount -
+      pinned.filter((c) => c.isRetake && matchesDepartments(c, options.departments)).length;
+  return { courses: [...pinned, ...others], hiddenRetakeCount };
+}
+
+function matchesDepartments(course: CatalogCourse, departments: Department[]): boolean {
+  return departments.length === 0 || course.targets.some((t) => departments.includes(t.department));
 }

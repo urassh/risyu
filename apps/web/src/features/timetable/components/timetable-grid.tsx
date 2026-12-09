@@ -1,8 +1,8 @@
 import { type CatalogCourse, daySchema, type Quarter } from "@risyu/shared";
-import { TriangleAlertIcon } from "lucide-react";
+import { PlusIcon, TriangleAlertIcon } from "lucide-react";
 import { dayLabels, roomLabel } from "@/features/courses/format";
 import { cn } from "@/lib/utils";
-import { type SlotKey, slotKey } from "../model";
+import { type SlotKey, type SlotPosition, slotKey } from "../model";
 
 type TimetableGridProps = {
   quarter: Quarter;
@@ -11,6 +11,8 @@ type TimetableGridProps = {
   /** 重複しているコマ */
   conflicts: Set<SlotKey>;
   onSelect: (course: CatalogCourse) => void;
+  /** コマ（空いているところ・＋）を選んだとき。その時間の授業の一覧を出す */
+  onSelectSlot: (slot: SlotPosition) => void;
 };
 
 type CellEntry = { course: CatalogCourse; room: string | null };
@@ -22,6 +24,7 @@ export function TimetableGrid({
   periods,
   conflicts,
   onSelect,
+  onSelectSlot,
 }: TimetableGridProps) {
   const cells = new Map<SlotKey, CellEntry[]>();
   for (const course of courses) {
@@ -71,7 +74,7 @@ export function TimetableGrid({
                     conflict && "border-destructive bg-destructive/10",
                   )}
                 >
-                  <div className="flex min-w-0 flex-col gap-0.5">
+                  <div className="flex h-full min-h-14 min-w-0 flex-col gap-0.5">
                     {conflict && (
                       <span className="flex items-center gap-0.5 text-[10px] leading-tight font-medium text-destructive">
                         <TriangleAlertIcon className="size-3 shrink-0" />
@@ -95,6 +98,21 @@ export function TimetableGrid({
                         )}
                       </button>
                     ))}
+                    <button
+                      type="button"
+                      onClick={() => onSelectSlot({ quarter, day, period })}
+                      aria-label={`${quarter.slice(1)}Q ${dayLabels[day]}${period} の授業を探す`}
+                      className={cn(
+                        "group flex min-h-5 flex-1 items-center justify-center rounded-sm text-muted-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring/50",
+                      )}
+                    >
+                      <PlusIcon
+                        className={cn(
+                          "size-3.5",
+                          entries.length === 0 && "opacity-40 group-hover:opacity-100",
+                        )}
+                      />
+                    </button>
                   </div>
                 </td>
               );
