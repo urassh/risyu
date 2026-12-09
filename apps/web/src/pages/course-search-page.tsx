@@ -1,4 +1,4 @@
-import type { CatalogCourse } from "@risyu/shared";
+import type { CatalogCourse, Quarter } from "@risyu/shared";
 import { SearchIcon, SlidersHorizontalIcon } from "lucide-react";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
@@ -177,19 +177,24 @@ export function CourseSearchPage() {
       { replace: true },
     );
 
-  const changeTerm = (next: string) =>
+  // 学期・Q の選択（時間割と同じ）。Q を選ぶと絞り込みの Q をその Q だけにし、学期を選ぶと Q の絞り込みを外す
+  const changeTerm = (next: string, quarter: Quarter | undefined) => {
+    saveSearchQuarters(next, quarter ? [quarter] : []);
     setParams(
       (prev) => {
         const params = new URLSearchParams(prev);
         params.set("term", next);
-        // Q は学期ごとに違う
-        params.delete("quarter");
-        params.delete("course");
+        if (quarter) params.set("quarter", quarter);
+        else params.delete("quarter");
+        if (next !== term) params.delete("course");
         params.delete("page");
         return params;
       },
       { replace: true },
     );
+  };
+  // 絞り込みの Q が1つだけのとき、選択にもその Q を出す
+  const selectedQuarter = filter.quarters.length === 1 ? filter.quarters[0] : undefined;
 
   const offline = terms.offline || catalog.offline;
 
@@ -212,7 +217,13 @@ export function CourseSearchPage() {
           />
         </div>
         <div className="flex flex-wrap gap-2">
-          <TermSelect term={term} terms={terms.data} onChange={changeTerm} />
+          <TermSelect
+            term={term}
+            terms={terms.data}
+            quarter={selectedQuarter}
+            withQuarters
+            onChange={changeTerm}
+          />
           <Button
             variant="outline"
             onClick={() => setShowFilters((v) => !v)}
