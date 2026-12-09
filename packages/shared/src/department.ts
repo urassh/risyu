@@ -53,6 +53,8 @@ export type FacultyInfo = {
 export type DepartmentInfo = {
   name: string;
   faculty: Faculty;
+  /** 時間割表の略称（D1 の departments.short_name と合わせる）。未確定の学科は null（ADR 0009） */
+  shortName: string | null;
 };
 
 export const faculties = {
@@ -67,27 +69,52 @@ export const faculties = {
 } as const satisfies Record<Faculty, FacultyInfo>;
 
 export const departments = {
-  "mechanical-engineering": { name: "機械工学科", faculty: "science-engineering" },
-  "mechanical-systems-engineering": { name: "機械システム工学科", faculty: "science-engineering" },
+  "mechanical-engineering": { name: "機械工学科", faculty: "science-engineering", shortName: null },
+  "mechanical-systems-engineering": {
+    name: "機械システム工学科",
+    faculty: "science-engineering",
+    shortName: null,
+  },
   "electrical-electronic-communication": {
     name: "電気電子通信工学科",
     faculty: "science-engineering",
+    shortName: null,
   },
-  "medical-engineering": { name: "医用工学科", faculty: "science-engineering" },
-  "applied-chemistry": { name: "応用化学科", faculty: "science-engineering" },
-  "nuclear-safety-engineering": { name: "原子力安全工学科", faculty: "science-engineering" },
-  "natural-sciences": { name: "自然科学科", faculty: "science-engineering" },
-  architecture: { name: "建築学科", faculty: "architecture-urban-design" },
-  "urban-engineering": { name: "都市工学科", faculty: "architecture-urban-design" },
-  "computer-science": { name: "情報科学科", faculty: "computer-science" },
-  "intelligent-systems": { name: "知能情報工学科", faculty: "computer-science" },
-  "urban-life-studies": { name: "都市生活学科", faculty: "urban-life-studies" },
-  "human-life-sciences": { name: "人間科学科", faculty: "human-life-sciences" },
-  "env-creation": { name: "環境創生学科", faculty: "environmental-studies" },
-  "env-management-systems": { name: "環境経営システム学科", faculty: "environmental-studies" },
-  "social-media": { name: "社会メディア学科", faculty: "media-informatics" },
-  "information-systems": { name: "情報システム学科", faculty: "media-informatics" },
-  "design-data-science": { name: "デザイン・データ科学科", faculty: "design-data-science" },
+  "medical-engineering": { name: "医用工学科", faculty: "science-engineering", shortName: null },
+  "applied-chemistry": { name: "応用化学科", faculty: "science-engineering", shortName: null },
+  "nuclear-safety-engineering": {
+    name: "原子力安全工学科",
+    faculty: "science-engineering",
+    shortName: null,
+  },
+  "natural-sciences": { name: "自然科学科", faculty: "science-engineering", shortName: null },
+  architecture: { name: "建築学科", faculty: "architecture-urban-design", shortName: null },
+  "urban-engineering": {
+    name: "都市工学科",
+    faculty: "architecture-urban-design",
+    shortName: null,
+  },
+  "computer-science": { name: "情報科学科", faculty: "computer-science", shortName: null },
+  "intelligent-systems": { name: "知能情報工学科", faculty: "computer-science", shortName: null },
+  "urban-life-studies": { name: "都市生活学科", faculty: "urban-life-studies", shortName: null },
+  "human-life-sciences": { name: "人間科学科", faculty: "human-life-sciences", shortName: null },
+  "env-creation": { name: "環境創生学科", faculty: "environmental-studies", shortName: "環創" },
+  "env-management-systems": {
+    name: "環境経営システム学科",
+    faculty: "environmental-studies",
+    shortName: "環経",
+  },
+  "social-media": { name: "社会メディア学科", faculty: "media-informatics", shortName: "社メ" },
+  "information-systems": {
+    name: "情報システム学科",
+    faculty: "media-informatics",
+    shortName: "情シ",
+  },
+  "design-data-science": {
+    name: "デザイン・データ科学科",
+    faculty: "design-data-science",
+    shortName: "デ科",
+  },
 } as const satisfies Record<Department, DepartmentInfo>;
 
 /** 学科のキャンパス（学部から決まる） */
