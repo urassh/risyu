@@ -86,7 +86,7 @@ export function TimetableGrid({
                         key={course.code}
                         type="button"
                         onClick={() => onSelect(course)}
-                        className="min-w-0 rounded-sm bg-primary/10 px-1 py-0.5 text-left outline-none hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-ring/50"
+                        className="flex min-w-0 flex-1 flex-col justify-start rounded-sm bg-primary/10 px-1 py-0.5 text-left outline-none hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-ring/50"
                       >
                         <span className="line-clamp-3 text-[11px] leading-tight font-medium break-all">
                           {course.name}
