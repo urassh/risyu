@@ -11,7 +11,7 @@ export function App() {
   return (
     <BrowserRouter>
       <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
-        <div className="mx-auto flex h-12 max-w-3xl items-center gap-4 px-4">
+        <div className="mx-auto flex h-12 max-w-6xl items-center gap-4 px-4 2xl:max-w-[96rem]">
           <span className="font-bold">risyu</span>
           <nav className="flex gap-1 text-sm">
             <NavLink
@@ -39,7 +39,7 @@ export function App() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 py-4">
+      <main className="mx-auto max-w-6xl px-4 py-4 2xl:max-w-[96rem]">
         <Routes>
           <Route path="/" element={<CourseSearchPage />} />
           <Route path="/timetable" element={<TimetablePage />} />

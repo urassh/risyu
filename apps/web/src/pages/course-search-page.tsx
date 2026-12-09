@@ -199,7 +199,7 @@ export function CourseSearchPage() {
   const offline = terms.offline || catalog.offline;
 
   return (
-    <div className="space-y-4">
+    <div className="max-w-3xl space-y-4">
       <h1 className="text-xl font-bold">授業を探す</h1>
 
       {offline && <OfflineNotice />}

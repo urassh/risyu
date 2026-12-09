@@ -179,7 +179,7 @@ export function TimetablePage() {
             <div
               role="tablist"
               aria-label="Q"
-              className="flex gap-1 rounded-lg bg-muted p-1 md:hidden"
+              className="flex gap-1 rounded-lg bg-muted p-1 2xl:hidden"
             >
               {resolved.map((r) => {
                 const quarter = toCatalogQuarter(r.quarter);
@@ -202,7 +202,7 @@ export function TimetablePage() {
             </div>
           )}
 
-          <div className={cn("grid gap-6", shown.length > 1 && "md:grid-cols-2")}>
+          <div className={cn("grid gap-6", shown.length > 1 && "2xl:grid-cols-2")}>
             {shown.map((r) => {
               const quarter = toCatalogQuarter(r.quarter);
               const conflicts = findConflicts(r.courses).filter((c) => c.quarter === quarter);
@@ -213,8 +213,8 @@ export function TimetablePage() {
                   key={r.quarter}
                   aria-label={quarterLabel(quarter)}
                   className={cn(
-                    "space-y-3",
-                    !onlyQuarter && quarter !== activeTab && "hidden md:block",
+                    "min-w-0 space-y-3",
+                    !onlyQuarter && quarter !== activeTab && "hidden 2xl:block",
                   )}
                 >
                   <div className="flex items-baseline justify-between gap-2">
