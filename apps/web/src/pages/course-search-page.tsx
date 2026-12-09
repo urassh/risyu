@@ -15,6 +15,7 @@ import {
   countActiveFilters,
   filterFromParams,
   filterToParams,
+  quartersOfTerm,
 } from "@/features/courses/filter";
 import { useCatalog, useTerms } from "@/features/courses/hooks";
 import { PAGE_SIZE, pageCount, pageSlice, parsePage } from "@/features/courses/pagination";
@@ -23,6 +24,7 @@ import {
   loadDepartmentPreference,
   saveDepartmentPreference,
 } from "@/features/preferences/departments";
+import { loadSearchQuarters, saveSearchQuarters } from "@/features/preferences/search-quarters";
 import { TimetableAction } from "@/features/timetable/components/timetable-action";
 import { useTermTimetables } from "@/features/timetable/hooks";
 
@@ -54,6 +56,10 @@ export function CourseSearchPage() {
     if (next.departments.join(",") !== filter.departments.join(",")) {
       saveDepartmentPreference(next.departments);
     }
+    // 選んだ Q も学期ごとに保存する（時間割の表示と同じ）
+    if (term && next.quarters.join(",") !== filter.quarters.join(",")) {
+      saveSearchQuarters(term, next.quarters);
+    }
     setParams((prev) => filterToParams(next, prev), { replace: true });
   };
 
@@ -73,6 +79,24 @@ export function CourseSearchPage() {
       { replace: true },
     );
   }, [params, setParams]);
+
+  // URL に Q が無ければ、その学期で保存した Q を選んだ状態で始める（URL を優先）。学期を変えたときも同じ
+  const appliedQuartersFor = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!term || appliedQuartersFor.current === term) return;
+    appliedQuartersFor.current = term;
+    const saved = loadSearchQuarters(term).filter((q) => quartersOfTerm(term).includes(q));
+    if (params.has("quarter") || saved.length === 0) return;
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set("quarter", saved.join(","));
+        next.delete("page");
+        return next;
+      },
+      { replace: true },
+    );
+  }, [term, params, setParams]);
 
   // 検索語は入力中は手元に持ち、少し待ってから URL に書く（IME の変換中に URL を書き換えないように）
   const [queryInput, setQueryInput] = useState(filter.query);

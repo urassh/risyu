@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { quarterSchema, type Term, termSchema } from "./course-import";
+import { type Quarter, quarterSchema, type Term, termSchema } from "./course-import";
 import { type Department, departmentSchema } from "./department";
 
 // ゲストが絞り込みで選んだ学科（ADR 0011）。localStorage に置き、絞り込みの既定にだけ使う。
@@ -60,4 +60,33 @@ export function withTimetableView(
 ): TimetableViewPreference {
   const current = preference.terms[term] ?? emptyTimetableView;
   return { schemaVersion: 1, terms: { ...preference.terms, [term]: { ...current, ...view } } };
+}
+
+// 授業を探すの絞り込みで選んだ Q（学期ごと）。時間割の表示と同じく、次回の既定にだけ使う。
+
+export const SEARCH_QUARTERS_PREFERENCE_KEY = "risyu:preferences:search-quarters";
+
+export const searchQuartersPreferenceSchema = z.object({
+  schemaVersion: z.literal(1),
+  terms: z.record(termSchema, z.array(quarterSchema)),
+});
+
+export type SearchQuartersPreference = z.infer<typeof searchQuartersPreferenceSchema>;
+
+/** 保存されている値を読む。読めない・形式が違えば空 */
+export function parseSearchQuartersPreference(value: unknown): SearchQuartersPreference {
+  const result = searchQuartersPreferenceSchema.safeParse(value);
+  return result.success ? result.data : { schemaVersion: 1, terms: {} };
+}
+
+/** 学期の Q を書き換えた値 */
+export function withSearchQuarters(
+  preference: SearchQuartersPreference,
+  term: Term,
+  quarters: Quarter[],
+): SearchQuartersPreference {
+  return {
+    schemaVersion: 1,
+    terms: { ...preference.terms, [term]: [...new Set(quarters)] },
+  };
 }

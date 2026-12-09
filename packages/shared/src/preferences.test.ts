@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   departmentPreference,
   parseDepartmentPreference,
+  parseSearchQuartersPreference,
   parseTimetableViewPreference,
+  withSearchQuarters,
   withTimetableView,
 } from "./preferences";
 
@@ -46,5 +48,22 @@ describe("timetable view preference", () => {
     ]) {
       expect(parseTimetableViewPreference(bad)).toEqual({ schemaVersion: 1, terms: {} });
     }
+  });
+});
+
+describe("search quarters preference", () => {
+  it("keeps quarters per term without duplicates", () => {
+    const empty = parseSearchQuartersPreference(undefined);
+    const a = withSearchQuarters(empty, "2026-fall", ["Q3", "Q3"]);
+    const b = withSearchQuarters(a, "2027-spring", ["Q1", "Q2"]);
+    const c = withSearchQuarters(b, "2026-fall", []);
+    expect(c.terms).toEqual({ "2026-fall": [], "2027-spring": ["Q1", "Q2"] });
+    expect(parseSearchQuartersPreference(JSON.parse(JSON.stringify(b)))).toEqual(b);
+  });
+
+  it("treats unreadable values as empty", () => {
+    expect(
+      parseSearchQuartersPreference({ schemaVersion: 1, terms: { "2026-fall": ["3Q"] } }),
+    ).toEqual({ schemaVersion: 1, terms: {} });
   });
 });
