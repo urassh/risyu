@@ -17,6 +17,18 @@ export const dayLabels: Record<Day, string> = {
   sat: "土",
 };
 
+/**
+ * 時限ごとの授業時間。都市大はキャンパスによらず固定。
+ * 6限以降は確認できていないので載せない（表では時刻を出さない）。
+ */
+export const periodTimes: Record<number, { start: string; end: string }> = {
+  1: { start: "09:20", end: "11:00" },
+  2: { start: "11:10", end: "12:50" },
+  3: { start: "13:40", end: "15:20" },
+  4: { start: "15:30", end: "17:10" },
+  5: { start: "17:20", end: "19:00" },
+};
+
 /** 2026-fall → 2026年度 後期 */
 export function termLabel(term: string): string {
   const [year, semester] = term.split("-");
