@@ -6,6 +6,7 @@ import {
   conflictsOnAdd,
   coursesAtSlot,
   findConflicts,
+  hasSaturday,
   maxPeriod,
   parseSlotKey,
   removeCourse,
@@ -15,6 +16,7 @@ import {
   toCatalogQuarter,
   toTimetableQuarter,
   totalCredits,
+  visibleDays,
 } from "./model";
 
 const TERM = "2026-fall";
@@ -188,6 +190,30 @@ describe("resolveTimetable", () => {
       ["gone", "gone"],
       ["missing", undefined],
     ]);
+  });
+});
+
+describe("visibleDays", () => {
+  const weekdays = ["mon", "tue", "wed", "thu", "fri"];
+  const all = [...weekdays, "sat"];
+  const saturdayQ4 = makeCourse({
+    slots: [
+      { quarter: "Q3", day: "mon", period: 2, room: null },
+      { quarter: "Q4", day: "sat", period: 2, room: null },
+    ],
+  });
+
+  it("hides Saturday unless asked or the timetable has a Saturday course", () => {
+    expect(visibleDays([], "Q3", false)).toEqual(weekdays);
+    expect(visibleDays([firstHalf], "Q3", false)).toEqual(weekdays);
+    expect(visibleDays([], "Q3", true)).toEqual(all);
+    expect(visibleDays([firstHalf, saturdayQ4], "Q4", false)).toEqual(all);
+  });
+
+  it("looks only at the slots of the timetable's quarter", () => {
+    expect(hasSaturday([saturdayQ4], "Q4")).toBe(true);
+    expect(hasSaturday([saturdayQ4], "Q3")).toBe(false);
+    expect(visibleDays([saturdayQ4], "Q3", false)).toEqual(weekdays);
   });
 });
 

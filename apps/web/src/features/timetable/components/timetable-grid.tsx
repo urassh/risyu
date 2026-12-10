@@ -1,4 +1,4 @@
-import { type CatalogCourse, daySchema, type Quarter } from "@risyu/shared";
+import type { CatalogCourse, Day, Quarter } from "@risyu/shared";
 import { PlusIcon, TriangleAlertIcon } from "lucide-react";
 import { dayLabels, periodTimes, roomLabel } from "@/features/courses/format";
 import { cn } from "@/lib/utils";
@@ -8,6 +8,8 @@ type TimetableGridProps = {
   quarter: Quarter;
   courses: CatalogCourse[];
   periods: number;
+  /** 表に出す曜日（ふだんは月〜金。土曜日は必要なときだけ） */
+  days: Day[];
   /** 重複しているコマ */
   conflicts: Set<SlotKey>;
   onSelect: (course: CatalogCourse) => void;
@@ -22,11 +24,12 @@ function isLatinOnly(name: string): boolean {
   return /^[\x20-\x7E]+$/.test(name);
 }
 
-/** 1つの Q の時間割（月〜土 × 時限） */
+/** 1つの Q の時間割（曜日 × 時限） */
 export function TimetableGrid({
   quarter,
   courses,
   periods,
+  days,
   conflicts,
   onSelect,
   onSelectSlot,
@@ -44,11 +47,15 @@ export function TimetableGrid({
     }
   }
 
-  const days = daySchema.options;
   return (
     // スマートフォンでは曜日の列に最低幅を持たせて横にスクロールする（英語の科目名を単語の途中で折り返さないため）
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[42rem] table-fixed border-separate border-spacing-0.5 text-xs">
+      <table
+        className={cn(
+          "w-full table-fixed border-separate border-spacing-0.5 text-xs",
+          days.length > 5 ? "min-w-[42rem]" : "min-w-[35.5rem]",
+        )}
+      >
         <caption className="sr-only">{quarter.slice(1)}Q の時間割</caption>
         <thead>
           <tr>
