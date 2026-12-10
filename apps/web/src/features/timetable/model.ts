@@ -177,6 +177,28 @@ export function maxPeriod(courses: CatalogCourse[]): number {
   return max;
 }
 
+/** Q の時間割に、その Q の土曜日にコマのある授業が入っているか */
+export function hasSaturday(courses: CatalogCourse[], quarter: Quarter): boolean {
+  return courses.some((course) =>
+    course.slots.some((slot) => slot.quarter === quarter && slot.day === "sat"),
+  );
+}
+
+/**
+ * 表に出す曜日。土曜日に授業のある学生は少ないので、ふだんは月〜金だけ。
+ * 自分で土曜日を出したときか、土曜日の授業が入っているときは土曜日も出す。
+ */
+export function visibleDays(
+  courses: CatalogCourse[],
+  quarter: Quarter,
+  showSaturday: boolean,
+): Day[] {
+  const days = daySchema.options;
+  return showSaturday || hasSaturday(courses, quarter)
+    ? [...days]
+    : days.filter((day) => day !== "sat");
+}
+
 /** 単位数の合計。単位数の無い授業があれば null（合計を出さない） */
 export function totalCredits(courses: CatalogCourse[]): number | null {
   let total = 0;

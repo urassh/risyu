@@ -1,5 +1,5 @@
-import type { CatalogCourse, Quarter } from "@risyu/shared";
-import { TriangleAlertIcon } from "lucide-react";
+import { type CatalogCourse, type Quarter, withSaturday } from "@risyu/shared";
+import { EyeOffIcon, PlusIcon, TriangleAlertIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,7 @@ import { TimetableGrid } from "@/features/timetable/components/timetable-grid";
 import { useTermTimetables } from "@/features/timetable/hooks";
 import {
   findConflicts,
+  hasSaturday,
   maxPeriod,
   parseSlotKey,
   resolveTimetable,
@@ -22,6 +23,7 @@ import {
   slotKey,
   toCatalogQuarter,
   totalCredits,
+  visibleDays,
 } from "@/features/timetable/model";
 import { cn } from "@/lib/utils";
 
@@ -68,6 +70,19 @@ export function TimetablePage() {
     if (!term) return;
     setChosenTab({ term, tab });
     saveTimetableView(term, { tab });
+  };
+
+  // 土曜日はふだん出さない。時間割（Q）ごとに、自分で出したときか土曜日の授業が入っているときだけ出す
+  const [chosenSaturday, setChosenSaturday] = useState<{ term: string; quarters: Quarter[] }>();
+  const saturdayQuarters =
+    (chosenSaturday?.term === term ? chosenSaturday?.quarters : undefined) ??
+    savedView?.saturday ??
+    [];
+  const toggleSaturday = (quarter: Quarter, show: boolean) => {
+    if (!term) return;
+    const { saturday } = withSaturday(loadTimetableView(term), quarter, show);
+    setChosenSaturday({ term, quarters: saturday });
+    saveTimetableView(term, { saturday });
   };
 
   const selectedCode = params.get("course");
@@ -184,6 +199,8 @@ export function TimetablePage() {
               const conflicts = findConflicts(r.courses).filter((c) => c.quarter === quarter);
               const credits = totalCredits(r.courses);
               const noSlot = r.courses.filter((c) => c.slots.length === 0);
+              const showSaturday = saturdayQuarters.includes(quarter);
+              const saturdayPlaced = hasSaturday(r.courses, quarter);
               return (
                 <section
                   key={r.quarter}
@@ -198,10 +215,27 @@ export function TimetablePage() {
                     </p>
                   </div>
 
+                  {/* 土曜日の授業が入っていれば常に出すので、切り替えは出さない */}
+                  {!saturdayPlaced && (
+                    <div className="-mt-2 flex justify-end">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        aria-pressed={showSaturday}
+                        aria-label={`${quarterLabel(quarter)}の時間割で土曜日を${showSaturday ? "隠す" : "表示"}`}
+                        onClick={() => toggleSaturday(quarter, !showSaturday)}
+                      >
+                        {showSaturday ? <EyeOffIcon /> : <PlusIcon />}
+                        {showSaturday ? "土曜日を隠す" : "土曜日を表示"}
+                      </Button>
+                    </div>
+                  )}
+
                   <TimetableGrid
                     quarter={quarter}
                     courses={r.courses}
                     periods={periods}
+                    days={visibleDays(r.courses, quarter, showSaturday)}
                     conflicts={new Set(conflicts.map(slotKey))}
                     onSelect={(c) => setSelected(c.code)}
                     onSelectSlot={setSlot}

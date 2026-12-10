@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   departmentPreference,
+  emptyTimetableView,
   parseDepartmentPreference,
   parseSearchQuartersPreference,
   parseTimetableViewPreference,
+  withSaturday,
   withSearchQuarters,
   withTimetableView,
 } from "./preferences";
@@ -33,8 +35,25 @@ describe("timetable view preference", () => {
     const a = withTimetableView(empty, "2026-fall", { tab: "Q3" });
     const b = withTimetableView(a, "2026-fall", { tab: "Q4" });
     const c = withTimetableView(b, "2027-spring", { tab: "Q2" });
-    expect(c.terms).toEqual({ "2026-fall": { tab: "Q4" }, "2027-spring": { tab: "Q2" } });
+    expect(c.terms).toEqual({
+      "2026-fall": { tab: "Q4", saturday: [] },
+      "2027-spring": { tab: "Q2", saturday: [] },
+    });
     expect(parseTimetableViewPreference(JSON.parse(JSON.stringify(c)))).toEqual(c);
+  });
+
+  it("keeps Saturday per timetable", () => {
+    const view = emptyTimetableView;
+    const a = withSaturday(view, "Q3", true);
+    expect(a.saturday).toEqual(["Q3"]);
+    expect(withSaturday(a, "Q3", true).saturday).toEqual(["Q3"]);
+    expect(withSaturday(a, "Q4", true).saturday).toEqual(["Q3", "Q4"]);
+    expect(withSaturday(a, "Q3", false).saturday).toEqual([]);
+    // 土曜日を保存する前の値も読める
+    expect(
+      parseTimetableViewPreference({ schemaVersion: 1, terms: { "2026-fall": { tab: "Q3" } } })
+        .terms["2026-fall"],
+    ).toEqual({ tab: "Q3", saturday: [] });
   });
 
   it("treats unreadable values as empty", () => {

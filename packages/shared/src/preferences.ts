@@ -23,7 +23,7 @@ export function departmentPreference(departments: Department[]): DepartmentPrefe
   return { schemaVersion: 1, departments: [...new Set(departments)] };
 }
 
-// 時間割の表示（学期ごとに、開いている Q のタブ）。
+// 時間割の表示（学期ごとに、開いている Q のタブと、土曜日を出す時間割）。
 // 画面の表示の状態だけで、個人を推測できる情報は入れない。
 
 export const TIMETABLE_VIEW_PREFERENCE_KEY = "risyu:preferences:timetable-view";
@@ -31,6 +31,11 @@ export const TIMETABLE_VIEW_PREFERENCE_KEY = "risyu:preferences:timetable-view";
 export const timetableViewSchema = z.object({
   /** 開いている Q のタブ（画面が狭く、Q をタブで切り替えるとき） */
   tab: quarterSchema.nullable(),
+  /**
+   * 自分で土曜日を出した時間割の Q。ふだんは月〜金だけを出す。
+   * 土曜日の授業が入っている時間割は、ここに無くても土曜日を出す。
+   */
+  saturday: z.array(quarterSchema).default([]),
 });
 
 export const timetableViewPreferenceSchema = z.object({
@@ -42,7 +47,13 @@ export const timetableViewPreferenceSchema = z.object({
 export type TimetableView = z.infer<typeof timetableViewSchema>;
 export type TimetableViewPreference = z.infer<typeof timetableViewPreferenceSchema>;
 
-export const emptyTimetableView: TimetableView = { tab: null };
+export const emptyTimetableView: TimetableView = { tab: null, saturday: [] };
+
+/** Q の時間割で土曜日を出すかを書き換えた値 */
+export function withSaturday(view: TimetableView, quarter: Quarter, show: boolean): TimetableView {
+  const others = view.saturday.filter((q) => q !== quarter);
+  return { ...view, saturday: show ? [...others, quarter] : others };
+}
 
 /** 保存されている値を読む。読めない・形式が違えば空 */
 export function parseTimetableViewPreference(value: unknown): TimetableViewPreference {
