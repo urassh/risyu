@@ -1,6 +1,6 @@
 import { type CatalogCourse, daySchema, type Quarter } from "@risyu/shared";
 import { PlusIcon, TriangleAlertIcon } from "lucide-react";
-import { dayLabels, roomLabel } from "@/features/courses/format";
+import { dayLabels, periodTimes, roomLabel } from "@/features/courses/format";
 import { cn } from "@/lib/utils";
 import { type SlotKey, type SlotPosition, slotKey } from "../model";
 
@@ -52,7 +52,7 @@ export function TimetableGrid({
         <caption className="sr-only">{quarter.slice(1)}Q の時間割</caption>
         <thead>
           <tr>
-            <th scope="col" className="sticky left-0 z-10 w-5 bg-background">
+            <th scope="col" className="sticky left-0 z-10 w-10 bg-background">
               <span className="sr-only">時限</span>
             </th>
             {days.map((day) => (
@@ -67,9 +67,25 @@ export function TimetableGrid({
             <tr key={period}>
               <th
                 scope="row"
-                className="sticky left-0 z-10 bg-background font-medium text-muted-foreground"
+                className="sticky left-0 z-10 h-16 bg-background p-0 font-medium text-muted-foreground"
               >
-                {period}
+                {/* 開始時刻・時限・終了時刻を縦に並べる */}
+                <div className="flex h-full min-h-14 flex-col items-center justify-between py-0.5">
+                  <span className="text-[10px] leading-none font-light tabular-nums opacity-60">
+                    {periodTimes[period]?.start}
+                  </span>
+                  <span className="text-base leading-none font-semibold text-foreground">
+                    {period}
+                  </span>
+                  <span className="text-[10px] leading-none font-light tabular-nums opacity-60">
+                    {periodTimes[period]?.end}
+                  </span>
+                </div>
+                {periodTimes[period] && (
+                  <span className="sr-only">
+                    {`${periodTimes[period].start}〜${periodTimes[period].end}`}
+                  </span>
+                )}
               </th>
               {days.map((day) => {
                 const key = slotKey({ quarter, day, period });
