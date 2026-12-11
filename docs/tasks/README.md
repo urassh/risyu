@@ -7,6 +7,7 @@
 | [01](01-courses-api.md) | 授業データ API | — | なし |
 | [02](02-course-search.md) | 授業一覧・検索・絞り込み | A1〜A3 | 01 |
 | [03](03-guest-timetable.md) | ログインなしの時間割作成 | B1・B2 | 01・02 |
+| [04](04-microsoft-login.md) | 都市大 Microsoft ログイン | D1 | 01（ADR 0012） |
 
 ## すべてのタスクに共通するルール
 
