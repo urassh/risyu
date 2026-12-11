@@ -39,7 +39,7 @@ export function App() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-4 2xl:max-w-[96rem]">
+      <main className="mx-auto max-w-6xl px-2 py-4 sm:px-4 2xl:max-w-[96rem]">
         <Routes>
           <Route path="/" element={<CourseSearchPage />} />
           <Route path="/timetable" element={<TimetablePage />} />

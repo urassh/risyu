@@ -48,18 +48,14 @@ export function TimetableGrid({
   }
 
   return (
-    // スマートフォンでは曜日の列に最低幅を持たせて横にスクロールする（英語の科目名を単語の途中で折り返さないため）
-    <div className="overflow-x-auto">
-      <table
-        className={cn(
-          "w-full table-fixed border-separate border-spacing-0.5 text-xs",
-          days.length > 5 ? "min-w-[42rem]" : "min-w-[35.5rem]",
-        )}
-      >
+    // スマートフォンでも横にスクロールさせず、画面の幅に全曜日を収める。
+    // 列が細いぶんコマを縦に高くし、科目名を折り返して見せる
+    <div>
+      <table className="w-full table-fixed border-separate border-spacing-0.5 text-xs">
         <caption className="sr-only">{quarter.slice(1)}Q の時間割</caption>
         <thead>
           <tr>
-            <th scope="col" className="sticky left-0 z-10 w-10 bg-background">
+            <th scope="col" className="w-9 sm:w-10">
               <span className="sr-only">時限</span>
             </th>
             {days.map((day) => (
@@ -72,19 +68,16 @@ export function TimetableGrid({
         <tbody>
           {Array.from({ length: periods }, (_, i) => i + 1).map((period) => (
             <tr key={period}>
-              <th
-                scope="row"
-                className="sticky left-0 z-10 h-16 bg-background p-0 font-medium text-muted-foreground"
-              >
+              <th scope="row" className="h-24 p-0 font-medium text-muted-foreground sm:h-16">
                 {/* 開始時刻・時限・終了時刻を縦に並べる */}
-                <div className="flex h-full min-h-14 flex-col items-center justify-between py-0.5">
-                  <span className="text-[10px] leading-none font-light tabular-nums opacity-60">
+                <div className="flex h-full min-h-22 flex-col sm:min-h-14 items-center justify-between py-0.5">
+                  <span className="text-[9px] leading-none font-light tabular-nums opacity-60 sm:text-[10px]">
                     {periodTimes[period]?.start}
                   </span>
                   <span className="text-base leading-none font-semibold text-foreground">
                     {period}
                   </span>
-                  <span className="text-[10px] leading-none font-light tabular-nums opacity-60">
+                  <span className="text-[9px] leading-none font-light tabular-nums opacity-60 sm:text-[10px]">
                     {periodTimes[period]?.end}
                   </span>
                 </div>
@@ -102,12 +95,12 @@ export function TimetableGrid({
                   <td
                     key={day}
                     className={cn(
-                      "h-16 rounded-md border p-0.5 align-top",
+                      "h-24 rounded-md border p-0.5 align-top sm:h-16",
                       entries.length === 0 && "border-dashed bg-muted/30",
                       conflict && "border-destructive bg-destructive/10",
                     )}
                   >
-                    <div className="flex h-full min-h-14 min-w-0 flex-col gap-0.5">
+                    <div className="flex h-full min-h-22 min-w-0 flex-col gap-0.5 sm:min-h-14">
                       {conflict && (
                         <span className="flex items-center gap-0.5 text-[10px] leading-tight font-medium text-destructive">
                           <TriangleAlertIcon className="size-3 shrink-0" />
@@ -119,17 +112,17 @@ export function TimetableGrid({
                           key={course.code}
                           type="button"
                           onClick={() => onSelect(course)}
-                          className="flex min-w-0 flex-1 flex-col justify-start rounded-sm bg-primary/10 px-1.5 py-1 text-left outline-none hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-ring/50"
+                          className="flex min-w-0 flex-1 flex-col items-center justify-center rounded-sm bg-primary/10 px-0.5 py-1 text-center outline-none sm:items-start sm:justify-start sm:px-1.5 sm:text-left hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-ring/50"
                         >
                           {/* 単語の途中では折り返さない。1語がコマに収まらないときだけ分ける（英語はハイフン付き） */}
                           <span
                             lang={isLatinOnly(course.name) ? "en" : undefined}
-                            className="line-clamp-3 text-[11px] leading-tight font-medium break-words hyphens-auto [hyphenate-limit-chars:4_2_2]"
+                            className="line-clamp-4 w-full text-[11px] leading-tight font-medium break-words sm:line-clamp-3 hyphens-auto [hyphenate-limit-chars:4_2_2]"
                           >
                             {course.name}
                           </span>
                           {room && (
-                            <span className="mt-auto block truncate pt-0.5 text-[10px] leading-tight text-muted-foreground">
+                            <span className="mt-auto block w-full truncate pt-0.5 text-[10px] leading-tight text-muted-foreground">
                               {roomLabel(room)}
                             </span>
                           )}
