@@ -241,12 +241,6 @@ export function TimetablePage() {
                     onSelectSlot={setSlot}
                   />
 
-                  {credits === null && (
-                    <p className="text-xs text-muted-foreground">
-                      単位数の分からない授業があるため、単位数の合計は表示していません
-                    </p>
-                  )}
-
                   {conflicts.length > 0 && (
                     <div
                       role="alert"
