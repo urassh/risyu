@@ -17,7 +17,7 @@
 | [0011](0011-guest-department-preference.md) | ゲストが選んだ学科を絞り込みの既定としてブラウザに保存する | 採用 |
 | [0012](0012-tcu-microsoft-login-confirmed.md) | 都市大 Microsoft ログインの確定（テナントと学籍番号の取り出し） | 一部置き換え（0015） |
 | [0013](0013-student-number-department-codes.md) | 学籍番号の学科コードと対応表 | 採用 |
-| [0014](0014-course-eligibility-entry-years.md) | 受講対象を入学年度の範囲として持つ | 採用 |
+| [0014](0014-course-eligibility-entry-years.md) | 受講対象を入学年度の範囲として読む | 採用 |
 | [0015](0015-entry-year-in-browser.md) | 入学年度をブラウザに保存し、授業一覧の絞り込みに使う | 採用 |
 
 ステータス: 提案中 / 採用 / 置き換え（置き換えた ADR の番号を書く）
