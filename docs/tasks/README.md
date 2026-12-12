@@ -8,6 +8,7 @@
 | [02](02-course-search.md) | 授業一覧・検索・絞り込み | A1〜A3 | 01 |
 | [03](03-guest-timetable.md) | ログインなしの時間割作成 | B1・B2 | 01・02 |
 | [04](04-microsoft-login.md) | 都市大 Microsoft ログイン | D1 | 01（ADR 0012） |
+| [05](05-eligibility-entry-years.md) | 受講対象の構造化と入学年度での絞り込み | A1・A3 | 01〜04（ADR 0014・0015） |
 
 ## すべてのタスクに共通するルール
 
