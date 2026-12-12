@@ -36,7 +36,15 @@
 
 - `Bindings` 型（`apps/api/src/env.ts`）に足す
 - ローカル開発用に `apps/web/.dev.vars.example` を置く（値は空）。`.dev.vars` は `.gitignore` に入れる
-- 都市大のテナント ID・issuer はコードの定数（ADR 0012）
+- 都市大のテナント ID・issuer はコードの定数（ADR 0012）。クライアント ID も秘密ではない（ブラウザの URL に出る）ので `wrangler.jsonc` に置いてよい
+- 秘密の値（`ENTRA_CLIENT_SECRET`・`SESSION_SIGNING_KEY`・`USER_ID_HMAC_KEY`）は Git・PR・ログに出さない
+
+運営の作業として、PR の本文に次の手順を書く（実装エージェントは値を作らない・扱わない）。
+
+- **`USER_ID_HMAC_KEY` の控え**: Pages のシークレットは登録後に読み出せない。作った値をパスワード管理ツールなどに控えてから登録する。なくす・変えると全員のユーザー ID が変わり、保存した暗号文（ADR 0010）と対応が取れなくなる
+- **`ENTRA_CLIENT_SECRET` の期限**: 最長 2 年で切れ、切れるとログインできなくなる。期限をカレンダーに入れる。更新は「新しいシークレットを作る → Pages のシークレットを差し替える → 動作を確かめる → 古いシークレットを消す」の順
+- `SESSION_SIGNING_KEY` は変えてよい（変えると全員がログアウトされるだけ）
+- アプリの登録には、実機の確認で作った `risyu login test`（SPA・`localhost:5500`）を使わない。staging 用・production 用を「Web」で新しく登録する
 
 ### 2. ログインの流れ（`apps/api/src/auth/`）
 
