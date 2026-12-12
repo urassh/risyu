@@ -7,7 +7,7 @@
 
 ## 参照
 
-- ADR 0004（認証。セッション・ユーザー ID）、**0012（テナント・アプリの登録・クレーム・学籍番号の取り出し）**
+- ADR 0004（認証。セッション・ユーザー ID）、**0012（テナント・アプリの登録・クレーム・学籍番号の取り出し）**、**0013（学籍番号の分解）**、**0015（入学年度・学科のブラウザへの受け渡しと保存）**
 - ADR 0002（Pages Functions・環境）、0005（シークレット・デプロイ）、0008（守るべきルール・`users` テーブル）
 - `docs/research/tcu-microsoft-login.md`、`tools/entra-login-test/`（実機で確かめたときのページ。PKCE の流れの参考）
 - `apps/api/src/index.ts`・`env.ts`（Hono アプリとバインディング）
@@ -79,10 +79,17 @@ JWT・JWKS の処理は Hono の JWT ユーティリティか `jose` を使う�
 - マイグレーション `apps/api/migrations/0007_create_users.sql`: `users (id TEXT PRIMARY KEY, created_at TEXT NOT NULL)`（ADR 0008）。`0001`〜`0006` は書き換えない
 - 初回ログインで `INSERT OR IGNORE`。名前・メールアドレス・学籍番号は保存しない（ADR 0004・0012）
 
-### 5. 学籍番号の取り出し
+### 5. 入学年度・学科の受け渡し（ADR 0015）
 
-- `packages/shared` に、`preferred_username`・`email` から学籍番号7桁を取り出す純粋な関数を置く（ADR 0012 の正規表現と順番）。単体テスト: 正しい形、大文字、別ドメイン、`@g.tcu.ac.jp`、6桁・8桁、`preferred_username` がなく `email` だけある場合
-- **このタスクでは呼び出し元を作らない**。ブラウザへの受け渡しは卒業要件（C1）のタスクで決める。セッション・ログ・D1 に入れない
+- `packages/shared` に純粋な関数を2つ置き、単体テストを書く
+  - `preferred_username`・`email` から学籍番号7桁を取り出す（ADR 0012 の正規表現と順番）。テスト: 正しい形、大文字、別ドメイン、`@g.tcu.ac.jp`、6桁・8桁、`preferred_username` がなく `email` だけある場合
+  - 学籍番号を入学年度（西暦4桁）と学科に分解する（ADR 0013 の対応表）。テスト: 対応表の5学科、表にない学科コード（`department: null`）、7桁でない・数字以外
+- callback で上の2つを呼び、入学年度と学科を一時 Cookie `__Host-risyu_handoff`（`HttpOnly; Secure; SameSite=Lax; Path=/`、2 分、`SESSION_SIGNING_KEY` で署名）に入れる。学籍番号が取り出せなければ作らない
+- `POST /api/auth/handoff`: 一時 Cookie を検証して `{ entryYear, department }` を返し、Cookie を消す。Cookie がなければ 204。`Cache-Control: no-store`。`Origin` の確認は 6 と同じ
+- ブラウザ: ログイン後に `/api/auth/session` が `authenticated: true` なら一度 `POST /api/auth/handoff` を呼び、ADR 0015 の形で localStorage に保存する（`manual` の入学年度は上書きしない、学科は保存済みが空のときだけ入れる）
+- 保存の形（`risyu:preferences:entry-year`）の zod スキーマを `packages/shared` に置く
+- ログアウトで `source: "login"` の入学年度を消す
+- 学籍番号・入学年度・学科は、セッション・D1・ログ・URL に入れない
 
 ### 6. セッション
 
@@ -126,13 +133,16 @@ JWT・JWKS の処理は Hono の JWT ユーティリティか `jose` を使う�
 - [ ] state 違い・一時 Cookie なしで `/?login_error=expired` にリダイレクトされる
 - [ ] `requireSession` が、Cookie なし・改ざん・期限切れで 401 を返す
 - [ ] `AUTH_ENABLED=false` で `/api/auth/login` が 404、`/api/auth/session` が `{ enabled: false, authenticated: false }`
-- [ ] 学籍番号の取り出しの単体テストが通る
-- [ ] ログに、トークン・コード・`oid`・メールアドレス・学籍番号が出ない（ログを出す箇所をテストで確認するか、PR で該当箇所を示す）
+- [ ] 学籍番号の取り出しと分解の単体テストが通る
+- [ ] `POST /api/auth/handoff` の単体テスト: 一時 Cookie があれば入学年度・学科を返して Cookie を消す。2回目は 204。署名違いは 204
+- [ ] ログイン後、localStorage の `risyu:preferences:entry-year` に `source: "login"` の入学年度が入る。`manual` の値は上書きされない。ログアウトで消える
+- [ ] ログに、トークン・コード・`oid`・メールアドレス・学籍番号・入学年度・学科が出ない（ログを出す箇所をテストで確認するか、PR で該当箇所を示す）
 - [ ] staging かローカル（`pnpm dev:functions`）で、本物の都市大アカウントでログイン → 再読み込みしてもログイン中 → ログアウトできる（PR に手順と結果を書く。学籍番号などは伏せる）
 
 ## 範囲外
 
-- 学籍番号のブラウザへの受け渡しと、学部の自動設定（C1・ADR 0006）
+- 入学年度での授業一覧の絞り込みと、入学年度を選ぶ画面（ADR 0014・0015。別のタスク）
+- 卒業要件の学部・学科・入学年度の設定（C1・ADR 0006）
 - 暗号鍵の設定（D5・D6）、vault API と同期（D2・D3）、アカウント削除（D4）
 - 代わりのマジックリンク（ADR 0012 で実装しないと決めた）
 - production でのログインの公開
