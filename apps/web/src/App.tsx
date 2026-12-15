@@ -1,4 +1,6 @@
 import { BrowserRouter, NavLink, Route, Routes } from "react-router";
+import { AuthMenu } from "@/features/auth/components/auth-menu";
+import { LoginErrorBanner } from "@/features/auth/components/login-error-banner";
 import { cn } from "@/lib/utils";
 import { CourseSearchPage } from "@/pages/course-search-page";
 import { TimetablePage } from "@/pages/timetable-page";
@@ -37,8 +39,10 @@ export function App() {
               時間割
             </NavLink>
           </nav>
+          <AuthMenu />
         </div>
       </header>
+      <LoginErrorBanner />
       <main className="mx-auto max-w-6xl px-2 py-4 sm:px-4 2xl:max-w-[96rem]">
         <Routes>
           <Route path="/" element={<CourseSearchPage />} />

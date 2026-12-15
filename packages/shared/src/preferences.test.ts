@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   departmentPreference,
   emptyTimetableView,
+  entryYearPreference,
   parseDepartmentPreference,
+  parseEntryYearPreference,
   parseSearchQuartersPreference,
   parseTimetableViewPreference,
   withSaturday,
@@ -81,5 +83,18 @@ describe("search quarters preference", () => {
     expect(
       parseSearchQuartersPreference({ schemaVersion: 1, terms: { "2026-fall": ["3Q"] } }),
     ).toEqual({ schemaVersion: 1, terms: {} });
+  });
+});
+
+describe("entry year preference", () => {
+  it("round-trips", () => {
+    expect(parseEntryYearPreference(entryYearPreference(2023))).toBe(2023);
+  });
+
+  it("returns null for invalid values", () => {
+    expect(parseEntryYearPreference(null)).toBeNull();
+    expect(parseEntryYearPreference({ schemaVersion: 2, entryYear: 2023 })).toBeNull();
+    expect(parseEntryYearPreference({ schemaVersion: 1, entryYear: "2023" })).toBeNull();
+    expect(parseEntryYearPreference({ schemaVersion: 1, entryYear: 23 })).toBeNull();
   });
 });

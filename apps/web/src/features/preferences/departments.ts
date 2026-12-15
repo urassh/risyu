@@ -45,3 +45,19 @@ export function saveDepartmentPreference(departments: Department[]): void {
     // 保存できなくても絞り込みはそのまま使える
   }
 }
+
+// ログイン直後に学科を入れたとき（ADR 0015）、開いている画面に知らせる
+const ADOPTED_EVENT = "risyu:department-preference-adopted";
+
+/** 保存済みの学科が空のときだけ学科を入れる（ユーザーの選択を上書きしない）。入れたら true */
+export function adoptDepartmentPreference(department: Department): boolean {
+  if (loadDepartmentPreference().length > 0) return false;
+  saveDepartmentPreference([department]);
+  window.dispatchEvent(new Event(ADOPTED_EVENT));
+  return true;
+}
+
+export function onDepartmentPreferenceAdopted(listener: () => void): () => void {
+  window.addEventListener(ADOPTED_EVENT, listener);
+  return () => window.removeEventListener(ADOPTED_EVENT, listener);
+}
