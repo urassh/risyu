@@ -1,5 +1,6 @@
 import {
   type CatalogCourse,
+  type CourseColor,
   type CourseRef,
   emptyTimetable,
   type Term,
@@ -8,7 +9,9 @@ import {
 import { useCallback, useMemo, useSyncExternalStore } from "react";
 import {
   addCourse,
+  courseColor,
   removeCourse,
+  setCourseColor,
   timetableQuartersOfCourse,
   timetableQuartersOfTerm,
 } from "./model";
@@ -21,6 +24,10 @@ export type TermTimetables = {
   has: (code: string) => boolean;
   add: (course: CatalogCourse) => void;
   remove: (ref: CourseRef) => void;
+  /** 授業の背景色。無ければ undefined（既定の色） */
+  colorOf: (code: string) => CourseColor | undefined;
+  /** 授業の背景色を変える。undefined なら既定の色に戻す */
+  setColor: (ref: CourseRef, color: CourseColor | undefined) => void;
 };
 
 /** 学期の時間割（2つの Q）。別のタブでの編集も反映する */
@@ -65,8 +72,21 @@ export function useTermTimetables(term: Term | undefined): TermTimetables {
     [quarters],
   );
 
+  const setColor = useCallback(
+    (ref: CourseRef, color: CourseColor | undefined) =>
+      updateTimetables(quarters, (current) => setCourseColor(current, ref, color)),
+    [quarters],
+  );
+
   return useMemo(
-    () => ({ timetables, has: (code: string) => codes.has(code), add, remove }),
-    [timetables, codes, add, remove],
+    () => ({
+      timetables,
+      has: (code: string) => codes.has(code),
+      add,
+      remove,
+      colorOf: (code: string) => (term ? courseColor(timetables, { term, code }) : undefined),
+      setColor,
+    }),
+    [timetables, codes, add, remove, term, setColor],
   );
 }

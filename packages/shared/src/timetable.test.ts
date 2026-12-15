@@ -32,6 +32,30 @@ describe("timetableSchema", () => {
     expect(result.success).toBe(false);
   });
 
+  it("accepts a course with a color and keeps it", () => {
+    const result = timetableSchema.safeParse(
+      makeTimetable({ courses: [{ term: "2026-fall", code: "ybz051101", color: "lavender" }] }),
+    );
+    expect(result.success).toBe(true);
+    expect(result.data?.courses[0]?.color).toBe("lavender");
+  });
+
+  it("accepts a color id it does not know yet", () => {
+    const result = timetableSchema.safeParse(
+      makeTimetable({ courses: [{ term: "2026-fall", code: "ybz051101", color: "new-color-2" }] }),
+    );
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects a color that is not an id", () => {
+    for (const color of ["#ff0000", "", "Red", "a".repeat(33)]) {
+      const result = timetableSchema.safeParse(
+        makeTimetable({ courses: [{ term: "2026-fall", code: "ybz051101", color }] }),
+      );
+      expect(result.success).toBe(false);
+    }
+  });
+
   it("rejects duplicate courses", () => {
     const course = { term: "2026-fall", code: "ybz051101" };
     expect(timetableSchema.safeParse(makeTimetable({ courses: [course, course] })).success).toBe(
