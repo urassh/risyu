@@ -4,6 +4,7 @@ import { makeCourse } from "../courses/fixtures";
 import {
   addCourse,
   conflictsOnAdd,
+  courseColor,
   coursesAtSlot,
   findConflicts,
   hasSaturday,
@@ -11,6 +12,7 @@ import {
   parseSlotKey,
   removeCourse,
   resolveTimetable,
+  setCourseColor,
   timetableQuartersOfCourse,
   timetableQuartersOfTerm,
   toCatalogQuarter,
@@ -60,6 +62,53 @@ describe("quarters", () => {
     expect(timetableQuartersOfCourse(TERM, secondHalf)).toEqual(["2026-4q"]);
     // 曜限の無い授業は学期の両方の Q
     expect(timetableQuartersOfCourse(TERM, intensive)).toEqual(["2026-3q", "2026-4q"]);
+  });
+});
+
+describe("setCourseColor / courseColor", () => {
+  const ref = (code: string) => ({ term: TERM, code });
+  const placed = () =>
+    addCourse(
+      addCourse(empty(), ref(bothQuarters.code), ["2026-3q", "2026-4q"]),
+      ref(firstHalf.code),
+      ["2026-3q"],
+    );
+
+  it("colors a two-quarter course in both quarters", () => {
+    const next = setCourseColor(placed(), ref(bothQuarters.code), "lavender");
+    expect(next.map((t) => t.courses.find((c) => c.code === bothQuarters.code)?.color)).toEqual([
+      "lavender",
+      "lavender",
+    ]);
+    expect(courseColor(next, ref(bothQuarters.code))).toBe("lavender");
+    expect(courseColor(next, ref(firstHalf.code))).toBeUndefined();
+    for (const timetable of next) expect(timetableSchema.safeParse(timetable).success).toBe(true);
+  });
+
+  it("removes the color key when reset to the default", () => {
+    const colored = setCourseColor(placed(), ref(bothQuarters.code), "sky");
+    const reset = setCourseColor(colored, ref(bothQuarters.code), undefined);
+    for (const timetable of reset) {
+      const course = timetable.courses.find((c) => c.code === bothQuarters.code);
+      expect(course).toEqual({ term: TERM, code: bothQuarters.code });
+    }
+  });
+
+  it("returns the same object for unchanged timetables", () => {
+    const before = placed();
+    const next = setCourseColor(before, ref(firstHalf.code), "mint");
+    expect(next[0]).not.toBe(before[0]);
+    expect(next[1]).toBe(before[1]);
+    expect(setCourseColor(next, ref(firstHalf.code), "mint")[0]).toBe(next[0]);
+    // 時間割に無い授業は何も変えない
+    expect(setCourseColor(before, ref("unknown"), "mint")).toEqual(before);
+  });
+
+  it("keeps the color when filling in the missing quarter", () => {
+    const [q3, q4] = empty();
+    const partial = [{ ...q3, courses: [{ ...ref(bothQuarters.code), color: "yellow" }] }, q4];
+    const next = addCourse(partial, ref(bothQuarters.code), ["2026-3q", "2026-4q"]);
+    expect(next[1]?.courses).toEqual([{ ...ref(bothQuarters.code), color: "yellow" }]);
   });
 });
 

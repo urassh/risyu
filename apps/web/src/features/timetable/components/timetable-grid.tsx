@@ -1,7 +1,8 @@
-import type { CatalogCourse, Day, Quarter } from "@risyu/shared";
+import type { CatalogCourse, CourseColor, Day, Quarter } from "@risyu/shared";
 import { PlusIcon, TriangleAlertIcon } from "lucide-react";
 import { dayLabels, periodTimes, roomLabel } from "@/features/courses/format";
 import { cn } from "@/lib/utils";
+import { paletteColor } from "../colors";
 import { type SlotKey, type SlotPosition, slotKey } from "../model";
 
 type TimetableGridProps = {
@@ -12,6 +13,8 @@ type TimetableGridProps = {
   days: Day[];
   /** 重複しているコマ */
   conflicts: Set<SlotKey>;
+  /** 授業の背景色（ADR 0017）。undefined なら既定の色 */
+  colorOf: (code: string) => CourseColor | undefined;
   onSelect: (course: CatalogCourse) => void;
   /** 空いているコマを選んだとき。その時間の授業の一覧を出す */
   onSelectSlot: (slot: SlotPosition) => void;
@@ -31,6 +34,7 @@ export function TimetableGrid({
   periods,
   days,
   conflicts,
+  colorOf,
   onSelect,
   onSelectSlot,
 }: TimetableGridProps) {
@@ -107,27 +111,42 @@ export function TimetableGrid({
                           重複
                         </span>
                       )}
-                      {entries.map(({ course, room }) => (
-                        <button
-                          key={course.code}
-                          type="button"
-                          onClick={() => onSelect(course)}
-                          className="flex min-w-0 flex-1 flex-col items-center justify-center rounded-sm bg-primary/10 px-0.5 py-1 text-center outline-none sm:items-start sm:justify-start sm:px-1.5 sm:text-left hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-ring/50"
-                        >
-                          {/* 単語の途中では折り返さない。1語がコマに収まらないときだけ分ける（英語はハイフン付き） */}
-                          <span
-                            lang={isLatinOnly(course.name) ? "en" : undefined}
-                            className="line-clamp-4 w-full text-[11px] leading-tight font-medium break-words sm:line-clamp-3 hyphens-auto [hyphenate-limit-chars:4_2_2]"
+                      {entries.map(({ course, room }) => {
+                        const color = paletteColor(colorOf(course.code));
+                        return (
+                          <button
+                            key={course.code}
+                            type="button"
+                            onClick={() => onSelect(course)}
+                            style={color && { backgroundColor: color.value }}
+                            className={cn(
+                              "flex min-w-0 flex-1 flex-col items-center justify-center rounded-sm px-0.5 py-1 text-center outline-none sm:items-start sm:justify-start sm:px-1.5 sm:text-left focus-visible:ring-2 focus-visible:ring-ring/50",
+                              // 色を選んだ授業は、背景が淡い色なので文字を濃い色に固定する
+                              color
+                                ? "text-neutral-900 hover:brightness-95"
+                                : "bg-primary/10 hover:bg-primary/20",
+                            )}
                           >
-                            {course.name}
-                          </span>
-                          {room && (
-                            <span className="mt-auto block w-full truncate pt-0.5 text-[10px] leading-tight text-muted-foreground">
-                              {roomLabel(room)}
+                            {/* 単語の途中では折り返さない。1語がコマに収まらないときだけ分ける（英語はハイフン付き） */}
+                            <span
+                              lang={isLatinOnly(course.name) ? "en" : undefined}
+                              className="line-clamp-4 w-full text-[11px] leading-tight font-medium break-words sm:line-clamp-3 hyphens-auto [hyphenate-limit-chars:4_2_2]"
+                            >
+                              {course.name}
                             </span>
-                          )}
-                        </button>
-                      ))}
+                            {room && (
+                              <span
+                                className={cn(
+                                  "mt-auto block w-full truncate pt-0.5 text-[10px] leading-tight",
+                                  color ? "text-neutral-900/70" : "text-muted-foreground",
+                                )}
+                              >
+                                {roomLabel(room)}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
                       {/* 空いているコマだけ、その時間の授業を探せる。授業が入っているコマは授業を選ぶと詳細 */}
                       {entries.length === 0 && (
                         <button

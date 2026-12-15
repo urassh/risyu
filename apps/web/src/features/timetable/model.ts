@@ -1,6 +1,7 @@
 import {
   type CatalogCourse,
   type CatalogSlot,
+  type CourseColor,
   type CourseRef,
   type Day,
   type Department,
@@ -50,8 +51,18 @@ export function hasCourse(timetable: Timetable, ref: CourseRef): boolean {
   return timetable.courses.some((course) => sameCourse(course, ref));
 }
 
+/** 授業の背景色。2Q にまたがる授業はどの Q にも同じ色を入れるので、最初に見つかった色 */
+export function courseColor(timetables: Timetable[], ref: CourseRef): CourseColor | undefined {
+  for (const timetable of timetables) {
+    const color = timetable.courses.find((course) => sameCourse(course, ref))?.color;
+    if (color) return color;
+  }
+  return undefined;
+}
+
 /**
  * 授業を quarters の時間割すべてに追加する。すでに入っている Q には重ねない。
+ * 片方の Q にだけ残っていた授業に色があれば、足す Q にも同じ色を入れる。
  * 変わらなかった時間割は同じオブジェクトを返す。
  */
 export function addCourse(
@@ -59,11 +70,33 @@ export function addCourse(
   ref: CourseRef,
   quarters: TimetableQuarter[],
 ): Timetable[] {
+  const color = courseColor(timetables, ref);
+  const entry = { term: ref.term, code: ref.code, ...(color ? { color } : {}) };
   return timetables.map((timetable) =>
     quarters.includes(timetable.quarter) && !hasCourse(timetable, ref)
-      ? { ...timetable, courses: [...timetable.courses, { term: ref.term, code: ref.code }] }
+      ? { ...timetable, courses: [...timetable.courses, entry] }
       : timetable,
   );
+}
+
+/**
+ * 授業の背景色を、授業が入っているすべての Q の時間割で変える。undefined なら既定の色に戻す。
+ * 変わらなかった時間割は同じオブジェクトを返す。
+ */
+export function setCourseColor(
+  timetables: Timetable[],
+  ref: CourseRef,
+  color: CourseColor | undefined,
+): Timetable[] {
+  return timetables.map((timetable) => {
+    const index = timetable.courses.findIndex((course) => sameCourse(course, ref));
+    const current = timetable.courses[index];
+    if (!current || current.color === color) return timetable;
+    const { color: _, ...rest } = current;
+    const courses = [...timetable.courses];
+    courses[index] = color ? { ...rest, color } : rest;
+    return { ...timetable, courses };
+  });
 }
 
 /** 授業をすべての時間割から外す（片方の Q にだけ残っている場合も外す） */

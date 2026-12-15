@@ -9,6 +9,7 @@ import { quartersOfTerm } from "@/features/courses/filter";
 import { dayLabels, quarterLabel } from "@/features/courses/format";
 import { useCatalog, useTerms } from "@/features/courses/hooks";
 import { loadTimetableView, saveTimetableView } from "@/features/preferences/timetable-view";
+import { CourseColorPicker } from "@/features/timetable/components/course-color-picker";
 import { SlotCoursesDialog } from "@/features/timetable/components/slot-courses-dialog";
 import { TimetableAction } from "@/features/timetable/components/timetable-action";
 import { TimetableGrid } from "@/features/timetable/components/timetable-grid";
@@ -237,6 +238,7 @@ export function TimetablePage() {
                     periods={periods}
                     days={visibleDays(r.courses, quarter, showSaturday)}
                     conflicts={new Set(conflicts.map(slotKey))}
+                    colorOf={timetables.colorOf}
                     onSelect={(c) => setSelected(c.code)}
                     onSelectSlot={setSlot}
                   />
@@ -317,13 +319,22 @@ export function TimetablePage() {
         action={
           selected &&
           term && (
-            <TimetableAction
-              course={selected}
-              term={term}
-              timetables={timetables}
-              placed={placed}
-              onDone={closeDialogs}
-            />
+            <div className="space-y-4">
+              {/* 時間割に入っている授業だけ、コマの色を選べる（ADR 0017） */}
+              {timetables.has(selected.code) && (
+                <CourseColorPicker
+                  value={timetables.colorOf(selected.code)}
+                  onChange={(color) => timetables.setColor({ term, code: selected.code }, color)}
+                />
+              )}
+              <TimetableAction
+                course={selected}
+                term={term}
+                timetables={timetables}
+                placed={placed}
+                onDone={closeDialogs}
+              />
+            </div>
           )
         }
       />
