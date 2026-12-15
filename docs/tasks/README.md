@@ -9,6 +9,8 @@
 | [03](03-guest-timetable.md) | ログインなしの時間割作成 | B1・B2 | 01・02 |
 | [04](04-microsoft-login.md) | 都市大 Microsoft ログイン | D1 | 01（ADR 0012） |
 | [05](05-eligibility-entry-years.md) | 受講対象の読み取りと入学年度での絞り込み | A1・A3 | 01〜04（ADR 0014・0015） |
+| [06](06-graduation-requirements-data.md) | 卒業要件データ（社会メディア学科・2026年度入学）と API | — | 01〜05（ADR 0018） |
+| [07](07-timetable-credits.md) | 時間割の単位数の表示（ログイン限定） | B6 | 05・06（ADR 0018） |
 
 ## すべてのタスクに共通するルール
 
