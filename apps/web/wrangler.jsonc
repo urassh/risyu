@@ -12,7 +12,7 @@
   "vars": {
     "AUTH_ENABLED": "true",
     "APP_ORIGIN": "https://staging.risyu.pages.dev",
-    "ENTRA_CLIENT_ID": ""
+    "ENTRA_CLIENT_ID": "b0795bb4-0bac-4ecf-bc58-25b6f24320b5"
   },
   "r2_buckets": [{ "binding": "DATA", "bucket_name": "risyu-data-staging" }],
   "d1_databases": [
@@ -29,7 +29,7 @@
       "vars": {
         "AUTH_ENABLED": "false",
         "APP_ORIGIN": "https://risyu.urassh.dev",
-        "ENTRA_CLIENT_ID": ""
+        "ENTRA_CLIENT_ID": "fb7b8f14-1dfa-4321-8af7-a7f0873a1edd"
       },
       "r2_buckets": [{ "binding": "DATA", "bucket_name": "risyu-data-production" }],
       "d1_databases": [
