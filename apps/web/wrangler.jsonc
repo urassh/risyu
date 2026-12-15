@@ -6,6 +6,14 @@
   "name": "risyu",
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-12-01",
+  // ログイン（タスク 04）。シークレット（ENTRA_CLIENT_SECRET・SESSION_SIGNING_KEY・USER_ID_HMAC_KEY）は
+  // `wrangler pages secret put` で環境ごとに入れる。ローカルは apps/web/.dev.vars（.dev.vars.example を参照）
+  // ENTRA_CLIENT_ID が空のあいだはログインを出さない（授業・時間割はそのまま使える）
+  "vars": {
+    "AUTH_ENABLED": "true",
+    "APP_ORIGIN": "https://staging.risyu.pages.dev",
+    "ENTRA_CLIENT_ID": ""
+  },
   "r2_buckets": [{ "binding": "DATA", "bucket_name": "risyu-data-staging" }],
   "d1_databases": [
     {
@@ -17,6 +25,12 @@
   ],
   "env": {
     "production": {
+      // production ではログインを出さない（大学への確認と暗号化・同期が済んでから、別の PR で true にする）
+      "vars": {
+        "AUTH_ENABLED": "false",
+        "APP_ORIGIN": "https://risyu.urassh.dev",
+        "ENTRA_CLIENT_ID": ""
+      },
       "r2_buckets": [{ "binding": "DATA", "bucket_name": "risyu-data-production" }],
       "d1_databases": [
         {

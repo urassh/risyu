@@ -107,3 +107,10 @@ export const courseImports = sqliteTable("course_imports", {
   sha256: text("sha256").notNull(),
   importedAt: text("imported_at").notNull(),
 });
+
+// ログインユーザー（ADR 0008）。正は apps/api/migrations/0007_create_users.sql。
+// 個人を推測できる情報（名前・メールアドレス・学籍番号）は持たない。
+export const users = sqliteTable("users", {
+  id: text("id").primaryKey(),
+  createdAt: text("created_at").notNull(),
+});

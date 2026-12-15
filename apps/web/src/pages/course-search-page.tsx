@@ -22,6 +22,7 @@ import { PAGE_SIZE, pageCount, pageSlice, parsePage } from "@/features/courses/p
 import { createSearchIndex } from "@/features/courses/search";
 import {
   loadDepartmentPreference,
+  onDepartmentPreferenceAdopted,
   saveDepartmentPreference,
 } from "@/features/preferences/departments";
 import { loadSearchQuarters, saveSearchQuarters } from "@/features/preferences/search-quarters";
@@ -70,21 +71,28 @@ export function CourseSearchPage() {
   };
 
   // URL に学科が無ければ、保存した学科を選んだ状態で始める（URL の学科を優先。ADR 0011）
+  // ログイン直後に学籍番号の学科が入ったとき（ADR 0015）も、URL に学科が無ければ同じように選ぶ
   const appliedPreference = useRef(false);
   useEffect(() => {
-    if (appliedPreference.current) return;
-    appliedPreference.current = true;
-    const saved = loadDepartmentPreference();
-    if (params.has("dept") || saved.length === 0) return;
-    setParams(
-      (prev) => {
-        const next = new URLSearchParams(prev);
-        next.set("dept", saved.join(","));
-        return next;
-      },
-      { replace: true },
-    );
-  }, [params, setParams]);
+    const apply = () => {
+      const saved = loadDepartmentPreference();
+      if (saved.length === 0) return;
+      setParams(
+        (prev) => {
+          if (prev.has("dept")) return prev;
+          const next = new URLSearchParams(prev);
+          next.set("dept", saved.join(","));
+          return next;
+        },
+        { replace: true },
+      );
+    };
+    if (!appliedPreference.current) {
+      appliedPreference.current = true;
+      apply();
+    }
+    return onDepartmentPreferenceAdopted(apply);
+  }, [setParams]);
 
   // URL に Q が無ければ、その学期で保存した Q を選んだ状態で始める（URL を優先）。学期を変えたときも同じ
   const appliedQuartersFor = useRef<string | undefined>(undefined);
