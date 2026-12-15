@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { departmentSchema } from "./department";
-import { departmentCodes, extractStudentNumber, parseStudentNumber } from "./student-number";
+import {
+  accountNameOf,
+  departmentCodes,
+  extractStudentNumber,
+  parseStudentNumber,
+} from "./student-number";
 
 describe("extractStudentNumber", () => {
   it("reads the 7 digits from preferred_username", () => {
@@ -67,5 +72,11 @@ describe("parseStudentNumber", () => {
     for (const department of Object.values(departmentCodes)) {
       expect(departmentSchema.options).toContain(department);
     }
+  });
+});
+
+describe("accountNameOf", () => {
+  it("prefixes g to the student number", () => {
+    expect(accountNameOf("2342001")).toBe("g2342001");
   });
 });

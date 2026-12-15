@@ -281,7 +281,11 @@ describe("POST /api/auth/handoff", () => {
     const first = await post(t);
     expect(first.status).toBe(200);
     expect(first.headers.get("Cache-Control")).toBe("no-store");
-    expect(await first.json()).toEqual({ entryYear: 2023, department: "information-systems" });
+    expect(await first.json()).toEqual({
+      entryYear: 2023,
+      department: "information-systems",
+      accountName: "g2342001",
+    });
 
     const second = await post(t);
     expect(second.status).toBe(204);
@@ -290,7 +294,11 @@ describe("POST /api/auth/handoff", () => {
   it("returns department null when the code is not in the table", async () => {
     const t = setup({ claims: { preferred_username: "g2311001@tcu.ac.jp" } });
     await t.login();
-    expect(await (await post(t)).json()).toEqual({ entryYear: 2023, department: null });
+    expect(await (await post(t)).json()).toEqual({
+      entryYear: 2023,
+      department: null,
+      accountName: "g2311001",
+    });
   });
 
   it("returns 204 for a bad signature", async () => {

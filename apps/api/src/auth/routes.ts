@@ -1,4 +1,4 @@
-import { extractStudentNumber, parseStudentNumber } from "@risyu/shared";
+import { accountNameOf, extractStudentNumber, parseStudentNumber } from "@risyu/shared";
 import { type Context, Hono } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { CookieOptions } from "hono/utils/cookie";
@@ -224,17 +224,21 @@ export function authRoutes(deps: AuthDeps) {
       return fail(c, "failed");
     }
 
-    // 入学年度・学科をブラウザへ一度だけ渡す（ADR 0015）。学籍番号はここで捨てる
+    // 入学年度・学科・アカウント名をブラウザへ一度だけ渡す（ADR 0015・0016）。サーバーには残さない
     const studentNumber = extractStudentNumber(claims);
     const parts = studentNumber ? parseStudentNumber(studentNumber) : null;
-    if (parts) {
+    if (studentNumber && parts) {
       setCookie(
         c,
         HANDOFF_COOKIE,
         await signValue(
           config.sessionKey,
           "handoff",
-          { entryYear: parts.entryYear, department: parts.department },
+          {
+            entryYear: parts.entryYear,
+            department: parts.department,
+            accountName: accountNameOf(studentNumber),
+          },
           now + HANDOFF_TTL_SECONDS,
         ),
         cookieOptions(HANDOFF_TTL_SECONDS),
@@ -253,8 +257,14 @@ export function authRoutes(deps: AuthDeps) {
     if (raw === undefined) return c.body(null, 204);
     clearCookie(c, HANDOFF_COOKIE);
     const data = await verifyValue(config.sessionKey, "handoff", raw, nowSeconds());
-    if (!data || typeof data.entryYear !== "number") return c.body(null, 204);
-    return c.json({ entryYear: data.entryYear, department: data.department ?? null });
+    if (!data || typeof data.entryYear !== "number" || typeof data.accountName !== "string") {
+      return c.body(null, 204);
+    }
+    return c.json({
+      entryYear: data.entryYear,
+      department: data.department ?? null,
+      accountName: data.accountName,
+    });
   });
 
   routes.post("/auth/logout", async (c) => {
