@@ -25,16 +25,11 @@ export function AuthMenu() {
   if (state.authenticated) {
     return (
       <div className="ml-auto flex items-center gap-2">
-        <div className="text-right leading-tight">
-          <p className="flex items-center justify-end gap-1 text-xs font-medium">
-            <UserRound className="size-3.5" aria-hidden />
-            ログイン中
-          </p>
-          <p className="text-[10px] text-muted-foreground sm:text-[11px]">
-            <span className="sm:hidden">時間割はこの端末だけに保存</span>
-            <span className="hidden sm:inline">時間割はまだこの端末にだけ保存されます</span>
-          </p>
-        </div>
+        <p className="flex items-center gap-1 text-xs font-medium">
+          <UserRound className="size-3.5" aria-hidden />
+          {state.accountName ?? "ログイン中"}
+          {state.accountName && <span className="sr-only">でログイン中</span>}
+        </p>
         <Button
           variant="ghost"
           size="sm"
@@ -44,7 +39,7 @@ export function AuthMenu() {
             setError(!(await signOut()));
             setSigningOut(false);
           }}
-          title="ログアウト（時間割はこの端末に残ります）"
+          title="ログアウト"
         >
           <LogOut aria-hidden />
           <span className="hidden sm:inline">ログアウト</span>
@@ -76,9 +71,8 @@ export function AuthMenu() {
           <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
             <li>ログインしなくても、授業一覧と時間割はこれまでどおり使えます。</li>
             <li>
-              学籍番号から入学年度と学科を求めて、この端末にだけ保存します。学籍番号・氏名・メールアドレスはサーバーに保存しません。
+              アカウント名（g＋学籍番号）と、学籍番号から求めた入学年度・学科を、この端末にだけ保存します。学籍番号・氏名・メールアドレスはサーバーに保存しません。
             </li>
-            <li>時間割はまだこの端末にだけ保存されます（ほかの端末との同期は今後対応します）。</li>
             <li>Microsoft の画面で、アプリの発行元が「未確認」と表示されることがあります。</li>
           </ul>
           <DialogFooter>
