@@ -122,11 +122,36 @@ export function entryYearPreference(entryYear: number): EntryYearPreference {
   return { schemaVersion: 1, entryYear };
 }
 
-// ログイン直後に API（POST /api/auth/handoff）から受け取る値（ADR 0015）
+// ログイン中のアカウント名（`g` + 学籍番号。ADR 0016）。ヘッダーの表示にだけ使う。
+// サーバーに送らない。ログアウト・セッション切れで消す。
+
+export const ACCOUNT_NAME_PREFERENCE_KEY = "risyu:preferences:account-name";
+
+const accountNameSchema = z.string().regex(/^g\d{7}$/);
+
+export const accountNamePreferenceSchema = z.object({
+  schemaVersion: z.literal(1),
+  accountName: accountNameSchema,
+});
+
+export type AccountNamePreference = z.infer<typeof accountNamePreferenceSchema>;
+
+/** 保存されている値を読む。読めない・形式が違えば null */
+export function parseAccountNamePreference(value: unknown): string | null {
+  const result = accountNamePreferenceSchema.safeParse(value);
+  return result.success ? result.data.accountName : null;
+}
+
+export function accountNamePreference(accountName: string): AccountNamePreference {
+  return { schemaVersion: 1, accountName };
+}
+
+// ログイン直後に API（POST /api/auth/handoff）から受け取る値（ADR 0015・0016）
 
 export const authHandoffSchema = z.object({
   entryYear: z.number().int().min(2000).max(2099),
   department: departmentSchema.nullable(),
+  accountName: accountNameSchema,
 });
 
 export type AuthHandoff = z.infer<typeof authHandoffSchema>;

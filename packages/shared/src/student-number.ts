@@ -18,6 +18,11 @@ export function extractStudentNumber(claims: {
   return null;
 }
 
+/** アカウント名（`g` + 学籍番号）。画面の表示にだけ使う（ADR 0016） */
+export function accountNameOf(studentNumber: string): string {
+  return `g${studentNumber}`;
+}
+
 /** 学籍番号の学科コード → 学科（ADR 0013。入学年度によらず同じ表） */
 export const departmentCodes = {
   "36": "env-creation",

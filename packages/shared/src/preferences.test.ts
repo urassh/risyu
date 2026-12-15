@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  accountNamePreference,
   departmentPreference,
   emptyTimetableView,
   entryYearPreference,
+  parseAccountNamePreference,
   parseDepartmentPreference,
   parseEntryYearPreference,
   parseSearchQuartersPreference,
@@ -96,5 +98,21 @@ describe("entry year preference", () => {
     expect(parseEntryYearPreference({ schemaVersion: 2, entryYear: 2023 })).toBeNull();
     expect(parseEntryYearPreference({ schemaVersion: 1, entryYear: "2023" })).toBeNull();
     expect(parseEntryYearPreference({ schemaVersion: 1, entryYear: 23 })).toBeNull();
+  });
+});
+
+describe("account name preference", () => {
+  it("round-trips", () => {
+    expect(parseAccountNamePreference(accountNamePreference("g2342001"))).toBe("g2342001");
+  });
+
+  it("returns null for invalid values", () => {
+    expect(parseAccountNamePreference(null)).toBeNull();
+    expect(parseAccountNamePreference({ schemaVersion: 1, accountName: "2342001" })).toBeNull();
+    expect(parseAccountNamePreference({ schemaVersion: 1, accountName: "g234200" })).toBeNull();
+    expect(
+      parseAccountNamePreference({ schemaVersion: 1, accountName: "g2342001@tcu.ac.jp" }),
+    ).toBeNull();
+    expect(parseAccountNamePreference({ schemaVersion: 2, accountName: "g2342001" })).toBeNull();
   });
 });
