@@ -1,0 +1,13 @@
+# ローカル開発（pnpm dev:functions → http://localhost:8788）用。`.dev.vars` にコピーして値を入れる。
+# `.dev.vars` は Git に入れない（.gitignore 済み）。値を PR・ログに貼らない。
+# ここの値は wrangler.jsonc の vars より優先される。
+
+AUTH_ENABLED=true
+# リダイレクト URI は APP_ORIGIN + /api/auth/callback。Entra の staging 用アプリに登録しておく
+APP_ORIGIN=http://localhost:8788
+# staging 用アプリのクライアント ID
+ENTRA_CLIENT_ID=
+ENTRA_CLIENT_SECRET=
+# 32 文字以上のランダム値（例: openssl rand -base64 48）。ローカル用は本番と別の値にする
+SESSION_SIGNING_KEY=
+USER_ID_HMAC_KEY=
