@@ -8,7 +8,6 @@ import {
 } from "@risyu/shared";
 import { useEffect, useMemo } from "react";
 import { markSignedOut, useAuth } from "@/features/auth/hooks";
-import { loadEntryYear } from "@/features/preferences/entry-year";
 import { useProfile } from "@/features/preferences/profile";
 import { useRequirements } from "./hooks";
 
@@ -18,8 +17,8 @@ export type TimetableCreditsState =
   /** ログインの状態を確かめている・ログインが使えない */
   | { status: "hidden" }
   | { status: "guest" }
-  /** 学科が分からない。entryYear はログインで決まった入学年度（無ければ null） */
-  | { status: "no-profile"; entryYear: number | null }
+  /** 学科が分からない（ログイン時に学籍番号から学科が決まらなかった） */
+  | { status: "no-profile" }
   | { status: "loading" }
   | { status: "error"; message: string; reload: () => void }
   /** その学科・入学年度の卒業要件データがまだ無い */
@@ -66,7 +65,7 @@ export function useTimetableCredits(
 
   if (auth.status === "loading" || !auth.enabled) return { status: "hidden" };
   if (!auth.authenticated || requirements.status === "unauthorized") return { status: "guest" };
-  if (!profile) return { status: "no-profile", entryYear: loadEntryYear() };
+  if (!profile) return { status: "no-profile" };
   if (requirements.status === "error") {
     return { status: "error", message: requirements.message, reload: requirements.reload };
   }

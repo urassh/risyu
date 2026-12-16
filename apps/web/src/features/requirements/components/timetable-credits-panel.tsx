@@ -1,21 +1,9 @@
-import {
-  type CatalogCourse,
-  campusOfDepartment,
-  type Department,
-  departmentSchema,
-  departments,
-} from "@risyu/shared";
-import { useState } from "react";
+import { type CatalogCourse, departments } from "@risyu/shared";
 import { Button } from "@/components/ui/button";
 import { LoginButton } from "@/features/auth/components/auth-menu";
-import { saveProfile } from "@/features/preferences/profile";
 import { markSymbols, type TimetableCreditsState } from "../credits";
 
 // 時間割の「単位数」の欄（ADR 0018、タスク 07）。学科・入学年度・集計の結果はサーバーに送らない
-
-const yokohamaDepartments = departmentSchema.options.filter(
-  (d) => campusOfDepartment(d) === "yokohama",
-);
 
 export function TimetableCreditsPanel({
   state,
@@ -57,7 +45,11 @@ function PanelBody({
         </div>
       );
     case "no-profile":
-      return <ProfileForm entryYear={state.entryYear} />;
+      return (
+        <p className="text-muted-foreground">
+          学籍番号から学科が分からないため、単位数を表示できません
+        </p>
+      );
     case "loading":
       return <p className="text-muted-foreground">卒業要件を読み込んでいます…</p>;
     case "error":
@@ -225,64 +217,5 @@ function CourseButton({
     >
       {course.name}
     </button>
-  );
-}
-
-/** 学科が分からないとき（ログイン時の学科が null）に学科を選ぶ。入学年度はログインで決まった値を使う */
-function ProfileForm({ entryYear }: { entryYear: number | null }) {
-  const [department, setDepartment] = useState<Department | "">("");
-  const thisYear = new Date().getFullYear();
-  const [year, setYear] = useState<number | "">(entryYear ?? "");
-  const years = Array.from({ length: 8 }, (_, i) => thisYear - i);
-
-  return (
-    <form
-      className="space-y-2"
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (department && year) saveProfile(department, year);
-      }}
-    >
-      <p className="text-muted-foreground">
-        学科を選ぶと、時間割の単位数を科目区分ごとに表示します（この端末にだけ保存します）
-      </p>
-      <div className="flex flex-wrap items-center gap-2">
-        <label className="flex items-center gap-1">
-          <span className="sr-only">学科</span>
-          <select
-            value={department}
-            onChange={(e) => setDepartment(e.target.value as Department | "")}
-            className="h-8 rounded-md border bg-background px-2"
-          >
-            <option value="">学科を選ぶ</option>
-            {yokohamaDepartments.map((d) => (
-              <option key={d} value={d}>
-                {departments[d].name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {entryYear === null && (
-          <label className="flex items-center gap-1">
-            <span className="sr-only">入学年度</span>
-            <select
-              value={year}
-              onChange={(e) => setYear(e.target.value ? Number(e.target.value) : "")}
-              className="h-8 rounded-md border bg-background px-2"
-            >
-              <option value="">入学年度を選ぶ</option>
-              {years.map((y) => (
-                <option key={y} value={y}>
-                  {y}年度入学
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        <Button type="submit" size="sm" disabled={!department || !year}>
-          表示する
-        </Button>
-      </div>
-    </form>
   );
 }

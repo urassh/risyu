@@ -51,7 +51,7 @@ async function start() {
   saveAccountName(handoff.accountName);
   if (handoff.department) {
     adoptDepartmentPreference(handoff.department);
-    // 学科が null のときは作らない（単位数の欄で選ぶ）
+    // 学科が null のときは作らない（単位数の欄は「学科が分からない」と出す）
     adoptProfile(handoff.department, handoff.entryYear);
   }
   if (state.status === "ready") setState({ ...state, accountName: handoff.accountName });
