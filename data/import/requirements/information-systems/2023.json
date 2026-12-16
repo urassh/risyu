@@ -1,0 +1,1935 @@
+{
+  "schemaVersion": 1,
+  "department": "information-systems",
+  "entryYear": 2023,
+  "source": {
+    "title": "2023年度 学修要覧 メディア情報学部",
+    "url": "https://www.asc.tcu.ac.jp/wp-content/uploads/2023/04/cec75b4a7fe4fabe90ac9e9a1a00086d.pdf",
+    "sha256": "8e6ea9148af8a066385832ee510d8bc455ccef479bfb0435358d0d27bf67435c"
+  },
+  "totalCredits": 124,
+  "freeElectiveCredits": 12,
+  "categories": [
+    {
+      "id": "foreign-language",
+      "name": "外国語科目",
+      "parent": "基礎科目",
+      "minCredits": 8,
+      "requiredCredits": 4
+    },
+    {
+      "id": "physical-education",
+      "name": "体育科目",
+      "parent": "基礎科目",
+      "minCredits": 1
+    },
+    {
+      "id": "liberal-arts",
+      "name": "教養科目",
+      "parent": "基礎科目",
+      "minCredits": 10
+    },
+    {
+      "id": "specialized-basic",
+      "name": "専門基礎科目",
+      "minCredits": 33,
+      "requiredCredits": 13
+    },
+    {
+      "id": "specialized",
+      "name": "専門科目",
+      "minCredits": 60,
+      "requiredCredits": 27,
+      "subcategories": [
+        {
+          "id": "department-foundation",
+          "name": "学科基盤科目"
+        },
+        {
+          "id": "department-specialized",
+          "name": "学科専門科目"
+        }
+      ]
+    }
+  ],
+  "electiveGroups": [
+    {
+      "id": "physical-education",
+      "name": "体育科目 選択必修",
+      "category": "physical-education",
+      "minCredits": 1
+    },
+    {
+      "id": "is-programming",
+      "name": "プログラミング演習 選択必修",
+      "category": "specialized",
+      "minCredits": 2
+    }
+  ],
+  "courses": [
+    {
+      "name": "Communication Skills(1)",
+      "numbering": "FL-111",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "required"
+    },
+    {
+      "name": "Communication Skills(2)",
+      "numbering": "FL-113",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "required"
+    },
+    {
+      "name": "Reading and Writing(1a)",
+      "numbering": "FL-115",
+      "credits": 0.5,
+      "category": "foreign-language",
+      "type": "required"
+    },
+    {
+      "name": "Reading and Writing(1b)",
+      "numbering": "FL-116",
+      "credits": 0.5,
+      "category": "foreign-language",
+      "type": "required"
+    },
+    {
+      "name": "Reading and Writing(2a)",
+      "numbering": "FL-117",
+      "credits": 0.5,
+      "category": "foreign-language",
+      "type": "required"
+    },
+    {
+      "name": "Reading and Writing(2b)",
+      "numbering": "FL-118",
+      "credits": 0.5,
+      "category": "foreign-language",
+      "type": "required"
+    },
+    {
+      "name": "Basic English Training(a)",
+      "numbering": "FL-211",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Basic English Training(b)",
+      "numbering": "FL-212",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Grammar(1a)",
+      "numbering": "FL-213",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Grammar(1b)",
+      "numbering": "FL-214",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Grammar(2a)",
+      "numbering": "FL-215",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Grammar(2b)",
+      "numbering": "FL-216",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Test Taking Skills(1a)",
+      "numbering": "FL-217",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Test Taking Skills(1b)",
+      "numbering": "FL-218",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Test Taking Skills(2a)",
+      "numbering": "FL-219",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Test Taking Skills(2b)",
+      "numbering": "FL-22A",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Test Taking Skills(3a)",
+      "numbering": "FL-311",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Test Taking Skills(3b)",
+      "numbering": "FL-312",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Critical Reading(1a)",
+      "numbering": "FL-22B",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Critical Reading(1b)",
+      "numbering": "FL-22C",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Critical Reading(2a)",
+      "numbering": "FL-22D",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Critical Reading(2b)",
+      "numbering": "FL-22E",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Critical Reading(3a)",
+      "numbering": "FL-313",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Critical Reading(3b)",
+      "numbering": "FL-314",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Critical Listening(1a)",
+      "numbering": "FL-21F",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Critical Listening(1b)",
+      "numbering": "FL-21G",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Critical Listening(2a)",
+      "numbering": "FL-21H",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Critical Listening(2b)",
+      "numbering": "FL-21I",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Critical Listening(3a)",
+      "numbering": "FL-315",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Critical Listening(3b)",
+      "numbering": "FL-316",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Communication Strategies(1a)",
+      "numbering": "FL-21J",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Communication Strategies(1b)",
+      "numbering": "FL-21K",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Communication Strategies(2a)",
+      "numbering": "FL-21L",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Communication Strategies(2b)",
+      "numbering": "FL-21M",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Communication Strategies(3a)",
+      "numbering": "FL-317",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Communication Strategies(3b)",
+      "numbering": "FL-318",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Academic English(1a)",
+      "numbering": "FL-21N",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Academic English(1b)",
+      "numbering": "FL-21O",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Academic English(2a)",
+      "numbering": "FL-21P",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Academic English(2b)",
+      "numbering": "FL-21Q",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Academic English(3a)",
+      "numbering": "FL-319",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Academic English(3b)",
+      "numbering": "FL-31A",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Literature in English(1a)",
+      "numbering": "FL-221",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Literature in English(1b)",
+      "numbering": "FL-222",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Literature in English(2a)",
+      "numbering": "FL-223",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Literature in English(2b)",
+      "numbering": "FL-224",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Global Culture(1a)",
+      "numbering": "FL-225",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Global Culture(1b)",
+      "numbering": "FL-226",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Global Culture(2a)",
+      "numbering": "FL-227",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Global Culture(2b)",
+      "numbering": "FL-228",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Language Sciences(1a)",
+      "numbering": "FL-229",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Language Sciences(1b)",
+      "numbering": "FL-22F",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Language Sciences(2a)",
+      "numbering": "FL-22G",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Language Sciences(2b)",
+      "numbering": "FL-22H",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Global Society(1a)",
+      "numbering": "FL-22J",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Global Society(1b)",
+      "numbering": "FL-22K",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Global Society(2a)",
+      "numbering": "FL-22L",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Global Society(2b)",
+      "numbering": "FL-22M",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "海外・特別選抜セミナー",
+      "numbering": "FL-931",
+      "credits": 2,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "外国語特別講義(a)",
+      "numbering": "FL-936",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "外国語特別講義(b)",
+      "numbering": "FL-937",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "ドイツ語(1a)",
+      "numbering": "FL-241",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "ドイツ語(1b)",
+      "numbering": "FL-242",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "ドイツ語(2a)",
+      "numbering": "FL-243",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "ドイツ語(2b)",
+      "numbering": "FL-244",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "フランス語(1a)",
+      "numbering": "FL-245",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "フランス語(1b)",
+      "numbering": "FL-246",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "フランス語(2a)",
+      "numbering": "FL-247",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "フランス語(2b)",
+      "numbering": "FL-248",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "スペイン語(1a)",
+      "numbering": "FL-249",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "スペイン語(1b)",
+      "numbering": "FL-24A",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "スペイン語(2a)",
+      "numbering": "FL-24B",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "スペイン語(2b)",
+      "numbering": "FL-24C",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "イタリア語(1a)",
+      "numbering": "FL-24D",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "イタリア語(1b)",
+      "numbering": "FL-24E",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "イタリア語(2a)",
+      "numbering": "FL-24F",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "イタリア語(2b)",
+      "numbering": "FL-24G",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "中国語(1a)",
+      "numbering": "FL-24H",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "中国語(1b)",
+      "numbering": "FL-24I",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "中国語(2a)",
+      "numbering": "FL-24J",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "中国語(2b)",
+      "numbering": "FL-24K",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "アラビア語(1a)",
+      "numbering": "FL-24L",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "アラビア語(1b)",
+      "numbering": "FL-24M",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "アラビア語(2a)",
+      "numbering": "FL-24N",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "アラビア語(2b)",
+      "numbering": "FL-24O",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "韓国語(1a)",
+      "numbering": "FL-24P",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "韓国語(1b)",
+      "numbering": "FL-24Q",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "韓国語(2a)",
+      "numbering": "FL-24R",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "韓国語(2b)",
+      "numbering": "FL-24S",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "日本語基礎(1)",
+      "numbering": "FL-941",
+      "credits": 2,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "日本語基礎(2)",
+      "numbering": "FL-942",
+      "credits": 2,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "日本語表現(a)",
+      "numbering": "FL-24T",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "日本語表現(b)",
+      "numbering": "FL-24U",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "基礎体育(1a)",
+      "numbering": "PE-111",
+      "credits": 0.5,
+      "category": "physical-education",
+      "type": "elective-required",
+      "group": "physical-education"
+    },
+    {
+      "name": "基礎体育(1b)",
+      "numbering": "PE-112",
+      "credits": 0.5,
+      "category": "physical-education",
+      "type": "elective-required",
+      "group": "physical-education"
+    },
+    {
+      "name": "基礎体育(2a)",
+      "numbering": "PE-113",
+      "credits": 0.5,
+      "category": "physical-education",
+      "type": "elective-required",
+      "group": "physical-education"
+    },
+    {
+      "name": "基礎体育(2b)",
+      "numbering": "PE-114",
+      "credits": 0.5,
+      "category": "physical-education",
+      "type": "elective-required",
+      "group": "physical-education"
+    },
+    {
+      "name": "応用体育(1)",
+      "numbering": "PE-211",
+      "credits": 1,
+      "category": "physical-education",
+      "type": "elective"
+    },
+    {
+      "name": "応用体育(2)",
+      "numbering": "PE-212",
+      "credits": 1,
+      "category": "physical-education",
+      "type": "elective"
+    },
+    {
+      "name": "哲学(1)",
+      "numbering": "LA-111",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "哲学(2)",
+      "numbering": "LA-112",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "倫理学(1)",
+      "numbering": "LA-113",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "倫理学(2)",
+      "numbering": "LA-114",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "倫理学(a)",
+      "numbering": "LA-115",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "倫理学(b)",
+      "numbering": "LA-116",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "文化人類学",
+      "numbering": "LA-117",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "視覚芸術史(1)",
+      "numbering": "LA-118",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "視覚芸術史(2)",
+      "numbering": "LA-119",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "デザイン概論(1)",
+      "numbering": "LA-211",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "デザイン概論(2)",
+      "numbering": "LA-212",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本文学",
+      "numbering": "LA-213",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本史(1)",
+      "numbering": "LA-11A",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本史(2)",
+      "numbering": "LA-11B",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "西洋史(1)",
+      "numbering": "LA-11C",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "西洋史(2)",
+      "numbering": "LA-11D",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "民俗学(a)",
+      "numbering": "LA-11E",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "民俗学(b)",
+      "numbering": "LA-11F",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "宗教学",
+      "numbering": "LA-11G",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "社会学(1a)",
+      "numbering": "LA-121",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "社会学(1b)",
+      "numbering": "LA-122",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "社会学(2a)",
+      "numbering": "LA-123",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "社会学(2b)",
+      "numbering": "LA-124",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "社会学入門(a)",
+      "numbering": "LA-125",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "社会学入門(b)",
+      "numbering": "LA-126",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "経済学(1a)",
+      "numbering": "LA-127",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "経済学(1b)",
+      "numbering": "LA-128",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "経済学(2a)",
+      "numbering": "LA-129",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "経済学(2b)",
+      "numbering": "LA-12A",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本経済論(a)",
+      "numbering": "LA-321",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本経済論(b)",
+      "numbering": "LA-322",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "西洋経済史",
+      "numbering": "LA-12M",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "政治学(1a)",
+      "numbering": "LA-12B",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "政治学(1b)",
+      "numbering": "LA-12C",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "政治学(2a)",
+      "numbering": "LA-12D",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "政治学(2b)",
+      "numbering": "LA-12E",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本の政治(a)",
+      "numbering": "LA-221",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本の政治(b)",
+      "numbering": "LA-222",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "国際関係論(1a)",
+      "numbering": "LA-12F",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "国際関係論(1b)",
+      "numbering": "LA-12G",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "国際関係論(2a)",
+      "numbering": "LA-12H",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "国際関係論(2b)",
+      "numbering": "LA-12I",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本国憲法",
+      "numbering": "LA-12J",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "法学",
+      "numbering": "LA-12K",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "民法",
+      "numbering": "LA-12L",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "人文地理学(a)",
+      "numbering": "LA-12N",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "人文地理学(b)",
+      "numbering": "LA-12O",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "現代中国論",
+      "numbering": "LA-12P",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "教育学(1a)",
+      "numbering": "LA-131",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "教育学(1b)",
+      "numbering": "LA-132",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "教育学(2a)",
+      "numbering": "LA-133",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "教育学(2b)",
+      "numbering": "LA-134",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "心理学(1a)",
+      "numbering": "LA-136",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "心理学(1b)",
+      "numbering": "LA-137",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "心理学(2a)",
+      "numbering": "LA-138",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "心理学(2b)",
+      "numbering": "LA-139",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "心理学入門",
+      "numbering": "LA-13C",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "社会とジェンダー(a)",
+      "numbering": "LA-13D",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "社会とジェンダー(b)",
+      "numbering": "LA-13E",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "国際化と異文化理解(a)",
+      "numbering": "LA-331",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "国際化と異文化理解(b)",
+      "numbering": "LA-332",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本文化の伝承(a)",
+      "numbering": "LA-13F",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本文化の伝承(b)",
+      "numbering": "LA-13G",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本文化論",
+      "numbering": "LA-13H",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "スポーツ・健康論",
+      "numbering": "LA-135",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "データサイエンスリテラシー(1)",
+      "numbering": "LA-145",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective",
+      "tags": ["DS"]
+    },
+    {
+      "name": "データサイエンスリテラシー(2)",
+      "numbering": "LA-241",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective",
+      "tags": ["DS"]
+    },
+    {
+      "name": "論理学(1a)",
+      "numbering": "LA-141",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "論理学(1b)",
+      "numbering": "LA-142",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "論理学(2a)",
+      "numbering": "LA-143",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "論理学(2b)",
+      "numbering": "LA-144",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "環境問題と社会",
+      "numbering": "LA-14C",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "現代の物理(a)",
+      "numbering": "LA-146",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "現代の物理(b)",
+      "numbering": "LA-147",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "現代の化学",
+      "numbering": "LA-148",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "現代の地学",
+      "numbering": "LA-149",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "情報編集入門",
+      "numbering": "LA-14B",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "生活とメディア",
+      "numbering": "LA-243",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "ボランティア(1)",
+      "numbering": "LA-951",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "ボランティア(2)",
+      "numbering": "LA-952",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "教養ゼミナール(1)",
+      "numbering": "LA-953",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "教養ゼミナール(2)",
+      "numbering": "LA-954",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "教養特別講義(1)",
+      "numbering": "LA-955",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "教養特別講義(2)",
+      "numbering": "LA-956",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "キャリアデザイン基礎",
+      "numbering": "LA-13H",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "海外フィールド演習",
+      "numbering": "LA-933",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "特別講義(1)",
+      "numbering": "LA-936",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "特別講義(2)",
+      "numbering": "LA-937",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "インターンシップ(1)",
+      "numbering": "LA-931",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "インターンシップ(2)",
+      "numbering": "LA-932",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "情報リテラシー演習",
+      "numbering": "IF-131",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "ＩＣＴアセスメント概論",
+      "numbering": "IF-133",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "required"
+    },
+    {
+      "name": "情報と社会",
+      "numbering": "IF-135",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "教養数学(a)",
+      "numbering": "IF-171",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required"
+    },
+    {
+      "name": "教養数学(b)",
+      "numbering": "IF-174",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required"
+    },
+    {
+      "name": "統計学基礎",
+      "numbering": "IF-136",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective",
+      "tags": ["MS"]
+    },
+    {
+      "name": "情報環境論",
+      "numbering": "IF-137",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "線形代数学(1a)",
+      "numbering": "IF-172",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required",
+      "tags": ["MS"]
+    },
+    {
+      "name": "線形代数学(1b)",
+      "numbering": "IF-175",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required",
+      "tags": ["MS"]
+    },
+    {
+      "name": "微分積分学(1a)",
+      "numbering": "IF-173",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required",
+      "tags": ["MS"]
+    },
+    {
+      "name": "微分積分学(1b)",
+      "numbering": "IF-176",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required",
+      "tags": ["MS"]
+    },
+    {
+      "name": "情報と法",
+      "numbering": "IF-231",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "情報と職業",
+      "numbering": "IF-232",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "メディアと表現",
+      "numbering": "IF-233",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "線形代数学(2a)",
+      "numbering": "IF-271",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required",
+      "tags": ["MS"]
+    },
+    {
+      "name": "線形代数学(2b)",
+      "numbering": "IF-274",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required",
+      "tags": ["MS"]
+    },
+    {
+      "name": "微分積分学(2a)",
+      "numbering": "IF-272",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "elective",
+      "tags": ["MS"]
+    },
+    {
+      "name": "微分積分学(2b)",
+      "numbering": "IF-275",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "elective",
+      "tags": ["MS"]
+    },
+    {
+      "name": "確率統計(a)",
+      "numbering": "IF-273",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "elective",
+      "tags": ["MS"]
+    },
+    {
+      "name": "確率統計(b)",
+      "numbering": "IF-276",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "elective",
+      "tags": ["MS"]
+    },
+    {
+      "name": "情報セキュリティ",
+      "numbering": "IF-236",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "データベース",
+      "numbering": "IF-234",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "サイエンス・スタディーズ",
+      "numbering": "IF-235",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "キャリアデザイン",
+      "numbering": "IF-134",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "情報の倫理",
+      "numbering": "IF-331",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "アカウンティングシステム",
+      "numbering": "IF-333",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "SD PBL(1)",
+      "numbering": "IF-101",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required"
+    },
+    {
+      "name": "SD PBL(2)",
+      "numbering": "IF-201",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required"
+    },
+    {
+      "name": "SD PBL(3)",
+      "numbering": "IF-304",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required"
+    },
+    {
+      "name": "プログラミング基礎演習Ａ",
+      "numbering": "IF-121",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "required"
+    },
+    {
+      "name": "アルゴリズムとプログラミング",
+      "numbering": "IF-122",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "required"
+    },
+    {
+      "name": "プログラミング基礎演習Ｂ",
+      "numbering": "IF-123",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "required"
+    },
+    {
+      "name": "ソフトウエア開発技法",
+      "numbering": "IF-124",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "required"
+    },
+    {
+      "name": "プログラミング演習Ａ",
+      "numbering": "IF-221",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "elective-required",
+      "group": "is-programming"
+    },
+    {
+      "name": "プログラミング演習Ｂ",
+      "numbering": "IF-222",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "elective-required",
+      "group": "is-programming"
+    },
+    {
+      "name": "システム開発演習Ａ",
+      "numbering": "IF-223",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "elective"
+    },
+    {
+      "name": "システム開発演習Ｂ",
+      "numbering": "IF-224",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "elective"
+    },
+    {
+      "name": "オブジェクト指向方法論",
+      "numbering": "IF-225",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "elective"
+    },
+    {
+      "name": "情報数学",
+      "numbering": "IF-141",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "required"
+    },
+    {
+      "name": "コンピュータシステム",
+      "numbering": "IF-142",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "required"
+    },
+    {
+      "name": "コンピュータネットワーク",
+      "numbering": "IF-143",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "elective"
+    },
+    {
+      "name": "オペレーティングシステム",
+      "numbering": "IF-144",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "elective"
+    },
+    {
+      "name": "コンピュータグラフィックス",
+      "numbering": "IF-145",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "elective"
+    },
+    {
+      "name": "情報理論",
+      "numbering": "IF-241",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "elective"
+    },
+    {
+      "name": "ディジタル信号処理",
+      "numbering": "IF-243",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "elective"
+    },
+    {
+      "name": "ヒューマンコンピュータインタラクション",
+      "numbering": "IF-244",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "elective"
+    },
+    {
+      "name": "人工知能とデータマイニング",
+      "numbering": "IF-245",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "required",
+      "tags": ["DS"]
+    },
+    {
+      "name": "ＬＡＮ環境演習",
+      "numbering": "IF-251",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "required"
+    },
+    {
+      "name": "データ分析法",
+      "numbering": "IF-332",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-foundation",
+      "type": "elective"
+    },
+    {
+      "name": "サーバシステム構築",
+      "numbering": "IF-351",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-specialized",
+      "type": "required"
+    },
+    {
+      "name": "サーバ運用技術",
+      "numbering": "IF-352",
+      "credits": 1,
+      "category": "specialized",
+      "subcategory": "department-specialized",
+      "type": "required"
+    },
+    {
+      "name": "マルチメディア情報処理",
+      "numbering": "IF-341",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-specialized",
+      "type": "elective"
+    },
+    {
+      "name": "マルチメディア記述法",
+      "numbering": "IF-342",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-specialized",
+      "type": "elective"
+    },
+    {
+      "name": "ビジュアライゼーション",
+      "numbering": "IF-321",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-specialized",
+      "type": "elective"
+    },
+    {
+      "name": "コンピュータシミュレーション",
+      "numbering": "IF-322",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-specialized",
+      "type": "elective"
+    },
+    {
+      "name": "Ｗｅｂプログラミング",
+      "numbering": "IF-323",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-specialized",
+      "type": "elective"
+    },
+    {
+      "name": "電子商取引論",
+      "numbering": "IF-262",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-specialized",
+      "type": "elective"
+    },
+    {
+      "name": "企業統治と情報管理",
+      "numbering": "IF-361",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-specialized",
+      "type": "elective"
+    },
+    {
+      "name": "組織とマネジメント",
+      "numbering": "IF-362",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-specialized",
+      "type": "elective"
+    },
+    {
+      "name": "システムソリューション",
+      "numbering": "IF-324",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-specialized",
+      "type": "elective"
+    },
+    {
+      "name": "ネットワークセキュリティ",
+      "numbering": "IF-364",
+      "credits": 2,
+      "category": "specialized",
+      "subcategory": "department-specialized",
+      "type": "elective"
+    },
+    {
+      "name": "事例研究",
+      "numbering": "IF-313",
+      "credits": 2,
+      "category": "specialized",
+      "type": "required"
+    },
+    {
+      "name": "卒業研究(1)",
+      "numbering": "IF-412",
+      "credits": 3,
+      "category": "specialized",
+      "type": "required"
+    },
+    {
+      "name": "卒業研究(2)",
+      "numbering": "IF-413",
+      "credits": 3,
+      "category": "specialized",
+      "type": "required"
+    }
+  ],
+  "tagRules": [
+    {
+      "name": "数理・データサイエンスプログラム",
+      "tags": ["MS", "DS"],
+      "minCredits": 4,
+      "including": [
+        {
+          "tags": ["DS"],
+          "minCredits": 1
+        }
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "names": ["特別講義"],
+      "maxCredits": 4
+    },
+    {
+      "names": ["教養ゼミナール"],
+      "maxCredits": 4
+    },
+    {
+      "names": ["教養特別講義"],
+      "maxCredits": 4
+    }
+  ],
+  "milestones": [
+    {
+      "name": "3年次に進級",
+      "minCredits": 66,
+      "minMonthsEnrolled": 24,
+      "requiredCourses": []
+    },
+    {
+      "name": "卒業研究に着手",
+      "minCredits": 100,
+      "minMonthsEnrolled": 36,
+      "requiredCourses": ["事例研究"]
+    }
+  ]
+}
