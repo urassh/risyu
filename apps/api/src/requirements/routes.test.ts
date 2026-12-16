@@ -2,7 +2,7 @@ import { type RequirementsBundle, requirementsBundleSchema } from "@risyu/shared
 import { describe, expect, it, vi } from "vitest";
 import { issueSessionToken } from "../auth/session";
 import { createApp } from "../index";
-import { requirementsBundle } from "./data";
+import { requirementFiles, requirementsBundle } from "./data";
 
 const env = {
   AUTH_ENABLED: "true",
@@ -51,9 +51,12 @@ describe("GET /api/requirements", () => {
     expect(res.headers.get("Cache-Control")).toBe("private, no-cache");
     expect(res.headers.get("ETag")).toMatch(/^"[0-9a-f]{64}"$/);
     const body = requirementsBundleSchema.parse(await res.json());
-    expect(body.requirements.map((r) => `${r.department}/${r.entryYear}`)).toEqual([
-      "social-media/2026",
-    ]);
+    expect(body.requirements.map((r) => `${r.department}/${r.entryYear}.json`)).toEqual(
+      Object.keys(requirementFiles),
+    );
+    expect(body.requirements.map((r) => `${r.department}/${r.entryYear}`)).toContain(
+      "information-systems/2023",
+    );
   });
 
   it("returns 304 when If-None-Match matches and builds the body only once", async () => {

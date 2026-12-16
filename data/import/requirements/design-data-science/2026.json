@@ -1,0 +1,1013 @@
+{
+  "schemaVersion": 1,
+  "department": "design-data-science",
+  "entryYear": 2026,
+  "source": {
+    "title": "2026年度 学修要覧 デザイン・データ科学部",
+    "url": "https://www.asc.tcu.ac.jp/wp-content/uploads/2026/04/3db8dbc9a70710d1a1cf633fefc085e8.pdf",
+    "sha256": "7a6da9cdcf984327ceb05447a0945dacab61c8c6245078cbc90b42289b69cacb"
+  },
+  "totalCredits": 124,
+  "freeElectiveCredits": 8,
+  "categories": [
+    {
+      "id": "liberal-arts",
+      "name": "教養科目",
+      "minCredits": 12
+    },
+    {
+      "id": "foreign-language",
+      "name": "外国語科目",
+      "minCredits": 14,
+      "requiredCredits": 6
+    },
+    {
+      "id": "specialized-basic",
+      "name": "専門基礎科目",
+      "minCredits": 50,
+      "requiredCredits": 11
+    },
+    {
+      "id": "specialized-applied",
+      "name": "専門応用科目",
+      "minCredits": 40,
+      "requiredCredits": 4
+    }
+  ],
+  "electiveGroups": [
+    {
+      "id": "dds-global",
+      "name": "グローバル教養系 選択必修",
+      "category": "liberal-arts",
+      "minCredits": 6
+    },
+    {
+      "id": "dds-english",
+      "name": "外国語科目 選択必修",
+      "category": "foreign-language",
+      "minCredits": 4
+    },
+    {
+      "id": "dds-basic",
+      "name": "専門基礎科目 選択必修",
+      "category": "specialized-basic",
+      "minCredits": 20
+    },
+    {
+      "id": "dds-applied",
+      "name": "専門応用科目 選択必修",
+      "category": "specialized-applied",
+      "minCredits": 2
+    }
+  ],
+  "courses": [
+    {
+      "name": "倫理学(1)",
+      "numbering": "LA-113",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "倫理学(2)",
+      "numbering": "LA-114",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "倫理学(a)",
+      "numbering": "LA-115",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "倫理学(b)",
+      "numbering": "LA-116",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "視覚芸術史(1)",
+      "numbering": "LA-118",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "視覚芸術史(2)",
+      "numbering": "LA-119",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "デザイン概論(1)",
+      "numbering": "LA-211",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "デザイン概論(2)",
+      "numbering": "LA-212",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本史(1)",
+      "numbering": "LA-11A",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本史(2)",
+      "numbering": "LA-11B",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "西洋史(1)",
+      "numbering": "LA-11C",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "西洋史(2)",
+      "numbering": "LA-11D",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "社会学入門(a)",
+      "numbering": "LA-125",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "社会学入門(b)",
+      "numbering": "LA-126",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本経済論(a)",
+      "numbering": "LA-321",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本経済論(b)",
+      "numbering": "LA-322",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "西洋経済史",
+      "numbering": "LA-12M",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本の政治(a)",
+      "numbering": "LA-221",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本の政治(b)",
+      "numbering": "LA-222",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本国憲法",
+      "numbering": "LA-12J",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "法学",
+      "numbering": "LA-12K",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "民法",
+      "numbering": "LA-12L",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "心理学入門",
+      "numbering": "LA-13C",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "社会とジェンダー(a)",
+      "numbering": "LA-13D",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "社会とジェンダー(b)",
+      "numbering": "LA-13E",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本文化の伝承(a)",
+      "numbering": "LA-13F",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "日本文化の伝承(b)",
+      "numbering": "LA-13G",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "スポーツ・健康論",
+      "numbering": "LA-135",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "データサイエンスリテラシー(1)",
+      "numbering": "LA-145",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective",
+      "tags": ["DS"]
+    },
+    {
+      "name": "データサイエンスリテラシー(2)",
+      "numbering": "LA-241",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective",
+      "tags": ["DS"]
+    },
+    {
+      "name": "環境問題と社会",
+      "numbering": "LA-14C",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "情報編集入門",
+      "numbering": "LA-14B",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "Japan Studies",
+      "numbering": "LA-351",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective-required",
+      "group": "dds-global"
+    },
+    {
+      "name": "Global Studies(1)",
+      "numbering": "LA-352",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective-required",
+      "group": "dds-global"
+    },
+    {
+      "name": "Global Studies(2)",
+      "numbering": "LA-353",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective-required",
+      "group": "dds-global"
+    },
+    {
+      "name": "Global Studies(3)",
+      "numbering": "LA-354",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective-required",
+      "group": "dds-global"
+    },
+    {
+      "name": "Global Studies(4)",
+      "numbering": "LA-355",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective-required",
+      "group": "dds-global"
+    },
+    {
+      "name": "Intercultural Understanding(1)",
+      "numbering": "LA-356",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective-required",
+      "group": "dds-global"
+    },
+    {
+      "name": "Intercultural Understanding(2)",
+      "numbering": "LA-357",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective-required",
+      "group": "dds-global"
+    },
+    {
+      "name": "教養特別講義",
+      "numbering": "LA-955",
+      "credits": 2,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "ボランティア(1)",
+      "numbering": "LA-951",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "ボランティア(2)",
+      "numbering": "LA-952",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "インターンシップ(1)",
+      "numbering": "LA-931",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "インターンシップ(2)",
+      "numbering": "LA-932",
+      "credits": 1,
+      "category": "liberal-arts",
+      "type": "elective"
+    },
+    {
+      "name": "English I-A",
+      "numbering": "FL-111",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "required"
+    },
+    {
+      "name": "English I-B",
+      "numbering": "FL-112",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "required"
+    },
+    {
+      "name": "English II-A",
+      "numbering": "FL-113",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "required"
+    },
+    {
+      "name": "English II-B",
+      "numbering": "FL-114",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "required"
+    },
+    {
+      "name": "English III-A",
+      "numbering": "FL-115",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "required"
+    },
+    {
+      "name": "English III-B",
+      "numbering": "FL-116",
+      "credits": 1,
+      "category": "foreign-language",
+      "type": "required"
+    },
+    {
+      "name": "Reading Comprehension",
+      "numbering": "FL-211",
+      "credits": 2,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Debate & Discussion",
+      "numbering": "FL-212",
+      "credits": 2,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Presentation Strategies",
+      "numbering": "FL-213",
+      "credits": 2,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "English Test Preparation",
+      "numbering": "FL-214",
+      "credits": 2,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Writing Strategies",
+      "numbering": "FL-215",
+      "credits": 2,
+      "category": "foreign-language",
+      "type": "elective"
+    },
+    {
+      "name": "Academic Reading",
+      "numbering": "FL-311",
+      "credits": 2,
+      "category": "foreign-language",
+      "type": "elective-required",
+      "group": "dds-english"
+    },
+    {
+      "name": "Academic Discussion",
+      "numbering": "FL-312",
+      "credits": 2,
+      "category": "foreign-language",
+      "type": "elective-required",
+      "group": "dds-english"
+    },
+    {
+      "name": "Academic Presentation",
+      "numbering": "FL-313",
+      "credits": 2,
+      "category": "foreign-language",
+      "type": "elective-required",
+      "group": "dds-english"
+    },
+    {
+      "name": "English Test Preparation for Academic Purposes",
+      "numbering": "FL-314",
+      "credits": 2,
+      "category": "foreign-language",
+      "type": "elective-required",
+      "group": "dds-english"
+    },
+    {
+      "name": "Academic Research & Writing",
+      "numbering": "FL-315",
+      "credits": 2,
+      "category": "foreign-language",
+      "type": "elective-required",
+      "group": "dds-english"
+    },
+    {
+      "name": "データサイエンス概論",
+      "numbering": "DD-111",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "required",
+      "tags": ["DS"]
+    },
+    {
+      "name": "コンピュータ基礎演習",
+      "numbering": "DD-112",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "required"
+    },
+    {
+      "name": "プログラミング基礎演習",
+      "numbering": "DD-113",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective-required",
+      "group": "dds-basic"
+    },
+    {
+      "name": "データサイエンス数学",
+      "numbering": "DD-114",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective-required",
+      "group": "dds-basic",
+      "tags": ["MS"]
+    },
+    {
+      "name": "統計学基礎",
+      "numbering": "DD-211",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective-required",
+      "group": "dds-basic",
+      "tags": ["MS"]
+    },
+    {
+      "name": "統計データ解析演習",
+      "numbering": "DD-212",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective-required",
+      "group": "dds-basic",
+      "tags": ["MS"]
+    },
+    {
+      "name": "情報学理論",
+      "numbering": "DD-115",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective-required",
+      "group": "dds-basic"
+    },
+    {
+      "name": "アルゴリズムとデータ構造",
+      "numbering": "DD-116",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective-required",
+      "group": "dds-basic"
+    },
+    {
+      "name": "機械学習論",
+      "numbering": "DD-213",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective-required",
+      "group": "dds-basic"
+    },
+    {
+      "name": "データマイニング",
+      "numbering": "DD-214",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective-required",
+      "group": "dds-basic"
+    },
+    {
+      "name": "データベース",
+      "numbering": "DD-215",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective-required",
+      "group": "dds-basic"
+    },
+    {
+      "name": "データ社会論",
+      "numbering": "DD-117",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective-required",
+      "group": "dds-basic"
+    },
+    {
+      "name": "量的ユーザー調査",
+      "numbering": "DD-118",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective-required",
+      "group": "dds-basic"
+    },
+    {
+      "name": "質的ユーザー調査",
+      "numbering": "DD-119",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective-required",
+      "group": "dds-basic"
+    },
+    {
+      "name": "経営分析論",
+      "numbering": "DD-216",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "業務プロセス分析",
+      "numbering": "DD-217",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "ユーザーエクスペリエンスデザイン入門",
+      "numbering": "DD-121",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "required"
+    },
+    {
+      "name": "デザインプレゼンテーション",
+      "numbering": "DD-221",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "デザインプロトタイピング(1)",
+      "numbering": "DD-222",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "ウェブプログラミング",
+      "numbering": "DD-223",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "情報デザイン",
+      "numbering": "DD-224",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "デザインリサーチ",
+      "numbering": "DD-321",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "ソーシャルシステムデザイン入門",
+      "numbering": "DD-131",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "required"
+    },
+    {
+      "name": "金融・市場システム論",
+      "numbering": "DD-231",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "サービスイノベーション",
+      "numbering": "DD-232",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "経営戦略概論",
+      "numbering": "DD-233",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "総合的品質管理",
+      "numbering": "DD-234",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "オペレーションマネジメント",
+      "numbering": "DD-235",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "プロジェクトマネジメント",
+      "numbering": "DD-331",
+      "credits": 2,
+      "category": "specialized-basic",
+      "type": "elective"
+    },
+    {
+      "name": "SD PBL(1)",
+      "numbering": "DD-191",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required"
+    },
+    {
+      "name": "SD PBL(2)",
+      "numbering": "DD-291",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required"
+    },
+    {
+      "name": "SD PBL(3)",
+      "numbering": "DD-391",
+      "credits": 1,
+      "category": "specialized-basic",
+      "type": "required"
+    },
+    {
+      "name": "プログラミング応用演習",
+      "numbering": "DD-218",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "機械学習演習",
+      "numbering": "DD-219",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "ビッグデータ解析演習",
+      "numbering": "DD-311",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "ベイズ統計学",
+      "numbering": "DD-312",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "ニューラルネットワーク",
+      "numbering": "DD-313",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "画像・音声処理",
+      "numbering": "DD-314",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "自然言語処理",
+      "numbering": "DD-315",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "ウェブデータ処理",
+      "numbering": "DD-316",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "企業経営分析ケーススタディ",
+      "numbering": "DD-317",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "デザインプロトタイピング(2)",
+      "numbering": "DD-322",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "ブランドコンセプトデザイン",
+      "numbering": "DD-323",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "インタフェースデザイン",
+      "numbering": "DD-324",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "感性デザイン演習",
+      "numbering": "DD-325",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective-required",
+      "group": "dds-applied"
+    },
+    {
+      "name": "デザインプロダクション演習",
+      "numbering": "DD-326",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective-required",
+      "group": "dds-applied"
+    },
+    {
+      "name": "インタラクションデザイン演習",
+      "numbering": "DD-327",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective-required",
+      "group": "dds-applied"
+    },
+    {
+      "name": "ビヘイビアル・ファイナンス",
+      "numbering": "DD-332",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "リスク＆クライシスマネジメント",
+      "numbering": "DD-333",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "未来創造デザインプロジェクト",
+      "numbering": "DD-334",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "サービスシステムデザイン演習",
+      "numbering": "DD-335",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective-required",
+      "group": "dds-applied"
+    },
+    {
+      "name": "サプライチェーンデザイン演習",
+      "numbering": "DD-336",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective-required",
+      "group": "dds-applied"
+    },
+    {
+      "name": "ビジネスシステムデザイン演習",
+      "numbering": "DD-337",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective-required",
+      "group": "dds-applied"
+    },
+    {
+      "name": "特別講義",
+      "numbering": "DD-991",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "海外インターンシップ",
+      "numbering": "DD-992",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "COOPプログラム",
+      "numbering": "DD-993",
+      "credits": 4,
+      "category": "specialized-applied",
+      "type": "elective"
+    },
+    {
+      "name": "キャップストーンプロジェクト",
+      "numbering": "DD-491",
+      "credits": 4,
+      "category": "specialized-applied",
+      "type": "required"
+    },
+    {
+      "name": "ことづくり",
+      "numbering": "HP-101",
+      "credits": 1,
+      "category": "specialized-applied",
+      "type": "elective",
+      "countsToGraduation": false
+    },
+    {
+      "name": "サステナビリティ",
+      "numbering": "HP-301",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective",
+      "countsToGraduation": false
+    },
+    {
+      "name": "デザインシンキング",
+      "numbering": "HP-901",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective",
+      "countsToGraduation": false
+    },
+    {
+      "name": "アイデアソン演習",
+      "numbering": "HP-902",
+      "credits": 1,
+      "category": "specialized-applied",
+      "type": "elective",
+      "countsToGraduation": false
+    },
+    {
+      "name": "ハッカソン演習",
+      "numbering": "HP-903",
+      "credits": 1,
+      "category": "specialized-applied",
+      "type": "elective",
+      "countsToGraduation": false
+    },
+    {
+      "name": "ビジネスコンテスト演習",
+      "numbering": "HP-904",
+      "credits": 1,
+      "category": "specialized-applied",
+      "type": "elective",
+      "countsToGraduation": false
+    },
+    {
+      "name": "フィールドリサーチ",
+      "numbering": "HP-905",
+      "credits": 2,
+      "category": "specialized-applied",
+      "type": "elective",
+      "countsToGraduation": false
+    }
+  ],
+  "tagRules": [
+    {
+      "name": "数理・データサイエンスプログラム",
+      "tags": ["MS", "DS"],
+      "minCredits": 4,
+      "including": [
+        {
+          "tags": ["DS"],
+          "minCredits": 1
+        }
+      ]
+    }
+  ],
+  "caps": [
+    {
+      "names": ["特別講義"],
+      "maxCredits": 2
+    },
+    {
+      "names": ["教養特別講義"],
+      "maxCredits": 2
+    }
+  ],
+  "milestones": [
+    {
+      "name": "3年次に進級",
+      "minCredits": 50,
+      "minMonthsEnrolled": 24,
+      "requiredCourses": []
+    },
+    {
+      "name": "キャップストーンプロジェクトに着手",
+      "minCredits": 110,
+      "minMonthsEnrolled": 42,
+      "requiredCourses": []
+    }
+  ]
+}
