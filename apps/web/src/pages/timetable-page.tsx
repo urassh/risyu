@@ -9,6 +9,8 @@ import { quartersOfTerm } from "@/features/courses/filter";
 import { dayLabels, quarterLabel } from "@/features/courses/format";
 import { useCatalog, useTerms } from "@/features/courses/hooks";
 import { loadTimetableView, saveTimetableView } from "@/features/preferences/timetable-view";
+import { TimetableCreditsPanel } from "@/features/requirements/components/timetable-credits-panel";
+import { creditMarks, useTimetableCredits } from "@/features/requirements/credits";
 import { CourseColorPicker } from "@/features/timetable/components/course-color-picker";
 import { SlotCoursesDialog } from "@/features/timetable/components/slot-courses-dialog";
 import { TimetableAction } from "@/features/timetable/components/timetable-action";
@@ -56,6 +58,14 @@ export function TimetablePage() {
     for (const r of resolved) for (const d of r.discontinued) map.set(d.ref.code, d);
     return [...map.values()];
   }, [resolved]);
+
+  // 表示中の半期の単位数（ログイン中だけ。ADR 0018）。2Q にまたがる授業は集計で1回にまとめる
+  const semesterRefs = useMemo(
+    () => timetables.timetables.flatMap((t) => t.courses),
+    [timetables.timetables],
+  );
+  const creditState = useTimetableCredits(semesterRefs, byCode);
+  const marks = useMemo(() => creditMarks(creditState), [creditState]);
 
   // 開いている Q のタブは学期ごとに保存し、次回はそのタブで始める
   const termQuarters = term ? quartersOfTerm(term) : [];
@@ -239,6 +249,7 @@ export function TimetablePage() {
                     days={visibleDays(r.courses, quarter, showSaturday)}
                     conflicts={new Set(conflicts.map(slotKey))}
                     colorOf={timetables.colorOf}
+                    markOf={(code) => marks.get(code)}
                     onSelect={(c) => setSelected(c.code)}
                     onSelectSlot={setSlot}
                   />
@@ -282,6 +293,8 @@ export function TimetablePage() {
               );
             })}
           </div>
+
+          <TimetableCreditsPanel state={creditState} onSelectCourse={(c) => setSelected(c.code)} />
 
           {discontinued.length > 0 && term && (
             <CourseListBox title="開講されなくなった授業">
