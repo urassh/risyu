@@ -1,6 +1,7 @@
-import type { CatalogCourse, CourseColor, Day, Quarter } from "@risyu/shared";
+import type { CatalogCourse, CourseColor, CreditCourseMark, Day, Quarter } from "@risyu/shared";
 import { PlusIcon, TriangleAlertIcon } from "lucide-react";
 import { dayLabels, periodTimes, roomLabel } from "@/features/courses/format";
+import { markSymbols } from "@/features/requirements/credits";
 import { cn } from "@/lib/utils";
 import { paletteColor } from "../colors";
 import { type SlotKey, type SlotPosition, slotKey } from "../model";
@@ -15,6 +16,8 @@ type TimetableGridProps = {
   conflicts: Set<SlotKey>;
   /** 授業の背景色（ADR 0017）。undefined なら既定の色 */
   colorOf: (code: string) => CourseColor | undefined;
+  /** 必修（○）・選択必修（△）の印（ログイン中、卒業要件データがあるときだけ。ADR 0018） */
+  markOf?: (code: string) => CreditCourseMark | undefined;
   onSelect: (course: CatalogCourse) => void;
   /** 空いているコマを選んだとき。その時間の授業の一覧を出す */
   onSelectSlot: (slot: SlotPosition) => void;
@@ -35,6 +38,7 @@ export function TimetableGrid({
   days,
   conflicts,
   colorOf,
+  markOf,
   onSelect,
   onSelectSlot,
 }: TimetableGridProps) {
@@ -113,6 +117,7 @@ export function TimetableGrid({
                       )}
                       {entries.map(({ course, room }) => {
                         const color = paletteColor(colorOf(course.code));
+                        const mark = markOf?.(course.code);
                         return (
                           <button
                             key={course.code}
@@ -132,6 +137,14 @@ export function TimetableGrid({
                               lang={isLatinOnly(course.name) ? "en" : undefined}
                               className="line-clamp-4 w-full text-[11px] leading-tight font-medium break-words sm:line-clamp-3 hyphens-auto [hyphenate-limit-chars:4_2_2]"
                             >
+                              {mark && (
+                                <>
+                                  <span aria-hidden className="mr-0.5">
+                                    {markSymbols[mark].symbol}
+                                  </span>
+                                  <span className="sr-only">{markSymbols[mark].label} </span>
+                                </>
+                              )}
                               {course.name}
                             </span>
                             {room && (

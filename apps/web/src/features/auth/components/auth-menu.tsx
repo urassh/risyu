@@ -16,7 +16,6 @@ import { useAuth } from "../hooks";
 
 export function AuthMenu() {
   const { state, signOut } = useAuth();
-  const [confirming, setConfirming] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState(false);
 
@@ -56,9 +55,19 @@ export function AuthMenu() {
 
   return (
     <div className="ml-auto">
+      <LoginButton />
+    </div>
+  );
+}
+
+/** ログインの前に、保存する値を説明してから Microsoft のログインへ進む */
+export function LoginButton({ label = "ログイン" }: { label?: string }) {
+  const [confirming, setConfirming] = useState(false);
+  return (
+    <>
       <Button variant="outline" size="sm" onClick={() => setConfirming(true)}>
         <LogIn aria-hidden />
-        ログイン
+        {label}
       </Button>
       <Dialog open={confirming} onOpenChange={setConfirming}>
         <DialogContent>
@@ -88,6 +97,6 @@ export function AuthMenu() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </div>
+    </>
   );
 }
