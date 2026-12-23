@@ -1,4 +1,4 @@
-import { BrowserRouter, NavLink, Route, Routes } from "react-router";
+import { BrowserRouter, Navigate, NavLink, Route, Routes } from "react-router";
 import { AuthMenu } from "@/features/auth/components/auth-menu";
 import { LoginErrorBanner } from "@/features/auth/components/login-error-banner";
 import { cn } from "@/lib/utils";
@@ -18,17 +18,7 @@ export function App() {
           <nav className="flex gap-1 text-sm">
             <NavLink
               to="/"
-              className={({ isActive }) =>
-                cn(
-                  "rounded-md px-2 py-1",
-                  isActive ? "bg-secondary font-medium" : "text-muted-foreground",
-                )
-              }
-            >
-              授業を探す
-            </NavLink>
-            <NavLink
-              to="/timetable"
+              end
               className={({ isActive }) =>
                 cn(
                   "rounded-md px-2 py-1",
@@ -38,6 +28,17 @@ export function App() {
             >
               時間割
             </NavLink>
+            <NavLink
+              to="/courses"
+              className={({ isActive }) =>
+                cn(
+                  "rounded-md px-2 py-1",
+                  isActive ? "bg-secondary font-medium" : "text-muted-foreground",
+                )
+              }
+            >
+              授業を探す
+            </NavLink>
           </nav>
           <AuthMenu />
         </div>
@@ -45,8 +46,10 @@ export function App() {
       <LoginErrorBanner />
       <main className="mx-auto max-w-6xl px-2 py-4 sm:px-4 2xl:max-w-[96rem]">
         <Routes>
-          <Route path="/" element={<CourseSearchPage />} />
-          <Route path="/timetable" element={<TimetablePage />} />
+          <Route path="/" element={<TimetablePage />} />
+          <Route path="/courses" element={<CourseSearchPage />} />
+          {/* 以前の URL（ブックマーク）から来ても時間割を開く */}
+          <Route path="/timetable" element={<Navigate to="/" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

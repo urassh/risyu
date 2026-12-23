@@ -173,7 +173,7 @@ function SlotCourses({
       )}
 
       <Link
-        to={`/?${searchParams.toString()}`}
+        to={`/courses?${searchParams.toString()}`}
         className="block text-center text-sm text-primary underline underline-offset-4"
       >
         授業を探すで詳しく絞り込む
