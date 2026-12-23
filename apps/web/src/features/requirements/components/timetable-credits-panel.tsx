@@ -155,19 +155,6 @@ function Summary({
           ))}
         </CourseList>
       )}
-
-      {summary.unmatched.length > 0 && (
-        <CourseList title="自由選択に数えた授業">
-          {summary.unmatched.map(({ course, credits }) => (
-            <li key={course.code}>
-              <CourseButton course={course} onSelect={onSelectCourse} />
-              <span className="ml-2 text-xs text-muted-foreground">
-                {credits !== null ? `${credits} 単位` : "単位数不明（合計に入れていません）"}
-              </span>
-            </li>
-          ))}
-        </CourseList>
-      )}
     </div>
   );
 }
