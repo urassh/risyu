@@ -128,9 +128,6 @@ function Summary({
           {summary.freeElective.fromOverflow > 0 && (
             <SubRow name="区分の最低単位を超えた分" credits={summary.freeElective.fromOverflow} />
           )}
-          {summary.freeElective.fromUnmatched > 0 && (
-            <SubRow name="他学科・他学部の授業など" credits={summary.freeElective.fromUnmatched} />
-          )}
         </tbody>
       </table>
 
