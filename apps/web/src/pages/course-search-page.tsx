@@ -1,6 +1,6 @@
 import type { CatalogCourse, Quarter } from "@risyu/shared";
 import { SearchIcon, SlidersHorizontalIcon } from "lucide-react";
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,7 +19,7 @@ import {
 } from "@/features/courses/filter";
 import { useCatalog, useTerms } from "@/features/courses/hooks";
 import { PAGE_SIZE, pageCount, pageSlice, parsePage } from "@/features/courses/pagination";
-import { createSearchIndex } from "@/features/courses/search";
+import { createSearchIndex, searchSuggestions } from "@/features/courses/search";
 import {
   loadDepartmentPreference,
   onDepartmentPreferenceAdopted,
@@ -143,6 +143,8 @@ export function CourseSearchPage() {
   const query = useDeferredValue(queryInput);
   const index = useMemo(() => createSearchIndex(courses), [courses]);
   const candidates = useMemo(() => index.search(query), [index, query]);
+  const suggestions = useMemo(() => searchSuggestions(courses), [courses]);
+  const suggestionsId = useId();
   const result = useMemo(() => applyFilter(candidates, filter), [candidates, filter]);
 
   const totalPages = pageCount(result.courses.length);
@@ -227,8 +229,15 @@ export function CourseSearchPage() {
             onChange={(e) => setQueryInput(e.target.value)}
             placeholder="科目名・担当者・講義コード"
             aria-label="授業を検索"
+            list={suggestionsId}
+            autoComplete="off"
             className="pl-8"
           />
+          <datalist id={suggestionsId}>
+            {suggestions.map((term) => (
+              <option key={term} value={term} />
+            ))}
+          </datalist>
         </div>
         <div className="flex flex-wrap gap-2">
           <TermSelect

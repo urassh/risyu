@@ -48,3 +48,17 @@ export function createSearchIndex(courses: CatalogCourse[]): CourseSearchIndex {
     },
   };
 }
+
+/**
+ * 検索欄の入力候補（P13）。授業名と担当者名を重複なく、五十音順で返す。
+ * 同じ姓の担当者が複数いても、途中まで入力すればフルネームの候補から選べる。
+ */
+export function searchSuggestions(courses: CatalogCourse[]): string[] {
+  const terms = new Set<string>();
+  for (const course of courses) {
+    if (course.removedAt !== null) continue;
+    terms.add(course.name);
+    for (const instructor of course.instructors) terms.add(instructor);
+  }
+  return [...terms].sort(new Intl.Collator("ja").compare);
+}
