@@ -146,7 +146,7 @@ export function TimetablePage() {
   };
 
   const loading = catalog.status === "loading" || (catalog.status === "ready" && courses === EMPTY);
-  const searchLink = term ? `/?term=${term}` : "/";
+  const searchLink = term ? `/courses?term=${term}` : "/courses";
 
   return (
     <div className="space-y-4">
