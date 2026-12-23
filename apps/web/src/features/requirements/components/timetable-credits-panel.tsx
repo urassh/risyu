@@ -94,8 +94,7 @@ function Summary({
       <p>
         この半期 <span className="text-lg font-bold tabular-nums">{summary.totalCredits}</span> 単位
         <span className="ml-2 text-xs text-muted-foreground">
-          {departments[profile.department].name}・{profile.entryYear}
-          年度入学の卒業要件で数えています
+          {departments[profile.department].name}・{profile.entryYear}年度入学
         </span>
       </p>
 
@@ -117,11 +116,23 @@ function Summary({
           {summary.categories.map((category) => (
             <CategoryRows key={category.id} category={category} />
           ))}
+          <tr className="border-t">
+            <th scope="row" className="py-1.5 font-medium">
+              自由選択
+            </th>
+            <td className="py-1.5 text-right tabular-nums">{summary.freeElective.credits}</td>
+            <td className="py-1.5 text-right text-muted-foreground tabular-nums">
+              {summary.freeElective.minCredits}
+            </td>
+          </tr>
+          {summary.freeElective.fromOverflow > 0 && (
+            <SubRow name="区分の最低単位を超えた分" credits={summary.freeElective.fromOverflow} />
+          )}
+          {summary.freeElective.fromUnmatched > 0 && (
+            <SubRow name="他学科・他学部の授業など" credits={summary.freeElective.fromUnmatched} />
+          )}
         </tbody>
       </table>
-      <p className="text-xs text-muted-foreground">
-        卒業要件は区分ごとの最低単位です（4年間の合計）。
-      </p>
 
       {summary.marked.length > 0 && (
         <CourseList title="必修・選択必修の授業">
@@ -149,18 +160,15 @@ function Summary({
       )}
 
       {summary.unmatched.length > 0 && (
-        <CourseList title={`区分を判定できない授業 ${summary.unmatched.length} 件`}>
+        <CourseList title="自由選択に数えた授業">
           {summary.unmatched.map(({ course, credits }) => (
             <li key={course.code}>
               <CourseButton course={course} onSelect={onSelectCourse} />
-              {credits !== null && (
-                <span className="ml-2 text-xs text-muted-foreground">{credits} 単位</span>
-              )}
+              <span className="ml-2 text-xs text-muted-foreground">
+                {credits !== null ? `${credits} 単位` : "単位数不明（合計に入れていません）"}
+              </span>
             </li>
           ))}
-          <li className="text-xs text-muted-foreground">
-            合計にも区分にも入れていません。他学科・他学部の授業や、科目名が学修要覧と違う授業です。
-          </li>
         </CourseList>
       )}
     </div>
@@ -183,21 +191,32 @@ function CategoryRows({
           )}
           {category.name}
         </th>
-        <td className="py-1.5 text-right tabular-nums">{category.credits}</td>
+        <td className="py-1.5 text-right tabular-nums">
+          {category.credits}
+          {category.overflow > 0 && (
+            <span className="ml-1 text-xs text-muted-foreground">（+{category.overflow}）</span>
+          )}
+        </td>
         <td className="py-1.5 text-right text-muted-foreground tabular-nums">
           {category.minCredits}
         </td>
       </tr>
       {category.subcategories.map((sub) => (
-        <tr key={sub.id}>
-          <th scope="row" className="py-1 pl-4 font-normal text-muted-foreground">
-            {sub.name}
-          </th>
-          <td className="py-1 text-right text-muted-foreground tabular-nums">{sub.credits}</td>
-          <td />
-        </tr>
+        <SubRow key={sub.id} name={sub.name} credits={sub.credits} />
       ))}
     </>
+  );
+}
+
+function SubRow({ name, credits }: { name: string; credits: number }) {
+  return (
+    <tr>
+      <th scope="row" className="py-1 pl-4 font-normal text-muted-foreground">
+        {name}
+      </th>
+      <td className="py-1 text-right text-muted-foreground tabular-nums">{credits}</td>
+      <td />
+    </tr>
   );
 }
 

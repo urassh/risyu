@@ -51,6 +51,8 @@ export function useTimetableCredits(
         )
       : undefined;
 
+  const allRequirements =
+    requirements.status === "ready" ? requirements.data.requirements : undefined;
   const summary = useMemo(
     () =>
       data && profile
@@ -59,9 +61,10 @@ export function useTimetableCredits(
             catalog,
             requirements: data,
             entryYear: profile.entryYear,
+            creditSources: allRequirements,
           })
         : undefined,
-    [data, profile, courses, catalog],
+    [data, profile, courses, catalog, allRequirements],
   );
 
   if (auth.status === "loading" || !auth.enabled) return { status: "hidden" };
