@@ -94,8 +94,7 @@ function Summary({
       <p>
         この半期 <span className="text-lg font-bold tabular-nums">{summary.totalCredits}</span> 単位
         <span className="ml-2 text-xs text-muted-foreground">
-          {departments[profile.department].name}・{profile.entryYear}
-          年度入学の卒業要件で数えています
+          {departments[profile.department].name}・{profile.entryYear}年度入学
         </span>
       </p>
 
@@ -117,11 +116,17 @@ function Summary({
           {summary.categories.map((category) => (
             <CategoryRows key={category.id} category={category} />
           ))}
+          <tr className="border-t">
+            <th scope="row" className="py-1.5 font-medium">
+              自由選択
+            </th>
+            <td className="py-1.5 text-right tabular-nums">{summary.freeElective.credits}</td>
+            <td className="py-1.5 text-right text-muted-foreground tabular-nums">
+              {summary.freeElective.minCredits}
+            </td>
+          </tr>
         </tbody>
       </table>
-      <p className="text-xs text-muted-foreground">
-        卒業要件は区分ごとの最低単位です（4年間の合計）。
-      </p>
 
       {summary.marked.length > 0 && (
         <CourseList title="必修・選択必修の授業">
@@ -149,18 +154,15 @@ function Summary({
       )}
 
       {summary.unmatched.length > 0 && (
-        <CourseList title={`区分を判定できない授業 ${summary.unmatched.length} 件`}>
+        <CourseList title="自由選択に数えた授業">
           {summary.unmatched.map(({ course, credits }) => (
             <li key={course.code}>
               <CourseButton course={course} onSelect={onSelectCourse} />
-              {credits !== null && (
-                <span className="ml-2 text-xs text-muted-foreground">{credits} 単位</span>
-              )}
+              <span className="ml-2 text-xs text-muted-foreground">
+                {credits !== null ? `${credits} 単位` : "単位数不明（合計に入れていません）"}
+              </span>
             </li>
           ))}
-          <li className="text-xs text-muted-foreground">
-            合計にも区分にも入れていません。他学科・他学部の授業や、科目名が学修要覧と違う授業です。
-          </li>
         </CourseList>
       )}
     </div>

@@ -176,17 +176,38 @@ describe("summarizeTimetableCredits", () => {
     expect(summarize([old], undefined, 2026).unmatched.map((u) => u.course.code)).toEqual(["a"]);
   });
 
-  it("lists courses that cannot be matched, with the catalog credits", () => {
+  it("counts courses that cannot be matched as free electives", () => {
     const summary = summarize([
       course("a", "情報環境論"),
       course("b", "建築設計製図", { credits: 2 }),
       course("c", "謎の授業"),
     ]);
-    expect(summary.totalCredits).toBe(2);
+    expect(summary.totalCredits).toBe(4);
+    expect(summary.freeElective).toEqual({ credits: 2, minCredits: 2 });
     expect(summary.unmatched.map((u) => [u.course.name, u.credits])).toEqual([
       ["建築設計製図", 2],
       ["謎の授業", null],
     ]);
+  });
+
+  it("looks up free elective credits in other departments' requirements", () => {
+    const other = (entryYear: number, credits: number): Requirements => ({
+      ...requirements,
+      department: "information-systems",
+      entryYear,
+      courses: [{ name: "ＯＳ論", credits, category: "specialized", type: "elective" }],
+    });
+    const summary = summarizeTimetableCredits({
+      courses: [ref("a")],
+      catalog: new Map([["a", course("a", "OS論")]]),
+      requirements,
+      entryYear: 2026,
+      // 同じ入学年度のデータを先に見る
+      creditSources: [other(2025, 1), other(2026, 2)],
+    });
+    expect(summary.unmatched.map((u) => u.credits)).toEqual([2]);
+    expect(summary.freeElective.credits).toBe(2);
+    expect(summary.totalCredits).toBe(2);
   });
 
   it("keeps courses that do not count toward graduation out of the categories", () => {
