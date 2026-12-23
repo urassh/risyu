@@ -78,7 +78,7 @@ export function useTimetableCredits(
   return { status: "ready", profile, summary };
 }
 
-/** 時間割のコマに出す必修（○）・選択必修（△）の印 */
+/** 時間割のコマに出す必修・選択必修の別 */
 export function creditMarks(state: TimetableCreditsState): Map<string, CreditCourseMark> {
   const marks = new Map<string, CreditCourseMark>();
   if (state.status !== "ready") return marks;
@@ -86,7 +86,8 @@ export function creditMarks(state: TimetableCreditsState): Map<string, CreditCou
   return marks;
 }
 
-export const markSymbols: Record<CreditCourseMark, { symbol: string; label: string }> = {
-  required: { symbol: "○", label: "必修" },
-  "elective-required": { symbol: "△", label: "選択必修" },
+/** 時間割のコマ・単位数の欄で、授業名の後ろに「（必修）」のように添える */
+export const markLabels: Record<CreditCourseMark, string> = {
+  required: "必修",
+  "elective-required": "選択必修",
 };

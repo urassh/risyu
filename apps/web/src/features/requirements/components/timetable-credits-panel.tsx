@@ -9,7 +9,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { LoginButton } from "@/features/auth/components/auth-menu";
 import { saveProfile } from "@/features/preferences/profile";
-import { markSymbols, type TimetableCreditsState } from "../credits";
+import { markLabels, type TimetableCreditsState } from "../credits";
 
 // 時間割の「単位数」の欄（ADR 0018、タスク 07）。学科・入学年度・集計の結果はサーバーに送らない
 
@@ -138,11 +138,8 @@ function Summary({
         <CourseList title="必修・選択必修の授業">
           {summary.marked.map(({ course, mark }) => (
             <li key={course.code}>
-              <span className="mr-1" title={markSymbols[mark].label}>
-                {markSymbols[mark].symbol}
-              </span>
-              <span className="sr-only">{markSymbols[mark].label}</span>
               <CourseButton course={course} onSelect={onSelectCourse} />
+              <span className="ml-1 text-muted-foreground">（{markLabels[mark]}）</span>
             </li>
           ))}
         </CourseList>
