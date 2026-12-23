@@ -8,7 +8,8 @@ import {
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { LoginButton } from "@/features/auth/components/auth-menu";
-import { saveProfile } from "@/features/preferences/profile";
+import { termLabel } from "@/features/courses/format";
+import { saveEarnedCredits, saveProfile } from "@/features/preferences/profile";
 import { markSymbols, type TimetableCreditsState } from "../credits";
 
 // 時間割の「単位数」の欄（ADR 0018、タスク 07）。学科・入学年度・集計の結果はサーバーに送らない
@@ -19,9 +20,12 @@ const yokohamaDepartments = departmentSchema.options.filter(
 
 export function TimetableCreditsPanel({
   state,
+  term,
   onSelectCourse,
 }: {
   state: TimetableCreditsState;
+  /** 表示中の学期（例: 2026-fall） */
+  term: string | undefined;
   onSelectCourse: (course: CatalogCourse) => void;
 }) {
   if (state.status === "hidden") return null;
@@ -34,16 +38,18 @@ export function TimetableCreditsPanel({
       <h2 id="timetable-credits" className="font-bold">
         単位数
       </h2>
-      <PanelBody state={state} onSelectCourse={onSelectCourse} />
+      <PanelBody state={state} term={term} onSelectCourse={onSelectCourse} />
     </section>
   );
 }
 
 function PanelBody({
   state,
+  term,
   onSelectCourse,
 }: {
   state: Exclude<TimetableCreditsState, { status: "hidden" }>;
+  term: string | undefined;
   onSelectCourse: (course: CatalogCourse) => void;
 }) {
   switch (state.status) {
@@ -77,26 +83,54 @@ function PanelBody({
         </p>
       );
     case "ready":
-      return <Summary state={state} onSelectCourse={onSelectCourse} />;
+      return <Summary state={state} term={term} onSelectCourse={onSelectCourse} />;
   }
 }
 
 function Summary({
   state,
+  term,
   onSelectCourse,
 }: {
   state: Extract<TimetableCreditsState, { status: "ready" }>;
+  term: string | undefined;
   onSelectCourse: (course: CatalogCourse) => void;
 }) {
   const { summary, profile } = state;
+  const earned = profile.earnedCredits;
+  const [editing, setEditing] = useState(false);
   return (
     <div className="space-y-3">
-      <p>
-        この半期 <span className="text-lg font-bold tabular-nums">{summary.totalCredits}</span> 単位
-        <span className="ml-2 text-xs text-muted-foreground">
+      <div className="space-y-1">
+        <p className="flex flex-wrap items-baseline gap-x-2">
+          <span>
+            累計{" "}
+            <span className="text-lg font-bold tabular-nums">
+              {earned !== undefined ? earned + summary.totalCredits : "—"}
+            </span>{" "}
+            単位
+          </span>
+          <span className="text-muted-foreground tabular-nums">
+            （+{summary.totalCredits}
+            {term && ` ${termLabel(term)}`}）
+          </span>
+          {earned !== undefined && !editing && (
+            <button
+              type="button"
+              className="text-xs text-primary underline underline-offset-4"
+              onClick={() => setEditing(true)}
+            >
+              これまでの単位を直す
+            </button>
+          )}
+        </p>
+        <p className="text-xs text-muted-foreground">
           {departments[profile.department].name}・{profile.entryYear}年度入学
-        </span>
-      </p>
+        </p>
+      </div>
+      {(earned === undefined || editing) && (
+        <EarnedCreditsForm initial={earned} onDone={() => setEditing(false)} />
+      )}
 
       <table className="w-full text-left">
         <thead className="text-xs text-muted-foreground">
@@ -228,6 +262,49 @@ function CourseButton({
     >
       {course.name}
     </button>
+  );
+}
+
+/** これまでに取った単位の合計（表示中の半期を除く）を入れる。この端末にだけ保存する */
+function EarnedCreditsForm({ initial, onDone }: { initial?: number; onDone: () => void }) {
+  const [value, setValue] = useState(initial !== undefined ? String(initial) : "");
+  const credits = Number(value);
+  const valid = value.trim() !== "" && Number.isFinite(credits) && credits >= 0 && credits <= 300;
+  return (
+    <form
+      className="flex flex-wrap items-center gap-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!valid) return;
+        saveEarnedCredits(credits);
+        onDone();
+      }}
+    >
+      <label className="flex items-center gap-1">
+        <span className="text-muted-foreground">これまでに取った単位</span>
+        <input
+          type="number"
+          inputMode="decimal"
+          min={0}
+          max={300}
+          step={0.5}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          className="h-8 w-20 rounded-md border bg-background px-2 text-right tabular-nums"
+        />
+      </label>
+      <Button type="submit" size="sm" disabled={!valid}>
+        保存
+      </Button>
+      {initial !== undefined && (
+        <Button type="button" variant="ghost" size="sm" onClick={onDone}>
+          やめる
+        </Button>
+      )}
+      <p className="w-full text-xs text-muted-foreground">
+        ポータルの成績画面の合計（この半期の分は含めない）。この端末にだけ保存します
+      </p>
+    </form>
   );
 }
 

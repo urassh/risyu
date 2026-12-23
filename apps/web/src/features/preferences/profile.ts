@@ -41,6 +41,20 @@ export function saveProfile(department: Department, entryYear: number): void {
   window.dispatchEvent(new Event(CHANGED_EVENT));
 }
 
+/** これまでに取った単位の合計を保存する。null で消す。学科・入学年度が無ければ何もしない */
+export function saveEarnedCredits(credits: number | null): void {
+  const current = loadProfile();
+  if (!current) return;
+  const { earnedCredits: _, ...rest } = current;
+  const next: Profile = credits === null ? rest : { ...rest, earnedCredits: credits };
+  try {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(next));
+  } catch {
+    // 保存できなくても、この画面の表示は続ける
+  }
+  window.dispatchEvent(new Event(CHANGED_EVENT));
+}
+
 /** まだ無いときだけ作る（ユーザーが選んだ値を上書きしない）。作ったら true */
 export function adoptProfile(department: Department, entryYear: number): boolean {
   if (loadProfile()) return false;
