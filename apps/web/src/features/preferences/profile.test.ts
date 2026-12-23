@@ -1,6 +1,6 @@
 import { PROFILE_KEY } from "@risyu/shared";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { adoptProfile, clearProfile, loadProfile, saveEarnedCredits, saveProfile } from "./profile";
+import { adoptProfile, clearProfile, loadProfile, saveProfile } from "./profile";
 
 function memoryStorage() {
   const map = new Map<string, string>();
@@ -32,23 +32,6 @@ describe("risyu:profile", () => {
     saveProfile("design-data-science", 2025);
     adoptProfile("social-media", 2026);
     expect(loadProfile()?.department).toBe("design-data-science");
-  });
-
-  it("saves and removes the credits earned so far", () => {
-    saveEarnedCredits(40);
-    // 学科・入学年度が無ければ保存しない
-    expect(loadProfile()).toBeNull();
-
-    saveProfile("social-media", 2026);
-    saveEarnedCredits(62.5);
-    expect(loadProfile()).toEqual({
-      schemaVersion: 1,
-      department: "social-media",
-      entryYear: 2026,
-      earnedCredits: 62.5,
-    });
-    saveEarnedCredits(null);
-    expect(loadProfile()?.earnedCredits).toBeUndefined();
   });
 
   it("is cleared on logout", () => {

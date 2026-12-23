@@ -11,8 +11,6 @@ export const profileSchema = z.object({
   schemaVersion: z.literal(1),
   department: departmentSchema,
   entryYear: z.int().min(2000).max(2099),
-  /** これまでに取った単位の合計（表示中の半期の時間割は含めない）。未入力なら無い */
-  earnedCredits: z.number().nonnegative().max(300).optional(),
 });
 
 export type Profile = z.infer<typeof profileSchema>;

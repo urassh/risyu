@@ -294,11 +294,7 @@ export function TimetablePage() {
             })}
           </div>
 
-          <TimetableCreditsPanel
-            state={creditState}
-            term={term}
-            onSelectCourse={(c) => setSelected(c.code)}
-          />
+          <TimetableCreditsPanel state={creditState} onSelectCourse={(c) => setSelected(c.code)} />
 
           {discontinued.length > 0 && term && (
             <CourseListBox title="開講されなくなった授業">
