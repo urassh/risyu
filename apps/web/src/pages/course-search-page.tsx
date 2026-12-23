@@ -178,6 +178,29 @@ export function CourseSearchPage() {
   }, [pageParam, otherParams]);
 
   const [showFilters, setShowFilters] = useState(() => countActiveFilters(filter) > 0);
+  // 絞り込みの欄の外をタップ・クリックしたら閉じる（スクロールでは閉じないよう click で見る）。Esc でも閉じる
+  const filterPanelRef = useRef<HTMLDivElement>(null);
+  const filterButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!showFilters) return;
+    const onClick = (e: MouseEvent) => {
+      const target = e.target as Node;
+      // 押した要素が描き直しで消えていたら、欄の中か外か分からないので閉じない
+      if (!target.isConnected) return;
+      if (filterPanelRef.current?.contains(target)) return;
+      if (filterButtonRef.current?.contains(target)) return;
+      setShowFilters(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowFilters(false);
+    };
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [showFilters]);
   const activeFilters = countActiveFilters(filter);
 
   const selectedCode = params.get("course");
@@ -248,6 +271,7 @@ export function CourseSearchPage() {
             onChange={changeTerm}
           />
           <Button
+            ref={filterButtonRef}
             variant="outline"
             onClick={() => setShowFilters((v) => !v)}
             aria-expanded={showFilters}
@@ -265,7 +289,9 @@ export function CourseSearchPage() {
       </div>
 
       {showFilters && term && (
-        <FilterPanel courses={courses} filter={filter} onChange={updateFilter} />
+        <div ref={filterPanelRef}>
+          <FilterPanel courses={courses} filter={filter} onChange={updateFilter} />
+        </div>
       )}
 
       {terms.status === "error" && !term ? (
