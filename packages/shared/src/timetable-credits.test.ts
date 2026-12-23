@@ -183,11 +183,40 @@ describe("summarizeTimetableCredits", () => {
       course("c", "謎の授業"),
     ]);
     expect(summary.totalCredits).toBe(4);
-    expect(summary.freeElective).toEqual({ credits: 2, minCredits: 2 });
+    expect(summary.freeElective).toEqual({
+      credits: 2,
+      minCredits: 2,
+      fromOverflow: 0,
+      fromUnmatched: 2,
+    });
     expect(summary.unmatched.map((u) => [u.course.name, u.credits])).toEqual([
       ["建築設計製図", 2],
       ["謎の授業", null],
     ]);
+  });
+
+  it("moves credits over a category's minimum to free electives", () => {
+    const summary = summarizeTimetableCredits({
+      courses: [ref("a"), ref("b")],
+      catalog: new Map([
+        ["a", course("a", "Reading and Writing(2a)")],
+        ["b", course("b", "文学で学ぶ英語")],
+      ]),
+      requirements: {
+        ...requirements,
+        categories: requirements.categories.map((c) =>
+          c.id === "foreign-language" ? { ...c, minCredits: 1 } : c,
+        ),
+      },
+      entryYear: 2026,
+    });
+    const foreign = summary.categories.find((c) => c.id === "foreign-language");
+    expect(foreign?.credits).toBe(1);
+    expect(foreign?.overflow).toBe(0.5);
+    expect(summary.freeElective.fromOverflow).toBe(0.5);
+    expect(summary.freeElective.credits).toBe(0.5);
+    // 合計は変わらない
+    expect(summary.totalCredits).toBe(1.5);
   });
 
   it("looks up free elective credits in other departments' requirements", () => {

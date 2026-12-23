@@ -22,7 +22,7 @@
 | [0016](0016-account-name-in-browser.md) | アカウント名（g + 学籍番号）をブラウザに表示する | 採用 |
 | [0017](0017-course-color-in-timetable.md) | 時間割の授業に背景色を設定できるようにする | 採用 |
 | [0018](0018-graduation-requirements-data-and-timetable-credits.md) | 卒業要件データの形と、時間割の単位数の表示 | 提案中・一部置き換え（0019） |
-| [0019](0019-unmatched-courses-as-free-elective.md) | 区分を判定できない授業を自由選択に数える | 提案中 |
+| [0019](0019-unmatched-courses-as-free-elective.md) | 区分を判定できない授業・区分の超過分を自由選択に数える | 提案中 |
 
 ステータス: 提案中 / 採用 / 置き換え（置き換えた ADR の番号を書く）
 

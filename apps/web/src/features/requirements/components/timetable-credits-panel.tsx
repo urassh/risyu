@@ -125,6 +125,12 @@ function Summary({
               {summary.freeElective.minCredits}
             </td>
           </tr>
+          {summary.freeElective.fromOverflow > 0 && (
+            <SubRow name="区分の最低単位を超えた分" credits={summary.freeElective.fromOverflow} />
+          )}
+          {summary.freeElective.fromUnmatched > 0 && (
+            <SubRow name="他学科・他学部の授業など" credits={summary.freeElective.fromUnmatched} />
+          )}
         </tbody>
       </table>
 
@@ -185,21 +191,32 @@ function CategoryRows({
           )}
           {category.name}
         </th>
-        <td className="py-1.5 text-right tabular-nums">{category.credits}</td>
+        <td className="py-1.5 text-right tabular-nums">
+          {category.credits}
+          {category.overflow > 0 && (
+            <span className="ml-1 text-xs text-muted-foreground">（+{category.overflow}）</span>
+          )}
+        </td>
         <td className="py-1.5 text-right text-muted-foreground tabular-nums">
           {category.minCredits}
         </td>
       </tr>
       {category.subcategories.map((sub) => (
-        <tr key={sub.id}>
-          <th scope="row" className="py-1 pl-4 font-normal text-muted-foreground">
-            {sub.name}
-          </th>
-          <td className="py-1 text-right text-muted-foreground tabular-nums">{sub.credits}</td>
-          <td />
-        </tr>
+        <SubRow key={sub.id} name={sub.name} credits={sub.credits} />
       ))}
     </>
+  );
+}
+
+function SubRow({ name, credits }: { name: string; credits: number }) {
+  return (
+    <tr>
+      <th scope="row" className="py-1 pl-4 font-normal text-muted-foreground">
+        {name}
+      </th>
+      <td className="py-1 text-right text-muted-foreground tabular-nums">{credits}</td>
+      <td />
+    </tr>
   );
 }
 
